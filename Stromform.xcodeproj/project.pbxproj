@@ -1,0 +1,46 @@
+// !$*UTF8*$!
+{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {
+E31BF4652761F4AEE4882CA3 = { isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "Stromform/main.m"; sourceTree = "<group>"; };
+1A8BD28EC7B06DCE0EB4C38C = { isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "Stromform/Kurs.m"; sourceTree = "<group>"; };
+26BDB20CCED93687E28BE80D = { isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "Stromform/Diagramm.m"; sourceTree = "<group>"; };
+28C7DDA245FFA823F9E26062 = { isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Stromform/Kurs.h"; sourceTree = "<group>"; };
+01C90E438C50E205419AFE0C = { isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Stromform/Diagramm.h"; sourceTree = "<group>"; };
+9AC3B5AD93CBC0305C62F78F = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Stromform/Info.plist"; sourceTree = "<group>"; };
+775332300C054F8DDFA1219E = { isa = PBXFileReference; lastKnownFileType = text.json; path = "Stromform/Kurs.json"; sourceTree = "<group>"; };
+F951F62D4CD7F00408104253 = { isa = PBXFileReference; lastKnownFileType = image.png; path = "Stromform/Stromform120.png"; sourceTree = "<group>"; };
+2AB2365F8AB4EE430B75D60D = { isa = PBXFileReference; lastKnownFileType = image.png; path = "Stromform/Stromform180.png"; sourceTree = "<group>"; };
+AE442629A9E1511A24C48345 = { isa = PBXFileReference; lastKnownFileType = image.png; path = "Stromform/Stromform152.png"; sourceTree = "<group>"; };
+7DF4D72E7A0CDB736CDB04C4 = { isa = PBXFileReference; lastKnownFileType = image.png; path = "Stromform/Stromform167.png"; sourceTree = "<group>"; };
+1F2F16150CB5F83433762011 = { isa = PBXFileReference; lastKnownFileType = image.png; path = "Stromform/Stromform1024.png"; sourceTree = "<group>"; };
+A172CEDCAE47474B615C54D5 = { isa = PBXFileReference; lastKnownFileType = wrapper.application; path = "Stromform.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+00DBF72732E6C6AB82E411FD = { isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = "System/Library/Frameworks/UIKit.framework"; sourceTree = SDKROOT; };
+702E7990CB13D35CAB3F90A2 = { isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = "System/Library/Frameworks/Foundation.framework"; sourceTree = SDKROOT; };
+EE56A949FFFFA393D80166D2 = { isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = "System/Library/Frameworks/CoreGraphics.framework"; sourceTree = SDKROOT; };
+C944130F744FECB9E32439C7 = { isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = "System/Library/Frameworks/QuartzCore.framework"; sourceTree = SDKROOT; };
+0A3E27B8CA818264D75C8D81 = { isa = PBXGroup; children = (A172CEDCAE47474B615C54D5); name = Products; sourceTree = "<group>"; };
+AD936FCBED631FA67E05C3EA = { isa = PBXGroup; children = (E31BF4652761F4AEE4882CA3, 1A8BD28EC7B06DCE0EB4C38C, 26BDB20CCED93687E28BE80D, 28C7DDA245FFA823F9E26062, 01C90E438C50E205419AFE0C, 9AC3B5AD93CBC0305C62F78F, 775332300C054F8DDFA1219E, F951F62D4CD7F00408104253, 2AB2365F8AB4EE430B75D60D, AE442629A9E1511A24C48345, 7DF4D72E7A0CDB736CDB04C4, 1F2F16150CB5F83433762011, 00DBF72732E6C6AB82E411FD, 702E7990CB13D35CAB3F90A2, EE56A949FFFFA393D80166D2, C944130F744FECB9E32439C7, 0A3E27B8CA818264D75C8D81); sourceTree = "<group>"; };
+17C912DAD405A265F5716749 = { isa = PBXBuildFile; fileRef = E31BF4652761F4AEE4882CA3; };
+3F5951C09C604E49CF288CAA = { isa = PBXBuildFile; fileRef = 1A8BD28EC7B06DCE0EB4C38C; };
+0EDCC3C91D8D0E4D66855943 = { isa = PBXBuildFile; fileRef = 26BDB20CCED93687E28BE80D; };
+B219F0F0D63E4D9FEE6F685F = { isa = PBXBuildFile; fileRef = 775332300C054F8DDFA1219E; };
+02F0903EB239B8F8614A4D46 = { isa = PBXBuildFile; fileRef = F951F62D4CD7F00408104253; };
+FF982AED82C45639B0919512 = { isa = PBXBuildFile; fileRef = 2AB2365F8AB4EE430B75D60D; };
+752E10A8F17D09F0FE230539 = { isa = PBXBuildFile; fileRef = AE442629A9E1511A24C48345; };
+A25B6B7DF9881B67B9C3B865 = { isa = PBXBuildFile; fileRef = 7DF4D72E7A0CDB736CDB04C4; };
+C577F5C79AD7976237439BE3 = { isa = PBXBuildFile; fileRef = 1F2F16150CB5F83433762011; };
+C0168EEB0863E4B62F2B9B3C = { isa = PBXBuildFile; fileRef = 00DBF72732E6C6AB82E411FD; };
+FC5F5FECDB7E83ED0B21F874 = { isa = PBXBuildFile; fileRef = 702E7990CB13D35CAB3F90A2; };
+DBEF274536014791DBF6A404 = { isa = PBXBuildFile; fileRef = EE56A949FFFFA393D80166D2; };
+CA84E3C7522A8B10FE0143B8 = { isa = PBXBuildFile; fileRef = C944130F744FECB9E32439C7; };
+878A52FC5FF6A57D50B7B870 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (17C912DAD405A265F5716749, 3F5951C09C604E49CF288CAA, 0EDCC3C91D8D0E4D66855943); runOnlyForDeploymentPostprocessing = 0; };
+41D311A605520FC7B8B9A980 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (B219F0F0D63E4D9FEE6F685F, 02F0903EB239B8F8614A4D46, FF982AED82C45639B0919512, 752E10A8F17D09F0FE230539, A25B6B7DF9881B67B9C3B865, C577F5C79AD7976237439BE3); runOnlyForDeploymentPostprocessing = 0; };
+E2AA269EB967A8853A258BFA = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (C0168EEB0863E4B62F2B9B3C, FC5F5FECDB7E83ED0B21F874, DBEF274536014791DBF6A404, CA84E3C7522A8B10FE0143B8); runOnlyForDeploymentPostprocessing = 0; };
+34A04005BCAF206EEC990BD9 = { isa = PBXNativeTarget; buildConfigurationList = B3F7F016C27B304F3B5E2AB3; buildPhases = (878A52FC5FF6A57D50B7B870, E2AA269EB967A8853A258BFA, 41D311A605520FC7B8B9A980); buildRules = (); dependencies = (); name = Stromform; productName = Stromform; productReference = A172CEDCAE47474B615C54D5; productType = "com.apple.product-type.application"; };
+244210E48437B6556980A702 = { isa = PBXProject; attributes = { LastUpgradeCheck = 1600; }; buildConfigurationList = 0845AA5088A65923EBB2CCFB; compatibilityVersion = "Xcode 14.0"; developmentRegion = de; hasScannedForEncodings = 0; knownRegions = (de, Base); mainGroup = AD936FCBED631FA67E05C3EA; productRefGroup = 0A3E27B8CA818264D75C8D81; projectDirPath = ""; projectRoot = ""; targets = (34A04005BCAF206EEC990BD9); };
+73EBF6644258C120893E685D = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 15.0; CLANG_ENABLE_OBJC_ARC = YES; CLANG_ENABLE_MODULES = YES; }; name = Debug; };
+0B0C687DF8B6B8DC790B519C = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 15.0; CLANG_ENABLE_OBJC_ARC = YES; CLANG_ENABLE_MODULES = YES; }; name = Release; };
+0845AA5088A65923EBB2CCFB = { isa = XCConfigurationList; buildConfigurations = (73EBF6644258C120893E685D, 0B0C687DF8B6B8DC790B519C); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+6C7EFF6369083C8E1F2B1994 = { isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = Stromform; PRODUCT_BUNDLE_IDENTIFIER = de.panadevelopment.stromform; INFOPLIST_FILE = Stromform/Info.plist; TARGETED_DEVICE_FAMILY = "1,2"; CODE_SIGN_STYLE = Automatic; }; name = Debug; };
+DD75E2CB1C510A828AC72D96 = { isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = Stromform; PRODUCT_BUNDLE_IDENTIFIER = de.panadevelopment.stromform; INFOPLIST_FILE = Stromform/Info.plist; TARGETED_DEVICE_FAMILY = "1,2"; CODE_SIGN_STYLE = Automatic; }; name = Release; };
+B3F7F016C27B304F3B5E2AB3 = { isa = XCConfigurationList; buildConfigurations = (6C7EFF6369083C8E1F2B1994, DD75E2CB1C510A828AC72D96); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+}; rootObject = 244210E48437B6556980A702; }

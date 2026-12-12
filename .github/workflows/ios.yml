@@ -1,0 +1,35 @@
+name: Stromform iOS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build for iPhone
+        run: |
+          xcodebuild -project Stromform.xcodeproj -scheme Stromform -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' build
+      - name: Sign, verify and package
+        run: |
+          set -euo pipefail
+          mkdir -p package/Payload
+          ditto build/Build/Products/Release-iphoneos/Stromform.app package/Payload/Stromform.app
+          app=package/Payload/Stromform.app
+          /usr/bin/codesign --force --sign - --timestamp=none "$app"
+          /usr/bin/codesign --verify --strict --verbose=2 "$app"
+          test "$(xcrun lipo -archs "$app/Stromform")" = arm64
+          test -s "$app/Kurs.json"
+          (cd package && /usr/bin/zip -qr ../Stromform.ipa Payload)
+          /usr/bin/unzip -tq Stromform.ipa
+          shasum -a 256 Stromform.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Stromform-iOS
+          path: Stromform.ipa
+          if-no-files-found: error
