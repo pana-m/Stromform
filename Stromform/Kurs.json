@@ -3232,6 +3232,11 @@
       "KNX Association · Gruppenadressen",
       "Verknüpfte Kommunikationsobjekte, Datenpunkttypen und Telegramme.",
       "https://support.knx.org/hc/de/articles/360022048059-Gruppenadressenfenster-detailliert"
+    ],
+    "plaene": [
+      "Elektro Technologie Zentrum Stuttgart",
+      "Schalt- und Installationspläne",
+      "https://www.etz-stuttgart.de/multimedia/MM_UEBA_V2/ALLGEMEINE%2BDATEIEN_V2/Zentrale%2BDateien/X_Basics%2BET/X_Schalt_%2Bund%2BInstallationsplanung/Schalt_%2Bund%2BInstallationsplaene-p-20029522.pdf"
     ]
   },
   "basics": [
@@ -3302,6 +3307,368 @@
         "G4.3"
       ],
       "basic": 4
+    }
+  ],
+  "atlas": [
+    {
+      "group": "Pläne lesen",
+      "title": "Übersichtsschaltplan",
+      "principle": "Welche Baugruppen sind verbunden? Eine Linie kann mehrere Leiter zusammenfassen. Schrägstriche an der Linie zeigen in diesem Beispiel deren Zahl.",
+      "example": "Folge der Versorgung zur Relaisbaugruppe K1. S1 steuert sie, E1 ist der Verbraucher. Einzelne Klemmen findest du im Stromlaufplan.",
+      "plan": 0
+    },
+    {
+      "group": "Pläne lesen",
+      "title": "Zusammenhängende Darstellung",
+      "principle": "Im Stromlaufplan stehen Spule und Kontakt desselben Relais beieinander. Die gestrichelte Linie zeigt ihre mechanische Kopplung.",
+      "example": "Schließe S1. Das Magnetfeld der Spule zieht den Anker an. Der Kontakt schließt. Über die gestrichelte Linie fließt kein Strom.",
+      "plan": 1
+    },
+    {
+      "group": "Pläne lesen",
+      "title": "Aufgelöste Darstellung",
+      "principle": "Der Stromlaufplan trennt die Funktionspfade. Das Kennzeichen K1 verbindet die räumlich getrennt gezeichneten Teile gedanklich.",
+      "example": "Links liegen S1 und die Spule A1/A2, rechts der Schließer 13/14 und E1. Suche zuerst die Spule, dann alle Kontakte mit demselben Namen.",
+      "plan": 2
+    },
+    {
+      "group": "Pläne lesen",
+      "title": "Installationsschaltplan",
+      "principle": "Im Installationsplan erkennst du die Lage von Betriebsmitteln im Grundriss. Gestrichelte Linien zeigen hier schematisch die Zuordnung.",
+      "example": "S1 liegt neben der Tür, E1 im Flur und K1 in der Unterverteilung UV. Der Plan beantwortet die Ortsfrage. Für die Anschlussbelegung brauchst du weitere Unterlagen.",
+      "plan": 3
+    },
+    {
+      "group": "Pläne lesen",
+      "title": "Klemmenplan",
+      "principle": "Ordnet jeder Klemmennummer die angeschlossenen Leiter und Ziele zu. Die beiden Seiten können den Schaltschrank und das Feld darstellen.",
+      "example": "X1:4 meint hier Klemme 4 der Leiste X1. Prüfe bei mehreren Ebenen zusätzlich die Ebenenangabe."
+    },
+    {
+      "group": "Pläne lesen",
+      "title": "Verdrahtungsplan",
+      "principle": "Zeigt die einzelnen Verbindungen zwischen Anschlusspunkten. Er enthält je nach Projekt Adernummer, Querschnitt und Ziel.",
+      "example": "Eine Verbindung von X1:4 nach K1:A1 bezeichnet zwei Endpunkte derselben Ader. Die räumliche Anordnung kann vom Stromlaufplan abweichen."
+    },
+    {
+      "group": "Pläne lesen",
+      "title": "Aufbauplan",
+      "principle": "Zeigt Geräte, Tragschienen und Kanäle in ihrer räumlichen Anordnung.",
+      "example": "Ein Schütz kann neben dem Netzteil sitzen, obwohl es auf einer anderen Stromlaufplanseite steht. Die Kennzeichen führen beide Ansichten zusammen."
+    },
+    {
+      "group": "Pläne lesen",
+      "title": "Kontaktspiegel",
+      "principle": "Listet die Kontakte eines Relais mit ihren Fundstellen auf. Er steht häufig bei der Spule.",
+      "example": "Steht bei 13/14 ein Verweis auf Blatt 3, Pfad 5, findest du dort den zugehörigen Schließer."
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Schließer",
+      "principle": "In Ruhe offen. Bei Betätigung entsteht ein leitender Pfad.",
+      "example": "Ein Startkontakt gibt ein Signal während der Betätigung. In der Werkstatt sind S1 und S2 rastende Schalter mit Schließerfunktion.",
+      "glyph": 0
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Öffner",
+      "principle": "In Ruhe geschlossen. Bei Betätigung trennt der Kontakt den Pfad.",
+      "example": "Ein typischer Hilfsöffner hat die Anschlüsse 21 und 22. Die Ziffern 1 und 2 am Ende kennzeichnen hier die Öffnerfunktion.",
+      "glyph": 1
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Wechsler",
+      "principle": "Ein gemeinsamer Anschluss wechselt zwischen zwei Abgängen.",
+      "example": "Beim Relais liegt 11 in Ruhe an 12, betätigt an 14. Bei einem Lichtschalter findest du oft andere Beschriftungen.",
+      "glyph": 2
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Widerstand",
+      "principle": "Begrenzt den Strom und wandelt elektrische Energie in Wärme um.",
+      "example": "An 12 V fließen durch 600 Ω genau 20 mA. Die Verlustleistung beträgt 0,24 W.",
+      "glyph": 3
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Schmelzsicherung",
+      "principle": "Ein Schmelzleiter unterbricht einen zu hohen Strom nach einer von Strom und Zeit abhängigen Kennlinie.",
+      "example": "Zwei Sicherungen mit gleichem Nennstrom können bei gleichem Überstrom unterschiedlich schnell auslösen.",
+      "glyph": 4
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Veränderlicher Widerstand",
+      "principle": "Der schräge Pfeil weist auf einen einstellbaren Widerstand hin.",
+      "example": "Ein Potentiometer hat zusätzlich einen Schleifer. Als Spannungsteiler nutzt es drei Anschlüsse.",
+      "glyph": 5
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Kondensator",
+      "principle": "Speichert Energie im elektrischen Feld. Die Spannung am idealen Kondensator ändert sich bei endlichem Strom stetig.",
+      "example": "Nach einer Zeitkonstante R · C erreicht die Spannung beim Laden aus 0 V rund 63 % des Endwerts.",
+      "glyph": 6
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Zelle",
+      "principle": "Der lange Strich kennzeichnet den positiven Pol. Eine Batterie kann aus mehreren Zellen bestehen.",
+      "example": "Drei gleiche ideale Zellen zu 1,5 V ergeben gleichsinnig in Reihe 4,5 V.",
+      "glyph": 7
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Induktivität",
+      "principle": "Eine Spule speichert Energie im Magnetfeld. Eine schnelle Stromänderung bewirkt eine hohe Induktionsspannung.",
+      "example": "Bei gleicher Induktivität verdoppelt sich der induktive Blindwiderstand mit der Frequenz.",
+      "glyph": 8
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Leuchte",
+      "principle": "Das Kreuz im Kreis steht hier für eine Lampe als Verbraucher.",
+      "example": "Im Planvergleich ist E1 die Flurleuchte. Die Strahlen im Modell zeigen ihren eingeschalteten Zustand.",
+      "glyph": 9
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Amperemeter",
+      "principle": "Erfasst den Strom in einem Zweig. Das ideale Messgerät hat einen Innenwiderstand von null.",
+      "example": "In einem Reihenkreis ist der Strom vor und hinter dem Verbraucher gleich groß.",
+      "glyph": 10
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Voltmeter",
+      "principle": "Erfasst die Potentialdifferenz zwischen zwei Punkten. Sein Innenwiderstand ist möglichst hoch.",
+      "example": "Bei hochohmigen Quellen kann bereits der Eingang des Messgeräts das Ergebnis beeinflussen.",
+      "glyph": 11
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Motor",
+      "principle": "Wandelt elektrische in mechanische Leistung um.",
+      "example": "Ein Motor mit 80 % Wirkungsgrad gibt bei 1 kW Aufnahme 800 W an der Welle ab.",
+      "glyph": 12
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Generator",
+      "principle": "Wandelt mechanische in elektrische Leistung um.",
+      "example": "Bei einem Fahrraddynamo verändert eine höhere Drehzahl die Frequenz der erzeugten Wechselspannung.",
+      "glyph": 13
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Verbindungspunkt",
+      "principle": "Der Punkt markiert einen gemeinsamen elektrischen Knoten.",
+      "example": "Alle vier Linien im Bild haben dasselbe Potential. Die zufließenden Ströme ergeben zusammen die abfließenden.",
+      "glyph": 14
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Leitungskreuzung",
+      "principle": "Ohne Punkt kreuzen sich die beiden Pfade in der hier verwendeten Zeichenkonvention getrennt.",
+      "example": "Verfolge die waagerechte Leitung geradeaus. In der Werkstatt verbinden sich Leitungen nur an den runden Anschlüssen.",
+      "glyph": 15
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Erde",
+      "principle": "Die kürzer werdenden Querstriche kennzeichnen einen Erdbezug.",
+      "example": "Unterscheide Erdung, Gehäusebezug und Signalmasse anhand der Planlegende. Ein Bezugspunkt kann gegenüber Erde isoliert sein.",
+      "glyph": 16
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Diode",
+      "principle": "Leitet in Durchlassrichtung deutlich besser als in Sperrrichtung. Der Balken kennzeichnet die Kathode.",
+      "example": "Beim Gleichrichten wird die Richtungsabhängigkeit genutzt. Die Durchlassspannung hängt von Strom und Temperatur ab.",
+      "glyph": 17
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Relaisspule",
+      "principle": "Der Steuerstrom erzeugt ein Magnetfeld und betätigt den Anker.",
+      "example": "Im Planvergleich bewegt die Spule K1 den gleichnamigen Kontakt. Steuerkreis und Lastkreis können getrennte Spannungsquellen besitzen.",
+      "glyph": 18
+    },
+    {
+      "group": "Schaltzeichen",
+      "title": "Klemme",
+      "principle": "Der kleine Kreis kennzeichnet hier einen Anschlusspunkt.",
+      "example": "Über die Klemmennummer lässt sich eine Verbindung vom Stromlaufplan bis zum Klemmenplan verfolgen.",
+      "glyph": 19
+    },
+    {
+      "group": "Licht & Steuerung",
+      "title": "Ausschaltung",
+      "principle": "Ein Schalter unterbricht oder schließt einen Strompfad für eine Leuchtengruppe.",
+      "example": "Mehrere parallel angeordnete Lampen können gemeinsam über denselben Schalter gesteuert werden."
+    },
+    {
+      "group": "Licht & Steuerung",
+      "title": "Serienschaltung im Gebäude",
+      "principle": "Ein Serienschalter besitzt zwei unabhängig schaltbare Ausgänge für zwei Leuchtengruppen.",
+      "example": "Eine Wippe schaltet den Esstisch, die andere die Küchenzeile. Beide Leuchten können unabhängig leuchten."
+    },
+    {
+      "group": "Licht & Steuerung",
+      "title": "Wechselschaltung",
+      "principle": "Zwei Wechselschalter wählen je einen der beiden korrespondierenden Leiter aus.",
+      "example": "Bei gerader Zuordnung leuchtet die Lampe, wenn beide denselben Leiter wählen. Jede einzelne Betätigung kehrt den Zustand um."
+    },
+    {
+      "group": "Licht & Steuerung",
+      "title": "Kreuzschaltung",
+      "principle": "Ein Kreuzschalter vertauscht die beiden Korrespondierenden oder führt sie gerade weiter.",
+      "example": "Zwischen zwei Wechselschaltern entsteht so eine dritte Schaltstelle. Jede weitere Kreuzstufe ergänzt eine Schaltstelle."
+    },
+    {
+      "group": "Licht & Steuerung",
+      "title": "Stromstoßschaltung",
+      "principle": "Ein bistabiles Relais speichert den Zustand. Jeder passende Impuls wechselt ihn.",
+      "example": "Mehrere Taster können dieselbe Flurbeleuchtung bedienen. Beim Loslassen bleibt der neue Zustand erhalten."
+    },
+    {
+      "group": "Licht & Steuerung",
+      "title": "Selbsthaltung",
+      "principle": "Ein eigener Hilfsschließer überbrückt den kurz betätigten Startkontakt. Die Spule hält sich dadurch eingeschaltet.",
+      "example": "Ein Öffner im gemeinsamen Steuerpfad unterbricht auch den Haltepfad. Danach ist ein neuer Startimpuls nötig."
+    },
+    {
+      "group": "Licht & Steuerung",
+      "title": "Verriegelung",
+      "principle": "Gegensätzliche Befehle schließen sich gegenseitig aus. Ein Öffner des jeweils anderen Schützes kann die Gegenrichtung sperren.",
+      "example": "Beim Jalousieantrieb sollen Auf und Ab nie gleichzeitig wirken. Auch die Umschaltpause des Antriebs ist zu berücksichtigen."
+    },
+    {
+      "group": "Licht & Steuerung",
+      "title": "DALI",
+      "principle": "Digitale Schnittstelle für Lichtsteuerung. Leuchten lassen sich einzeln, in Gruppen oder über Szenen ansprechen.",
+      "example": "Eine Szene setzt die Fensterreihe auf 30 % und die Innenreihe auf 70 %. Die Gruppenzuordnung kann per Software geändert werden."
+    },
+    {
+      "group": "Schutz & Prüfung",
+      "title": "RCD und Differenzstrom",
+      "principle": "Ein Fehlerstromschutzschalter erfasst die Summe der Ströme aller durch den Summenstromwandler geführten aktiven Leiter.",
+      "example": "Fließen im einfachen Wechselstrombeispiel 2 A hin und gleichzeitig 1,98 A zurück, beträgt die Differenz 20 mA. Der Bemessungsdifferenzstrom ist eine eigene Kenngröße."
+    },
+    {
+      "group": "Schutz & Prüfung",
+      "title": "Leitungsschutzschalter",
+      "principle": "Thermische Auslösung reagiert zeitabhängig auf Überlast, elektromagnetische auf hohe Kurzschlussströme.",
+      "example": "Bei B16 steht 16 für den Bemessungsstrom in Ampere. B beschreibt die Auslösecharakteristik."
+    },
+    {
+      "group": "Schutz & Prüfung",
+      "title": "Selektivität",
+      "principle": "Bei einem Fehler soll möglichst nur die unmittelbar vorgeschaltete Schutzeinrichtung abschalten.",
+      "example": "Vergleiche die Kennlinien und die Herstellerangaben zum Kurzschlussbereich. Allein der Abstand der Nennströme reicht zur Beurteilung nicht aus."
+    },
+    {
+      "group": "Schutz & Prüfung",
+      "title": "Schutzklassen",
+      "principle": "Klasse I nutzt den Schutzleiter für berührbare leitfähige Teile, II doppelte oder verstärkte Isolierung, III Schutzkleinspannung nach dem jeweiligen Gerätekonzept.",
+      "example": "Das Doppelquadrat kennzeichnet Klasse II. Die Schutzklasse beschreibt das Schutzkonzept gegen elektrischen Schlag."
+    },
+    {
+      "group": "Schutz & Prüfung",
+      "title": "IP-Code",
+      "principle": "Die erste Kennziffer beschreibt Berührungs- und Fremdkörperschutz, die zweite den Wasserschutz.",
+      "example": "IP54 bedeutet staubgeschützt und gegen Spritzwasser geschützt. Ein X lässt die jeweilige Eigenschaft offen."
+    },
+    {
+      "group": "Schutz & Prüfung",
+      "title": "Potentialausgleich",
+      "principle": "Leitfähige Teile werden verbunden, um gefährliche Potentialunterschiede zu begrenzen.",
+      "example": "Die Haupterdungsschiene verbindet die vorgesehenen Schutz- und Erdungsleiter des Gebäudes. Die Zuordnung ergibt sich aus dem Anlagenkonzept."
+    },
+    {
+      "group": "Schutz & Prüfung",
+      "title": "Isolationswiderstand",
+      "principle": "Bewertet die Trennung zwischen leitfähigen Teilen. Das Messgerät berechnet aus Prüfspannung und Leckstrom einen Widerstand.",
+      "example": "Bei gleicher Prüfspannung bedeutet doppelter Leckstrom den halben Widerstand. Messbedingungen gehören ins Prüfprotokoll."
+    },
+    {
+      "group": "Energie & Gebäude",
+      "title": "Leistungsfaktor",
+      "principle": "Das Verhältnis von Wirkleistung zu Scheinleistung erfasst auch Auswirkungen verzerrter Ströme.",
+      "example": "Bei 800 W und 1.000 VA beträgt λ = 0,8. Bei Oberschwingungen kann der Verschiebungsfaktor cos φ davon abweichen."
+    },
+    {
+      "group": "Energie & Gebäude",
+      "title": "Blindleistungskompensation",
+      "principle": "Kapazitive und induktive Blindleistung können sich teilweise aufheben.",
+      "example": "Bei 6 kvar induktiv und 4 kvar kapazitiv verbleiben im sinusförmigen Modell 2 kvar induktiv."
+    },
+    {
+      "group": "Energie & Gebäude",
+      "title": "Wärmepumpe und COP",
+      "principle": "Der COP beschreibt das Verhältnis von abgegebener Wärmeleistung zur elektrischen Aufnahme an einem Betriebspunkt.",
+      "example": "Bei 8 kW Wärme und 2 kW Aufnahme ist der COP 4. Für den Jahresvergleich zählt die Jahresarbeitszahl mit definierter Bilanzgrenze."
+    },
+    {
+      "group": "Energie & Gebäude",
+      "title": "Wallbox und Lastmanagement",
+      "principle": "Ein Regler passt die Ladeleistung an die verfügbare Leistung des Anschlusses an.",
+      "example": "Bei 30 kW Gesamtbudget und 19 kW Gebäudelast verbleiben rechnerisch 11 kW. Zusätzlich zählen die einzelnen Phasenströme."
+    },
+    {
+      "group": "Energie & Gebäude",
+      "title": "MPP-Tracker",
+      "principle": "Der Wechselrichter sucht einen Arbeitspunkt mit hoher Leistung auf der Strom-Spannungs-Kennlinie des PV-Generators.",
+      "example": "Bei 400 V und 8 A liefert ein String 3,2 kW. Eine höhere Spannung kann bei gleichzeitig sinkendem Strom weniger Leistung ergeben."
+    },
+    {
+      "group": "Energie & Gebäude",
+      "title": "Eigenverbrauch und Autarkie",
+      "principle": "Eigenverbrauchsquote bezieht den selbst genutzten Solarstrom auf die Erzeugung. Autarkie bezieht ihn auf den Verbrauch.",
+      "example": "3 MWh direkt genutzt bei 6 MWh Erzeugung und 4 MWh Bedarf ergeben ohne Speicher 50 % Eigenverbrauch und 75 % Autarkie."
+    },
+    {
+      "group": "Daten & Automation",
+      "title": "SPS-Zyklus",
+      "principle": "Eine zyklische Steuerung liest Eingänge, verarbeitet das Programm und aktualisiert Ausgänge. Das Prozessabbild hält Werte für den Zyklus fest.",
+      "example": "Ein Impuls kürzer als der Abtastabstand kann zwischen zwei Erfassungen liegen. Schnelle Zähler können solche Signale gesondert erfassen."
+    },
+    {
+      "group": "Daten & Automation",
+      "title": "Flankenerkennung",
+      "principle": "Eine positive Flanke liegt beim Wechsel von 0 auf 1 vor. Dazu speichert das Programm den vorherigen Zustand.",
+      "example": "Bei 0, 1, 1, 0, 1 treten zwei positive Flanken auf. Ein Zähler zählt damit Betätigungen statt Programmdurchläufe."
+    },
+    {
+      "group": "Daten & Automation",
+      "title": "Hysterese",
+      "principle": "Zwei verschiedene Schaltschwellen verhindern häufiges Umschalten nahe dem Sollwert.",
+      "example": "Eine Heizung startet unter 19 °C und stoppt über 21 °C. Bei 20 °C hängt ihr Zustand vom vorherigen Verlauf ab."
+    },
+    {
+      "group": "Daten & Automation",
+      "title": "KNX-Adressen",
+      "principle": "Die physikalische Adresse identifiziert ein Gerät. Eine Gruppenadresse verbindet Kommunikationsobjekte einer Funktion.",
+      "example": "Der Taster 1.1.12 sendet an 2/1/5. Mehrere Aktorkanäle können auf diese Gruppenadresse reagieren."
+    },
+    {
+      "group": "Daten & Automation",
+      "title": "DHCP und DNS",
+      "principle": "DHCP verteilt Netzparameter für eine begrenzte Zeit. DNS ordnet Namen unter anderem IP-Adressen zu.",
+      "example": "Ist ein Gerät über seine Adresse erreichbar, über seinen Namen aber nicht, lohnt sich ein Blick auf die Namensauflösung."
+    },
+    {
+      "group": "Daten & Automation",
+      "title": "PoE und Leistungsbudget",
+      "principle": "Power over Ethernet überträgt Energie und Daten über dieselbe strukturierte Verkabelung. Der Switch hat ein Gesamtbudget und Portgrenzen.",
+      "example": "Acht Kameras zu je 9 W benötigen zusammen 72 W am Verbraucher. Leitungsverluste und Spitzenlast kommen hinzu."
+    },
+    {
+      "group": "Daten & Automation",
+      "title": "Modbus und Register",
+      "principle": "Ein Client liest oder schreibt Datenpunkte anhand von Funktionscode und Adresse. Datentyp und Skalierung stehen in der Gerätedokumentation.",
+      "example": "Ein Registerwert von 2314 mit Faktor 0,1 V ergibt 231,4 V. Bei mehreren Registern zählt auch die Wortreihenfolge."
     }
   ]
 }

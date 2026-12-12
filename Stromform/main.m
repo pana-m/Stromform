@@ -4,7 +4,7 @@
 #import "Diagramm.h"
 #import <math.h>
 
-typedef NS_ENUM(NSInteger, SFSicht){SFHeute,SFPfad,SFPruefung,SFStand,SFLektion,SFFall,SFRunde,SFBericht,SFLabor,SFQuellen,SFBasis,SFChapters};
+typedef NS_ENUM(NSInteger, SFSicht){SFHeute,SFPfad,SFPruefung,SFStand,SFLektion,SFFall,SFRunde,SFBericht,SFLabor,SFQuellen,SFBasis,SFChapters,SFTraining,SFLex,SFBuild,SFPlans,SFArticle,SFMatch};
 static UIColor *ink(void){return [UIColor colorWithWhite:.075 alpha:1];}
 static UIColor *paper(void){return [UIColor colorWithWhite:.966 alpha:1];}
 static NSString *fmtNum(double x){return [[NSString stringWithFormat:@"%.2f",x] stringByReplacingOccurrencesOfString:@"." withString:@","];}
@@ -16,44 +16,14 @@ static NSString *valueText(id v,NSDictionary *q){
     }
     return [v description]?:@"";
 }
-// Parametric windings on a dark field, drawn at the current display scale.
-@interface SFWindingView : UIView
-@end
-@implementation SFWindingView
-- (void)drawRect:(CGRect)dirty {
-    CGContextRef ctx=UIGraphicsGetCurrentContext();
-    CGFloat w=self.bounds.size.width,h=self.bounds.size.height;
-    CGContextTranslateCTM(ctx,w*.54,h*.48);
-    CGContextScaleCTM(ctx,w/144,h/160);
-    CGContextRotateCTM(ctx,-.55);
-    for(int ring=0;ring<48;ring++){
-        CGFloat t=ring/47.;
-        CGFloat x=-52+104*t;
-        CGFloat r=38+10*sin(t*M_PI);
-        CGRect oval=CGRectMake(x-r*.48,-r,r*.96,2*r);
-        CGContextSetGrayFillColor(ctx,.06,1);
-        CGContextFillEllipseInRect(ctx,oval);
-        CGContextSetGrayStrokeColor(ctx,.38+.62*t,1);
-        CGContextSetLineWidth(ctx,ring%6==0?1.4:.75);
-        CGContextStrokeEllipseInRect(ctx,oval);
-    }
-    for(int i=1;i<=5;i++){
-        CGContextSetGrayStrokeColor(ctx,.95-i*.15,1);
-        CGContextStrokeEllipseInRect(ctx,CGRectMake(29+i*3,-38+i*5,46-i*6,76-i*10));
-    }
-}
-@end
-
-@interface SFInkButton : UIButton
-@end
-@implementation SFInkButton
-- (void)setHighlighted:(BOOL)highlighted {
-    [super setHighlighted:highlighted];
-    self.alpha=highlighted?.70:1;
-}
-@end
-
+#import "Zeichen.h"
+#import "Werkstatt.h"
 @interface SFPage:UIViewController <UITextFieldDelegate,UISearchBarDelegate>
+@property(nonatomic) NSInteger positions,planIndex,level,round,points;
+@property(nonatomic) BOOL power,planReady;
+@property(nonatomic,copy) NSString *query;
+@property(nonatomic,strong) NSArray *deck;
+@property(nonatomic,strong) NSDictionary *guess;
 @property(nonatomic) SFSicht mode;
 @property(nonatomic,strong) NSDictionary *object;
 @property(nonatomic,strong) UIScrollView *scroll;
@@ -137,6 +107,12 @@ typedef void(^SFAction)(SFPage *p);
     for(UIView *v in [_stack.arrangedSubviews copy]){[_stack removeArrangedSubview:v];[v removeFromSuperview];}
     self.submitButton=nil;
     switch(_mode){
+        case SFBuild:[self build];break;
+        case SFPlans:[self plans];break;
+        case SFTraining:[self training];break;
+        case SFArticle:[self article];break;
+        case SFMatch:[self match];break;
+        case SFLex:[self lexicon];break;
         case SFChapters:[self chapterList];break;case SFHeute:[self home];break;case SFPfad:[self path];break;case SFPruefung:[self exams];break;case SFStand:[self stats];break;
         case SFLektion:[self lesson];break;case SFFall:[self casePage];break;case SFRunde:[self quiz];break;case SFBericht:[self report];break;
         case SFLabor:[self lab];break;case SFQuellen:[self sources];break;case SFBasis:[self basics];break;
@@ -172,35 +148,7 @@ typedef void(^SFAction)(SFPage *p);
         [line addArrangedSubview:b];
     }[_stack addArrangedSubview:line];
 }
-- (void)home{
-    self.navigationItem.title=@"Stromform";
-    self.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"info.circle"] style:UIBarButtonItemStylePlain target:self action:@selector(openSources)];
-    [self resumeButton];
-    __weak SFPage *weak=self;
-    SFInkButton *hero=[SFInkButton new];
-    hero.backgroundColor=ink();hero.layer.cornerRadius=24;hero.layer.cornerCurve=kCACornerCurveContinuous;hero.clipsToBounds=YES;
-    hero.accessibilityIdentifier=@"Grundkurs";hero.accessibilityLabel=@"Grundlagen Elektrotechnik";
-    [hero addAction:[UIAction actionWithHandler:^(UIAction *action){[weak push:SFBasis object:nil];}] forControlEvents:UIControlEventTouchUpInside];
-    SFWindingView *art=[SFWindingView new];art.backgroundColor=ink();art.userInteractionEnabled=NO;art.translatesAutoresizingMaskIntoConstraints=NO;[hero addSubview:art];
-    UIStackView *words=[UIStackView new];words.translatesAutoresizingMaskIntoConstraints=NO;words.axis=UILayoutConstraintAxisVertical;words.spacing=12;words.userInteractionEnabled=NO;
-    UILabel *title=[self label:@"Grundlagen\nElektrotechnik" size:25 weight:UIFontWeightSemibold];
-    title.font=[UIFont fontWithName:@"Georgia-Italic" size:MIN(29,(self.view.bounds.size.width-60)/13)]?:title.font;
-    title.textColor=UIColor.whiteColor;title.adjustsFontSizeToFitWidth=YES;title.minimumScaleFactor=.72;
-    NSUInteger done=0,total=0;
-    for(NSDictionary *m in self.kurs.basics)for(NSString *qid in m[@"ids"]){total++;if([self.kurs.progress[qid][@"ok"] boolValue])done++;}
-    UILabel *status=[self label:[NSString stringWithFormat:@"%lu / %lu gelöst",(unsigned long)done,(unsigned long)total] size:12 weight:UIFontWeightMedium];status.textColor=UIColor.lightGrayColor;
-    UILabel *go=[self label:done?@"Weiterlernen   ↗":@"Einsteigen   ↗" size:15 weight:UIFontWeightSemibold];go.textColor=UIColor.whiteColor;
-    [words addArrangedSubview:status];[words addArrangedSubview:title];[words addArrangedSubview:go];[hero addSubview:words];
-    [NSLayoutConstraint activateConstraints:@[
-        [words.leadingAnchor constraintEqualToAnchor:hero.leadingAnchor constant:19],[words.topAnchor constraintEqualToAnchor:hero.topAnchor constant:20],[words.bottomAnchor constraintEqualToAnchor:hero.bottomAnchor constant:-20],
-        [art.trailingAnchor constraintEqualToAnchor:hero.trailingAnchor constant:9],[art.widthAnchor constraintEqualToAnchor:hero.widthAnchor multiplier:.43],[art.topAnchor constraintEqualToAnchor:hero.topAnchor],[art.bottomAnchor constraintEqualToAnchor:hero.bottomAnchor],
-        [words.trailingAnchor constraintEqualToAnchor:art.leadingAnchor constant:2]
-    ]];
-    [_stack addArrangedSubview:hero];
-    [self button:@"Fachthemen" detail:@"Alle Lernfelder und Vertiefungen" symbol:@"square.grid.2x2" dark:NO action:^(SFPage *p){[p push:SFPfad object:nil];}];
-    [self section:@"Werkzeuge"];[self toolsRow];
-    [self button:@"Schaltungslabor" detail:@"Strom und Spannung verändern" symbol:@"slider.horizontal.3" dark:NO action:^(SFPage *p){[p push:SFLabor object:nil];}];
-}
+#include "Entdecken.h"
 - (void)openSources{[self push:SFQuellen object:nil];}
 - (void)basics{
     self.navigationItem.title=@"Grundkurs";[self head:nil title:@"Grundlagen Elektrotechnik"];
@@ -232,7 +180,7 @@ typedef void(^SFAction)(SFPage *p);
     UISearchBar *search=(UISearchBar *)_stack.arrangedSubviews.firstObject;
     [search resignFirstResponder];[self populate:search.text?:@""];
 }
-- (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText{[self populate:searchText];}
+- (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText{if(_mode==SFLex)[self catalog:searchText];else [self populate:searchText];}
 - (void)searchBarSearchButtonClicked:(UISearchBar *)searchBar{[searchBar resignFirstResponder];}
 - (void)populate:(NSString *)query{
     for(UIView *v in [_list.arrangedSubviews copy])[v removeFromSuperview];
@@ -481,7 +429,7 @@ typedef void(^SFAction)(SFPage *p);
     self.window=[[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
     UITabBarController *tabs=[UITabBarController new];tabs.view.tintColor=ink();tabs.tabBar.tintColor=ink();
     UITabBarAppearance *appearance=[UITabBarAppearance new];[appearance configureWithOpaqueBackground];appearance.backgroundColor=paper();tabs.tabBar.standardAppearance=appearance;tabs.tabBar.scrollEdgeAppearance=appearance;
-    NSArray *titles=@[@"Lernen",@"Prüfung",@"Lernstand"],*icons=@[@"book.fill",@"doc.text",@"chart.bar"]; SFSicht modes[]={SFHeute,SFPruefung,SFStand};
+    NSArray *titles=@[@"Werkstatt",@"Lexikon",@"Training"],*icons=@[@"switch.2",@"book.fill",@"graduationcap.fill"]; SFSicht modes[]={SFHeute,SFLex,SFTraining};
     NSMutableArray *controllers=[NSMutableArray array];
     for(NSInteger i=0;i<3;i++){SFPage *page=[SFPage page:modes[i] object:nil];UINavigationController *n=[[UINavigationController alloc] initWithRootViewController:page];
         n.tabBarItem=[[UITabBarItem alloc] initWithTitle:titles[i] image:[UIImage systemImageNamed:icons[i]] tag:i];n.navigationBar.tintColor=ink();[controllers addObject:n];}
