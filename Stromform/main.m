@@ -4,7 +4,7 @@
 #import "Diagramm.h"
 #import <math.h>
 
-typedef NS_ENUM(NSInteger, SFSicht){SFHeute,SFPfad,SFPruefung,SFStand,SFLektion,SFFall,SFRunde,SFBericht,SFLabor,SFQuellen,SFBasis};
+typedef NS_ENUM(NSInteger, SFSicht){SFHeute,SFPfad,SFPruefung,SFStand,SFLektion,SFFall,SFRunde,SFBericht,SFLabor,SFQuellen,SFBasis,SFChapters};
 static UIColor *ink(void){return [UIColor colorWithWhite:.075 alpha:1];}
 static UIColor *paper(void){return [UIColor colorWithWhite:.966 alpha:1];}
 static NSString *fmtNum(double x){return [[NSString stringWithFormat:@"%.2f",x] stringByReplacingOccurrencesOfString:@"." withString:@","];}
@@ -16,11 +16,48 @@ static NSString *valueText(id v,NSDictionary *q){
     }
     return [v description]?:@"";
 }
-@interface SFPage:UIViewController <UITextFieldDelegate>
+// Parametric windings on a dark field, drawn at the current display scale.
+@interface SFWindingView : UIView
+@end
+@implementation SFWindingView
+- (void)drawRect:(CGRect)dirty {
+    CGContextRef ctx=UIGraphicsGetCurrentContext();
+    CGFloat w=self.bounds.size.width,h=self.bounds.size.height;
+    CGContextTranslateCTM(ctx,w*.54,h*.48);
+    CGContextScaleCTM(ctx,w/144,h/160);
+    CGContextRotateCTM(ctx,-.55);
+    for(int ring=0;ring<48;ring++){
+        CGFloat t=ring/47.;
+        CGFloat x=-52+104*t;
+        CGFloat r=38+10*sin(t*M_PI);
+        CGRect oval=CGRectMake(x-r*.48,-r,r*.96,2*r);
+        CGContextSetGrayFillColor(ctx,.06,1);
+        CGContextFillEllipseInRect(ctx,oval);
+        CGContextSetGrayStrokeColor(ctx,.38+.62*t,1);
+        CGContextSetLineWidth(ctx,ring%6==0?1.4:.75);
+        CGContextStrokeEllipseInRect(ctx,oval);
+    }
+    for(int i=1;i<=5;i++){
+        CGContextSetGrayStrokeColor(ctx,.95-i*.15,1);
+        CGContextStrokeEllipseInRect(ctx,CGRectMake(29+i*3,-38+i*5,46-i*6,76-i*10));
+    }
+}
+@end
+
+@interface SFInkButton : UIButton
+@end
+@implementation SFInkButton
+- (void)setHighlighted:(BOOL)highlighted {
+    [super setHighlighted:highlighted];
+    self.alpha=highlighted?.70:1;
+}
+@end
+
+@interface SFPage:UIViewController <UITextFieldDelegate,UISearchBarDelegate>
 @property(nonatomic) SFSicht mode;
 @property(nonatomic,strong) NSDictionary *object;
 @property(nonatomic,strong) UIScrollView *scroll;
-@property(nonatomic,strong) UIStackView *stack;
+@property(nonatomic,strong) UIStackView *stack,*list;
 @property(nonatomic,strong) UIButton *submitButton;
 @property(nonatomic,strong) UILabel *labResult;
 @property(nonatomic,strong) SFDiagramm *diagram;
@@ -58,7 +95,7 @@ typedef void(^SFAction)(SFPage *p);
 }
 - (void)head:(NSString *)k title:(NSString *)s{
     if(k.length){UILabel *ey=[self label:k.uppercaseString size:11 weight:UIFontWeightSemibold];ey.textColor=UIColor.darkGrayColor;
-    [_stack addArrangedSubview:ey];}UILabel *h=[self label:s size:33 weight:UIFontWeightBold];h.accessibilityTraits=UIAccessibilityTraitHeader;[_stack addArrangedSubview:h];
+    [_stack addArrangedSubview:ey];}UILabel *h=[self label:s size:_mode==SFRunde?22:30 weight:UIFontWeightSemibold];h.accessibilityTraits=UIAccessibilityTraitHeader;[_stack addArrangedSubview:h];
 }
 - (void)section:(NSString *)t{
     UILabel *h=[self label:t size:21 weight:UIFontWeightBold];h.accessibilityTraits=UIAccessibilityTraitHeader;[_stack addArrangedSubview:h];
@@ -78,7 +115,10 @@ typedef void(^SFAction)(SFPage *p);
     cfg.baseForegroundColor=dark?UIColor.whiteColor:ink();cfg.baseBackgroundColor=dark?ink():UIColor.whiteColor;
     cfg.background.backgroundColor=dark?ink():UIColor.whiteColor;cfg.cornerStyle=UIButtonConfigurationCornerStyleMedium;
     cfg.titleLineBreakMode=NSLineBreakByWordWrapping;cfg.subtitleLineBreakMode=NSLineBreakByWordWrapping;cfg.titlePadding=4;
-    cfg.contentInsets=NSDirectionalEdgeInsetsMake(13,15,13,15);
+    cfg.contentInsets=NSDirectionalEdgeInsetsMake(16,16,16,16);
+    cfg.cornerStyle=UIButtonConfigurationCornerStyleFixed;cfg.background.cornerRadius=17;
+    cfg.attributedTitle=[[NSAttributedString alloc] initWithString:t attributes:@{NSFontAttributeName:[[UIFontMetrics defaultMetrics] scaledFontForFont:[UIFont systemFontOfSize:16 weight:UIFontWeightSemibold]]}];
+    if(detail)cfg.attributedSubtitle=[[NSAttributedString alloc] initWithString:detail attributes:@{NSFontAttributeName:[UIFont preferredFontForTextStyle:UIFontTextStyleFootnote],NSForegroundColorAttributeName:dark?UIColor.lightGrayColor:UIColor.darkGrayColor}];
     if(symbol){cfg.image=[UIImage systemImageNamed:symbol]?:[UIImage systemImageNamed:@"circle.grid.2x2"];cfg.imagePadding=12;}
     __weak SFPage *weak=self;
     UIButton *b=[UIButton buttonWithConfiguration:cfg primaryAction:[UIAction actionWithHandler:^(__kindof UIAction *a){SFPage *p=weak;if(p)block(p);}]];
@@ -97,13 +137,15 @@ typedef void(^SFAction)(SFPage *p);
     for(UIView *v in [_stack.arrangedSubviews copy]){[_stack removeArrangedSubview:v];[v removeFromSuperview];}
     self.submitButton=nil;
     switch(_mode){
-        case SFHeute:[self home];break;case SFPfad:[self path];break;case SFPruefung:[self exams];break;case SFStand:[self stats];break;
+        case SFChapters:[self chapterList];break;case SFHeute:[self home];break;case SFPfad:[self path];break;case SFPruefung:[self exams];break;case SFStand:[self stats];break;
         case SFLektion:[self lesson];break;case SFFall:[self casePage];break;case SFRunde:[self quiz];break;case SFBericht:[self report];break;
         case SFLabor:[self lab];break;case SFQuellen:[self sources];break;case SFBasis:[self basics];break;
     }
 }
 - (void)moduleButton:(NSDictionary *)m{
-    NSString *sub=m[@"scope"];
+    NSUInteger solved=0;
+    for(NSString *qid in m[@"ids"])if([self.kurs.progress[qid][@"ok"] boolValue])solved++;
+    NSString *sub=solved?[NSString stringWithFormat:@"%@  ·  %lu/%lu",m[@"scope"],(unsigned long)solved,(unsigned long)[m[@"ids"] count]]:m[@"scope"];
     UIButton *row=[self button:m[@"title"] detail:sub symbol:m[@"symbol"] dark:NO action:^(SFPage *p){[p push:SFLektion object:m];}];
     if(m[@"basic"])row.accessibilityIdentifier=[@"basic." stringByAppendingString:[m[@"basic"] stringValue]];
 }
@@ -131,13 +173,33 @@ typedef void(^SFAction)(SFPage *p);
     }[_stack addArrangedSubview:line];
 }
 - (void)home{
-    self.navigationItem.title=@"Stromform";self.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"info.circle"] style:UIBarButtonItemStylePlain target:self action:@selector(openSources)];
-    [self section:@"Lernen"];[self resumeButton];
-    UIButton *hero=[self button:@"Grundlagen Elektrotechnik" detail:@"Vier kurze Lektionen für den Einstieg" symbol:@"bolt.circle.fill" dark:YES action:^(SFPage *p){[p push:SFBasis object:nil];}];
-    hero.accessibilityIdentifier=@"Grundkurs";
-    UIButtonConfiguration *cfg=hero.configuration;cfg.imagePlacement=NSDirectionalRectEdgeTop;cfg.imagePadding=13;cfg.contentInsets=NSDirectionalEdgeInsetsMake(21,20,20,20);hero.configuration=cfg;
-    [self button:@"Fachthemen" detail:@"Lernfelder nach Ausbildungsjahr" symbol:@"square.grid.2x2" dark:NO action:^(SFPage *p){[p push:SFPfad object:nil];}];
+    self.navigationItem.title=@"Stromform";
+    self.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"info.circle"] style:UIBarButtonItemStylePlain target:self action:@selector(openSources)];
+    [self resumeButton];
+    __weak SFPage *weak=self;
+    SFInkButton *hero=[SFInkButton new];
+    hero.backgroundColor=ink();hero.layer.cornerRadius=24;hero.layer.cornerCurve=kCACornerCurveContinuous;hero.clipsToBounds=YES;
+    hero.accessibilityIdentifier=@"Grundkurs";hero.accessibilityLabel=@"Grundlagen Elektrotechnik";
+    [hero addAction:[UIAction actionWithHandler:^(UIAction *action){[weak push:SFBasis object:nil];}] forControlEvents:UIControlEventTouchUpInside];
+    SFWindingView *art=[SFWindingView new];art.backgroundColor=ink();art.userInteractionEnabled=NO;art.translatesAutoresizingMaskIntoConstraints=NO;[hero addSubview:art];
+    UIStackView *words=[UIStackView new];words.translatesAutoresizingMaskIntoConstraints=NO;words.axis=UILayoutConstraintAxisVertical;words.spacing=12;words.userInteractionEnabled=NO;
+    UILabel *title=[self label:@"Grundlagen\nElektrotechnik" size:25 weight:UIFontWeightSemibold];
+    title.font=[UIFont fontWithName:@"Georgia-Italic" size:MIN(29,(self.view.bounds.size.width-60)/13)]?:title.font;
+    title.textColor=UIColor.whiteColor;title.adjustsFontSizeToFitWidth=YES;title.minimumScaleFactor=.72;
+    NSUInteger done=0,total=0;
+    for(NSDictionary *m in self.kurs.basics)for(NSString *qid in m[@"ids"]){total++;if([self.kurs.progress[qid][@"ok"] boolValue])done++;}
+    UILabel *status=[self label:[NSString stringWithFormat:@"%lu / %lu gelöst",(unsigned long)done,(unsigned long)total] size:12 weight:UIFontWeightMedium];status.textColor=UIColor.lightGrayColor;
+    UILabel *go=[self label:done?@"Weiterlernen   ↗":@"Einsteigen   ↗" size:15 weight:UIFontWeightSemibold];go.textColor=UIColor.whiteColor;
+    [words addArrangedSubview:status];[words addArrangedSubview:title];[words addArrangedSubview:go];[hero addSubview:words];
+    [NSLayoutConstraint activateConstraints:@[
+        [words.leadingAnchor constraintEqualToAnchor:hero.leadingAnchor constant:19],[words.topAnchor constraintEqualToAnchor:hero.topAnchor constant:20],[words.bottomAnchor constraintEqualToAnchor:hero.bottomAnchor constant:-20],
+        [art.trailingAnchor constraintEqualToAnchor:hero.trailingAnchor constant:9],[art.widthAnchor constraintEqualToAnchor:hero.widthAnchor multiplier:.43],[art.topAnchor constraintEqualToAnchor:hero.topAnchor],[art.bottomAnchor constraintEqualToAnchor:hero.bottomAnchor],
+        [words.trailingAnchor constraintEqualToAnchor:art.leadingAnchor constant:2]
+    ]];
+    [_stack addArrangedSubview:hero];
+    [self button:@"Fachthemen" detail:@"Alle Lernfelder und Vertiefungen" symbol:@"square.grid.2x2" dark:NO action:^(SFPage *p){[p push:SFPfad object:nil];}];
     [self section:@"Werkzeuge"];[self toolsRow];
+    [self button:@"Schaltungslabor" detail:@"Strom und Spannung verändern" symbol:@"slider.horizontal.3" dark:NO action:^(SFPage *p){[p push:SFLabor object:nil];}];
 }
 - (void)openSources{[self push:SFQuellen object:nil];}
 - (void)basics{
@@ -145,32 +207,112 @@ typedef void(^SFAction)(SFPage *p);
     for(NSDictionary *m in self.kurs.basics)[self moduleButton:m];
     [self button:@"Im Schaltungslabor ausprobieren" detail:nil symbol:@"slider.horizontal.3" dark:NO action:^(SFPage *p){[p push:SFLabor object:nil];}];
 }
+- (NSArray *)chapters:(NSDictionary *)root{
+    NSMutableArray *all=[NSMutableArray arrayWithObject:root];
+    for(NSDictionary *m in self.kurs.modules)if([m[@"parent"] isEqual:root[@"id"]])[all addObject:m];
+    return all;
+}
+- (void)chapterList{
+    self.navigationItem.title=@"Lektionen";
+    [self head:[NSString stringWithFormat:@"Lernfeld %@",_object[@"id"]] title:_object[@"title"]];
+    for(NSDictionary *m in [self chapters:_object])[self moduleButton:m];
+}
 - (void)path{
     self.navigationItem.title=@"Fachthemen";
-    if(!_filter)_filter=1;
-    UIButton *pick=[self button:_filter==5?@"Wirtschaft und Beruf":[NSString stringWithFormat:@"%ld. Ausbildungsjahr",(long)_filter] detail:@"Bereich auswählen" symbol:@"chevron.down" dark:NO action:^(SFPage *p){}];
-    __weak SFPage *weak=self;NSMutableArray *actions=[NSMutableArray array];
-    for(NSInteger i=1;i<=5;i++){
-        NSString *t=i==5?@"Wirtschaft und Beruf":[NSString stringWithFormat:@"%ld. Ausbildungsjahr",(long)i];
-        UIAction *a=[UIAction actionWithTitle:t image:nil identifier:nil handler:^(UIAction *action){weak.filter=i;[weak render];}];
-        a.state=i==_filter?UIMenuElementStateOn:UIMenuElementStateOff;[actions addObject:a];
+    UISearchBar *search=[UISearchBar new];search.placeholder=@"Thema oder Formel suchen";search.searchBarStyle=UISearchBarStyleMinimal;search.delegate=self;
+    [_stack addArrangedSubview:search];
+    UISegmentedControl *years=[[UISegmentedControl alloc] initWithItems:@[@"Alle",@"1. J.",@"2. J.",@"3. J.",@"4. J.",@"WiSo"]];
+    years.selectedSegmentIndex=_filter;
+    [years addTarget:self action:@selector(selectYear:) forControlEvents:UIControlEventValueChanged];[_stack addArrangedSubview:years];
+    _list=[UIStackView new];_list.axis=UILayoutConstraintAxisVertical;_list.spacing=8;[_stack addArrangedSubview:_list];
+    [self populate:@""];
+}
+- (void)selectYear:(UISegmentedControl *)sender{
+    _filter=sender.selectedSegmentIndex;
+    UISearchBar *search=(UISearchBar *)_stack.arrangedSubviews.firstObject;
+    [search resignFirstResponder];[self populate:search.text?:@""];
+}
+- (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText{[self populate:searchText];}
+- (void)searchBarSearchButtonClicked:(UISearchBar *)searchBar{[searchBar resignFirstResponder];}
+- (void)populate:(NSString *)query{
+    for(UIView *v in [_list.arrangedSubviews copy])[v removeFromSuperview];
+    UIStackView *outer=_stack;_stack=_list;
+    for(NSDictionary *m in self.kurs.modules){
+        NSInteger y=[m[@"year"] integerValue];
+        if(_filter && (_filter==5?y!=0:y!=_filter))continue;
+        if(query.length){
+            NSString *haystack=[NSString stringWithFormat:@"%@ %@ %@ %@ %@",m[@"title"],m[@"scope"],m[@"principle"],m[@"example"],m[@"trap"]];
+            if([haystack localizedStandardContainsString:query])[self moduleButton:m];
+            continue;
+        }
+        if(m[@"parent"])continue;
+        NSArray *chapters=[self chapters:m];
+        NSString *code=y?[NSString stringWithFormat:@"LF %02ld",(long)[m[@"id"] integerValue]]:@"WiSo";
+        NSString *detail=chapters.count>1?[NSString stringWithFormat:@"%@    ·    %lu Lektionen",code,(unsigned long)chapters.count]:code;
+        UIButton *row=[self button:m[@"title"] detail:detail symbol:m[@"symbol"] dark:NO action:^(SFPage *p){[p push:chapters.count>1?SFChapters:SFLektion object:m];}];
+        row.accessibilityIdentifier=[NSString stringWithFormat:@"topic.%@",m[@"id"]];
     }
-    pick.menu=[UIMenu menuWithTitle:@"Ausbildungsbereich" children:actions];pick.showsMenuAsPrimaryAction=YES;
-    for(NSDictionary *m in self.kurs.modules){NSInteger y=[m[@"year"] integerValue];if(_filter==5?y==0:y==_filter)[self moduleButton:m];}
+    if(!_stack.arrangedSubviews.count)[self body:@"Kein Treffer. Suche in allen Jahren oder kürze den Begriff."];
+    _stack=outer;
 }
 - (void)setLessonStep:(NSInteger)i{_lessonStep=i;[self render];[self.scroll setContentOffset:CGPointZero animated:NO];}
+- (void)figure:(NSInteger)topic{
+    if(topic!=16 && topic!=18 && topic!=25)return;
+    UIGraphicsImageRenderer *renderer=[[UIGraphicsImageRenderer alloc]initWithSize:CGSizeMake(320,148)];
+    UIImage *plot=[renderer imageWithActions:^(UIGraphicsImageRendererContext *ctx){
+        CGContextRef c=ctx.CGContext;
+        void (^line)(CGFloat,CGFloat,CGFloat,CGFloat)=^(CGFloat x,CGFloat y,CGFloat a,CGFloat b){
+            CGContextMoveToPoint(c,x,y);CGContextAddLineToPoint(c,a,b);CGContextStrokePath(c);
+        };
+        void (^note)(NSString *,CGFloat,CGFloat)=^(NSString *s,CGFloat x,CGFloat y){
+            [s drawAtPoint:CGPointMake(x,y) withAttributes:@{NSFontAttributeName:[UIFont monospacedSystemFontOfSize:12 weight:UIFontWeightMedium],NSForegroundColorAttributeName:ink()}];
+        };
+        CGContextSetRGBStrokeColor(c,0,0,0,.12);CGContextSetLineWidth(c,.6);
+        for(int i=20;i<=300;i+=10)line(i,14,i,124);
+        for(int i=14;i<=124;i+=10)line(20,i,300,i);
+        [ink() setStroke];
+        if(topic==16){
+            line(20,74,300,74);line(20,14,20,124);
+            CGFloat dash[]={4,4};CGContextSetLineDash(c,0,dash,2);line(20,38.64,300,38.64);CGContextSetLineDash(c,0,NULL,0);
+            CGContextSetLineWidth(c,2.4);CGContextMoveToPoint(c,20,74);
+            for(int i=1;i<=280;i++)CGContextAddLineToPoint(c,20+i,74-50*sin(i*M_PI/140));
+            CGContextStrokePath(c);note(@"Û",86,5);note(@"Ueff",255,20);note(@"0",6,66);note(@"10 ms",143,79);note(@"20 ms",263,80);
+        }else{
+            BOOL z=topic==18;CGFloat x=z?117:170;
+            CGContextSetLineWidth(c,2);line(42,120,x,120);line(x,120,x,20);line(42,120,x,20);
+            line(x-10,120,x-10,110);line(x-10,110,x,110);
+            CGContextSetLineWidth(c,1);CGContextAddArc(c,42,120,26,-atan(100/(x-42)),0,0);CGContextStrokePath(c);
+            note(@"φ",72,101);note(z?@"R = 30 Ω":@"P = 920 W",53,127);
+            note(z?@"X = 40 Ω":@"Q = 690 var",x+12,62);
+            note(z?@"Z = 50 Ω":@"S = 1150 VA",21,30);
+        }
+    }];
+    UIImageView *v=[[UIImageView alloc]initWithImage:plot];v.contentMode=UIViewContentModeScaleAspectFit;
+    [v.heightAnchor constraintEqualToAnchor:v.widthAnchor multiplier:148./320].active=YES;
+    [v setContentCompressionResistancePriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisHorizontal];
+    [_stack addArrangedSubview:v];
+}
 - (void)lesson{
     NSDictionary *m=_object;self.navigationItem.title=m[@"title"];
+    self.navigationItem.leftItemsSupplementBackButton=YES;
+    self.navigationItem.leftBarButtonItem=[[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"plus.forwardslash.minus"] style:UIBarButtonItemStylePlain target:self action:@selector(openCalculator)];
     self.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"info.circle"] style:UIBarButtonItemStylePlain target:self action:@selector(lessonSources)];
     NSArray *steps=@[@"Verstehen",@"Beispiel",@"Üben"];UISegmentedControl *seg=[[UISegmentedControl alloc] initWithItems:steps];
     seg.selectedSegmentIndex=_lessonStep;[seg addTarget:self action:@selector(lessonChanged:) forControlEvents:UIControlEventValueChanged];[_stack addArrangedSubview:seg];
     if(_lessonStep==0){
+        if(m[@"formula"]){
+            UILabel *formula=[self label:m[@"formula"] size:19 weight:UIFontWeightSemibold];
+            formula.textAlignment=NSTextAlignmentCenter;formula.textColor=UIColor.whiteColor;formula.backgroundColor=ink();formula.layer.cornerRadius=16;formula.clipsToBounds=YES;
+            [formula.heightAnchor constraintGreaterThanOrEqualToConstant:70].active=YES;[_stack addArrangedSubview:formula];
+        }
         [self card:m[@"title"] text:m[@"principle"] dark:NO];
         [self button:@"Zum Beispiel" detail:nil symbol:@"arrow.right" dark:YES action:^(SFPage *p){[p setLessonStep:1];}];
     }else if(_lessonStep==1){
-        [self card:@"Beispiel" text:m[@"example"] dark:NO];
+        [self figure:[m[@"id"] integerValue]];[self card:@"Beispiel" text:m[@"example"] dark:NO];
         [self body:m[@"trap"]];
         [self button:@"Zur Übung" detail:nil symbol:@"arrow.right" dark:YES action:^(SFPage *p){[p setLessonStep:2];}];
+        if([m[@"title"] hasPrefix:@"Transformator"])[self button:@"Transformator in 3D" detail:nil symbol:@"cube" dark:NO action:^(SFPage *p){[p models:3];}];
+        if([m[@"title"] hasPrefix:@"Spule"])[self button:@"Spule in 3D" detail:nil symbol:@"cube" dark:NO action:^(SFPage *p){[p models:1];}];
         if([m[@"basic"] integerValue]==2 || [m[@"id"] integerValue]==1)[self button:@"Widerstand in 3D" detail:nil symbol:@"cube" dark:NO action:^(SFPage *p){[p models:0];}];
         if([m[@"basic"] integerValue]==3)[self button:@"Schaltungslabor öffnen" detail:nil symbol:@"slider.horizontal.3" dark:NO action:^(SFPage *p){[p push:SFLabor object:nil];}];
     }else{

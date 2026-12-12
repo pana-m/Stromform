@@ -1,1 +1,3307 @@
-{"catalog":[{"id":1,"title":"Stromkreise","scope":"Ohm, Leistung und Wechselstrom","year":1,"icon":"wave","principle":"Spannung liegt zwischen zwei Punkten an. Strom fließt durch einen Zweig. In der Reihenschaltung ist der Strom überall gleich, in parallelen Zweigen die Spannung.","example":"An 24 V liegen 20 Ω und 40 Ω in Reihe. Insgesamt sind es 60 Ω, also 0,4 A. Am größeren Widerstand fallen 16 V ab.","trap":"Ein Effektivwert beschreibt die gleiche Wärmewirkung wie eine Gleichgröße am selben ohmschen Widerstand. Der Spitzenwert eines Sinus ist um den Faktor √2 größer.","sources":["nrw"],"ids":["1.1","1.2","1.3","1.4","1.5","1.6"],"symbol":"waveform.path.ecg"},{"id":2,"title":"Installation","scope":"Leitungsweg, Pläne und Auslegung","year":1,"icon":"plan","principle":"Ein Grundriss zeigt Montageorte. Ein Stromlaufplan zeigt elektrische Verbindungen. Für den Leitungsquerschnitt zählen unter anderem Betriebsstrom, Verlegeart, Häufung, Temperatur, Spannungsfall und Abschaltbedingungen.","example":"Im 24-V-Modell mit 10 m einfacher Strecke durchfließt derselbe Strom Hin- und Rückleiter. Für Kupfer mit ρ = 0,0175 Ω·mm²/m und 1,5 mm² ergeben sich rund 0,233 Ω Schleifenwiderstand.","trap":"Die Länge im Grundriss ist meist nur der einfache Weg. Bei bereits angegebener Schleifenlänge wäre eine weitere Verdopplung falsch.","sources":["nrw"],"ids":["2.1","2.2","2.3","2.4","2.5","2.6"],"symbol":"powerplug"},{"id":3,"title":"Steuerungstechnik","scope":"Kontakte, Selbsthaltung und Regelkreis","year":1,"icon":"branch","principle":"Bei einer Steuerung wirkt ein Eingang auf den Ausgang. Bei einer Regelung wird die Ausgangsgröße als Istwert zurückgeführt und mit dem Sollwert verglichen.","example":"Eine Selbsthaltung nutzt einen Hilfsschließer parallel zum Starttaster. Ein Stopptaster in Reihe unterbricht beide Pfade.","trap":"Ein normaler SPS-Eingang oder ein einfacher Stopptaster allein stellt keine bewertete Sicherheitsfunktion dar.","sources":["nrw"],"ids":["3.1","3.2","3.3","3.4","3.5","3.6"],"symbol":"switch.2"},{"id":4,"title":"Netzwerktechnik","scope":"IP-Adressen, Dienste und Diagnose","year":1,"icon":"net","principle":"Ein Switch verbindet Geräte im lokalen Netz. Ein Router vermittelt zwischen Netzen. DHCP verteilt Konfigurationen, DNS löst Namen in Adressen auf.","example":"Bei 192.168.10.20/24 ist 192.168.10.0 das Netz. Ein lokales Panel kann ein Gerät im selben Subnetz ohne Standardgateway erreichen, wenn VLAN und Verbindung passen.","trap":"Ein erfolgreicher Ping bestätigt eine IP-Antwort. Die Funktion der Gebäudevisualisierung muss zusätzlich auf Anwendungsebene geprüft werden.","sources":["nrw"],"ids":["4.1","4.2","4.3","4.4","4.5","4.6"],"symbol":"network"},{"id":5,"title":"Schutztechnik","scope":"RCD, Leitungsschutz und Netzformen","year":2,"icon":"shield","principle":"Ein reiner FI-Schalter (RCCB) überwacht die Summe der Ströme in den aktiven Leitern. Ein Leitungsschutzschalter reagiert auf Überlast und Kurzschluss. Ein FI/LS vereint beide Funktionen.","example":"Im einphasigen Modell fließen 5,00 A über L hin und 4,96 A über N zurück. 40 mA nehmen einen anderen Rückweg. Der RCD erfasst diese Differenz.","trap":"Die Kennzeichnung 40 A / 30 mA nennt zwei Größen. 40 A ist der Bemessungsstrom, 30 mA der Bemessungsdifferenzstrom.","sources":["nrw","abb","ls","dguv"],"ids":["5.1","5.2","5.3","5.4","5.5","5.6","5.7","5.8","5.9"],"symbol":"shield.lefthalf.filled"},{"id":6,"title":"Prüfen und Messen","scope":"Messverfahren und Prüfprotokolle","year":2,"icon":"meter","principle":"Besichtigen, Erproben und Messen liefern unterschiedliche Nachweise. Erst die gemeinsame Bewertung mit Prüfkriterien und eindeutiger Zuordnung macht aus Messwerten ein verwertbares Prüfergebnis.","example":"Ein Protokoll enthält für zwei Stromkreise denselben Messwert, aber keine Stromkreiskennzeichen. Auch bei plausiblen Zahlen bleibt offen, welches Ergebnis zu welchem Anlagenteil gehört.","trap":"Ein Durchgangssummer liefert nur eine Schwellenanzeige. Ein belastbarer Nachweis braucht ein geeignetes Prüfverfahren und nachvollziehbare Messwerte.","sources":["nrw","dguv","law"],"ids":["6.1","6.2","6.3","6.4","6.5","6.6","6.7"],"symbol":"gauge"},{"id":7,"title":"SPS und Logik","scope":"Zeitglieder, Flanken und Verriegelung","year":2,"icon":"logic","principle":"Bei einer typischen zyklischen SPS wird das Eingangsabbild gelesen, das Programm verarbeitet und das Ausgangsabbild ausgegeben. Ein TON schaltet nach ununterbrochener Einschaltzeit.","example":"Für eine Kuhbürste gilt im Modell: Freigabe UND Tierkontakt UND kein Störsignal. Wird die Freigabe 0, muss der Fahrbefehl unabhängig vom Kontakt 0 werden.","trap":"Ein Eingang mit Öffnerkontakt kann im gesunden Ruhezustand eine logische 1 liefern. Kontaktart und logische Abfrage sind verschiedene Dinge.","sources":["nrw"],"ids":["7.1","7.2","7.3","7.4","7.5","7.6","7.7"],"symbol":"cpu"},{"id":8,"title":"Antriebstechnik","scope":"Drehstrom, Typenschild und Schlupf","year":2,"icon":"motor","principle":"Die Synchrondrehzahl hängt von Frequenz f und Polpaarzahl p ab: nₛ = 60 · f / p. Beim Asynchronmotor läuft der Rotor im Motorbetrieb langsamer als das Drehfeld.","example":"Vier Pole entsprechen zwei Polpaaren. Bei 50 Hz dreht das Feld mit 1.500 min⁻¹. Läuft der Rotor mit 1.440 min⁻¹, beträgt der Schlupf 4 %.","trap":"Die Spannung auf dem Typenschild gehört zur angegebenen Schaltungsart. Erst die zulässige Wicklungsspannung mit der tatsächlichen Netzspannung vergleichen.","sources":["nrw"],"ids":["8.1","8.2","8.3","8.4","8.5","8.6","8.7"],"symbol":"gearshape.2"},{"id":9,"title":"Gebäudekommunikation","scope":"KNX, Datenpunkte und Busdiagnose","year":3,"icon":"net","principle":"Bei KNX adressiert die physikalische Adresse ein bestimmtes Gerät. Gruppenadressen verbinden Kommunikationsobjekte zu einer Funktion. Der Datenpunkttyp beschreibt die Bedeutung bzw. Codierung eines Wertes.","example":"Ein Taster sendet einen 1-Bit-Schaltbefehl an eine Gruppenadresse. Der Aktorkanal muss ein passendes Kommunikationsobjekt mit dieser Adresse verknüpfen.","trap":"Eine bestätigte Buskommunikation beweist noch nicht, dass die Leuchte arbeitet. Telegramm, Aktorkanal und Last bilden getrennte Diagnoseabschnitte.","sources":["nrw","knx"],"ids":["9.1","9.2","9.3","9.4","9.5","9.6"],"symbol":"antenna.radiowaves.left.and.right"},{"id":10,"title":"Haustechnik","scope":"Wärme, Lüftung und Betriebsdaten","year":3,"icon":"heat","principle":"Eine Wärmepumpe gibt mehr Wärmeenergie ab, als sie elektrische Energie aufnimmt, weil sie Umweltwärme nutzt. Die Jahresarbeitszahl bezieht sich auf Energiemengen über ein ganzes Jahr bei festgelegter Bilanzgrenze.","example":"12.000 kWh abgegebene Wärme und 3.000 kWh eingesetzter Strom ergeben eine Jahresarbeitszahl von 4. Ein einzelner Betriebspunkt beschreibt dagegen den COP.","trap":"Eine hohe Vorlauftemperatur vergrößert bei gleicher Quelle den Temperaturhub. Sie kann die Effizienz verschlechtern.","sources":["nrw","uba"],"ids":["10.1","10.2","10.3","10.4","10.5"],"symbol":"house"},{"id":11,"title":"PV und Speicher","scope":"Energiefluss, Eigenverbrauch und Lastmanagement","year":3,"icon":"sun","principle":"Die Eigenverbrauchsquote setzt selbst genutzten Solarstrom ins Verhältnis zur PV-Erzeugung. Der Autarkiegrad setzt ihn ins Verhältnis zum Stromverbrauch. Beide brauchen denselben Zeitraum und eindeutige Zählergrenzen.","example":"Eine Anlage erzeugt 6.000 kWh. Davon werden 2.400 kWh direkt genutzt. Bei 4.000 kWh Jahresverbrauch ergeben sich 40 % Eigenverbrauchsquote und 60 % Autarkiegrad, hier ohne Speicher.","trap":"kWp beschreibt die Nennleistung der Module unter Prüfbedingungen. kWh ist eine Energiemenge über einen Zeitraum.","sources":["nrw"],"ids":["11.1","11.2","11.3","11.4","11.5","11.6"],"symbol":"sun.max"},{"id":12,"title":"Anlagenplanung","scope":"Kundenauftrag, Varianten und Kalkulation","year":4,"icon":"plan","principle":"Ein Auftrag beginnt mit überprüfbaren Anforderungen. Aus Bestand, Nutzung und Randbedingungen entstehen Varianten. Die Entscheidung berücksichtigt technische Eignung, Investition und Betriebskosten.","example":"Für einen Flur verlangt der Kunde, dass sich das Licht nach dem letzten erfassten Bewegungssignal nach drei Minuten ausschaltet. Daraus lässt sich ein Abnahmetest formulieren.","trap":"Eine unklare Anforderung wie „möglichst sparsam“ wird erst mit Nutzungsprofil, Vergleichswert und messbarem Ziel prüfbar.","sources":["nrw","bibb"],"ids":["12.1","12.2","12.3","12.4","12.5"],"symbol":"pencil.and.ruler"},{"id":13,"title":"Änderung und Übergabe","scope":"Bestand, Versionen und Nachweise","year":4,"icon":"files","principle":"Vor einer Änderung braucht der Betrieb einen verlässlichen Ausgangsstand. Betroffene Schnittstellen, Stromkreise und Funktionen bestimmen den Umfang der nachfolgenden Prüfung.","example":"Nach dem Umbau einer Flursteuerung funktioniert das Zentral-Aus, aber nicht der Handbetrieb. Ein Testplan mit beiden Betriebsarten hätte den Fehler vor der Übergabe sichtbar gemacht.","trap":"Ein gesichertes Projekt hilft nur dann beim Wiederherstellen, wenn Version, Anlage und benötigte Werkzeuge eindeutig zugeordnet sind.","sources":["nrw","bibb"],"ids":["13.1","13.2","13.3","13.4","13.5"],"symbol":"doc.on.doc"},{"id":14,"title":"Wirtschaft und Beruf","scope":"Kosten, Qualität und Zusammenarbeit","year":0,"icon":"case","principle":"Im Prüfungsbereich Wirtschafts- und Sozialkunde werden Zusammenhänge der Berufs- und Arbeitswelt anhand praktischer Situationen beurteilt. Diese Einheit übt Kostenverständnis, Kommunikation und Arbeitsorganisation.","example":"Ein Angebot über 1.000 € netto mit 19 % Umsatzsteuer ergibt 1.190 € brutto. Der Steueranteil ist kein zusätzlicher Gewinn.","trap":"Umsatz und Gewinn sind verschiedene Größen. Ob ein Auftrag wirtschaftlich war, zeigt sich nach Berücksichtigung der zugehörigen Kosten.","sources":["law","bibb"],"ids":["14.1","14.2","14.3","14.4","14.5"],"symbol":"briefcase"}],"bank":{"1.1":{"id":"1.1","mod":1,"type":"calc","prompt":"Ein 24-V-Netzteil speist 120 Ω. Welcher Strom fließt in Milliampere?","answer":200,"options":[],"why":"I = U / R = 24 / 120 = 0,2 A. Für Milliampere mit 1.000 multiplizieren.","unit":"mA","tol":0.5},"1.2":{"id":"1.2","mod":1,"type":"choice","prompt":"An welchem Bauteil liegt im gezeigten Kreis die größere Spannung?","answer":"Am 40-Ω-Widerstand","options":["Am 40-Ω-Widerstand","Am 20-Ω-Widerstand","An beiden dieselbe"],"why":"Derselbe Strom durchfließt beide Widerstände. U = R · I liefert 16 V und 8 V.","figure":"series"},"1.3":{"id":"1.3","mod":1,"type":"calc","prompt":"Zwei 60-Ω-Widerstände sind parallel geschaltet. Wie groß ist der Ersatzwiderstand?","answer":30,"options":[],"why":"Bei zwei gleichen parallelen Widerständen halbiert sich der Einzelwert. Allgemein gilt 1/R = 1/R₁ + 1/R₂.","unit":"Ω","tol":0.1},"1.4":{"id":"1.4","mod":1,"type":"calc","prompt":"Ein sinusförmiges Signal hat einen Spitzenwert von 34 V. Berechne den Effektivwert auf eine Nachkommastelle.","answer":24,"options":[],"why":"Ueff = 34 / √2 ≈ 24,04 V.","unit":"V","tol":0.1},"1.5":{"id":"1.5","mod":1,"type":"choice","prompt":"Eine Glühlampe im 24-V-Modellkreis ist unterbrochen. Welche Größe fällt im einzigen Strompfad auf null?","answer":"Der Strom","options":["Der Strom","Die Quellenspannung","Der Innenwiderstand der Quelle"],"why":"Ohne geschlossenen Pfad fließt kein stationärer Strom. Die Quelle kann weiter Spannung liefern."},"1.6":{"id":"1.6","mod":1,"type":"calc","prompt":"Eine Spule wird als Reihenschaltung aus R und Xᴸ modelliert. Z = 50 Ω, R = 30 Ω. Berechne Xᴸ.","answer":40,"options":[],"why":"Z² = R² + Xᴸ². Also Xᴸ = √(2.500 − 900) = 40 Ω.","unit":"Ω","tol":0.1},"2.1":{"id":"2.1","mod":2,"type":"choice","prompt":"Der Trockenbau schließt morgen die Installationswand. Was brauchst du für die spätere Zuordnung der Leitungen?","answer":"Beschriftung und dokumentierte Leitungswege mit Bezugspunkten","options":["Beschriftung und dokumentierte Leitungswege mit Bezugspunkten","Nur ein Foto der geschlossenen Wand","Ausschließlich die Rechnung für das Material"],"why":"Eine nachvollziehbare Zuordnung verbindet Leitungskennzeichen, Verlauf und Anlagenunterlagen."},"2.2":{"id":"2.2","mod":2,"type":"calc","prompt":"Kupferleitung, 20 m einfacher Weg, 2,5 mm², ρ = 0,0175 Ω·mm²/m. Bestimme den Widerstand von Hin- und Rückleiter zusammen.","answer":0.28,"options":[],"why":"R = ρ · 2l / A = 0,0175 · 40 / 2,5 = 0,28 Ω.","unit":"Ω","tol":0.005},"2.3":{"id":"2.3","mod":2,"type":"calc","prompt":"Bei 8 A und 0,28 Ω Schleifenwiderstand beträgt der Spannungsfall wie viel?","answer":2.24,"options":[],"why":"ΔU = I · R = 8 · 0,28 = 2,24 V. Bei 24 V Versorgung ist das bereits ein deutlicher Anteil.","unit":"V","tol":0.01},"2.4":{"id":"2.4","mod":2,"type":"choice","prompt":"Mehrere belastete Leitungen liegen zusammen in Wärmedämmung. Welche Annahme aus einer alten Berechnung wird fraglich?","answer":"Die zulässige Strombelastbarkeit","options":["Die zulässige Strombelastbarkeit","Der Gleichzeitigkeitsfaktor der angeschlossenen Verbraucher","Der Bemessungsstrom auf dem Typenschild der Last"],"why":"Wärme kann schlechter abgeführt werden. Verlegebedingungen müssen anhand der maßgebenden Tabellen neu bewertet werden."},"2.5":{"id":"2.5","mod":2,"type":"choice","prompt":"Zwei Stellen sollen eine Leuchte unabhängig umschalten. Welche klassische Schaltung passt?","answer":"Wechselschaltung","options":["Wechselschaltung","Ausschaltung mit zwei Schließern in Reihe","Reihenschaltung zweier Leuchten"],"why":"Zwei Wechselschalter wählen jeweils einen von zwei korrespondierenden Leitern."},"2.6":{"id":"2.6","mod":2,"type":"order","prompt":"Bringe den Planungsweg für einen neuen Stromkreis in eine sinnvolle Reihenfolge.","answer":["Nutzungsanforderung klären","Last und Leitungsweg ermitteln","Schutz und Leitung dimensionieren","Ergebnis in den Plan übernehmen"],"options":["Nutzungsanforderung klären","Last und Leitungsweg ermitteln","Schutz und Leitung dimensionieren","Ergebnis in den Plan übernehmen"],"why":"Die Berechnung benötigt Last und Verlegebedingungen. Der Plan hält das überprüfte Ergebnis fest."},"3.1":{"id":"3.1","mod":3,"type":"choice","prompt":"S1 ist offen, S2 geschlossen. Welchen Zustand hat die Lampe?","answer":"Sie ist aus","options":["Sie ist aus","Sie leuchtet","Sie blinkt"],"why":"In der Reihenschaltung muss jeder Kontakt leiten. S1 unterbricht den Strompfad.","figure":"contacts"},"3.2":{"id":"3.2","mod":3,"type":"choice","prompt":"Nach Loslassen von Start hält K1 an. Welches Element überbrückt den Starttaster bei einer Selbsthaltung?","answer":"Ein Schließer von K1","options":["Ein Schließer von K1","Ein Öffner von K1 in Reihe","Die Spule eines zweiten Schützes"],"why":"Der Hilfskontakt schließt, wenn K1 anzieht, und hält den Strompfad geschlossen."},"3.3":{"id":"3.3","mod":3,"type":"choice","prompt":"Eine Lüftung läuft bei Tastendruck acht Minuten ohne Rückmeldung der Luftqualität. Was liegt vor?","answer":"Eine zeitabhängige Steuerung","options":["Eine zeitabhängige Steuerung","Eine CO₂-Regelung","Eine Drehzahlregelung"],"why":"Ohne zurückgeführten Istwert der Zielgröße bildet sich kein geschlossener Regelkreis."},"3.4":{"id":"3.4","mod":3,"type":"order","prompt":"Ordne die Glieder eines Temperaturregelkreises ab der gemessenen Raumtemperatur.","answer":["Temperaturfühler erfasst Istwert","Regler vergleicht mit Sollwert","Ventilantrieb verändert Durchfluss","Raumtemperatur reagiert"],"options":["Temperaturfühler erfasst Istwert","Regler vergleicht mit Sollwert","Ventilantrieb verändert Durchfluss","Raumtemperatur reagiert"],"why":"Die neue Raumtemperatur wird wieder gemessen. Damit schließt sich der Kreis."},"3.5":{"id":"3.5","mod":3,"type":"choice","prompt":"Eine Schützspule ist spannungslos. Welcher Hilfskontakt ist im unbetätigten Zustand leitend?","answer":"Öffner","options":["Öffner","Schließer","Beide grundsätzlich"],"why":"Öffner sind in Ruhestellung geschlossen. Schaltpläne stellen üblicherweise die unbetätigte Lage dar."},"3.6":{"id":"3.6","mod":3,"type":"choice","prompt":"Ein Thermostat schaltet bei 19,5 °C ein und bei 20,5 °C aus. Warum verwendet er zwei Schwellen?","answer":"Die Hysterese verhindert ständiges Schalten nahe dem Sollwert","options":["Die Hysterese verhindert ständiges Schalten nahe dem Sollwert","Damit die Messung schneller erfolgt","Damit der Sensor keinen Istwert braucht"],"why":"Die beiden Schaltschwellen geben dem System ein Temperaturband."},"4.1":{"id":"4.1","mod":4,"type":"choice","prompt":"Die Visualisierung ist über die IP-Adresse erreichbar, über ihren Namen nicht. Welchen Dienst prüfst du zuerst?","answer":"DNS","options":["DNS","PoE","NTP"],"why":"Die IP-Verbindung funktioniert bereits. Die Namensauflösung ist der gezielte nächste Prüfschritt."},"4.2":{"id":"4.2","mod":4,"type":"choice","prompt":"Ein Panel hat 192.168.10.37/24. Welches Ziel liegt im gleichen IPv4-Subnetz?","answer":"192.168.10.240","options":["192.168.10.240","192.168.11.37","192.168.100.37"],"why":"Bei /24 bestimmen die ersten 24 Bit, hier die ersten drei Zahlenblöcke, das Netz."},"4.3":{"id":"4.3","mod":4,"type":"choice","prompt":"Eine Kamera meldet fehlende Leistung am PoE-Switch. Welche zwei Angaben gehören zusammen?","answer":"Leistung je Port und Gesamtbudget des Switches","options":["Leistung je Port und Gesamtbudget des Switches","SSID und DNS-Suffix","Kabelmantelfarbe und Portnummer"],"why":"Auch bei ausreichender Einzelleistung kann das Gesamtbudget bereits ausgeschöpft sein."},"4.4":{"id":"4.4","mod":4,"type":"choice","prompt":"Zwei Geräte nutzen dieselbe feste IPv4-Adresse. Was erklärt die wechselnde Erreichbarkeit?","answer":"Ein Adresskonflikt","options":["Ein Adresskonflikt","Zu viele DNS-Einträge allein","Ein fehlender Zeitzonenabgleich"],"why":"Unterschiedliche MAC-Adressen beanspruchen dieselbe IP im lokalen Netz."},"4.5":{"id":"4.5","mod":4,"type":"order","prompt":"Ordne die Diagnose vom Übertragungsmedium bis zur Visualisierung.","answer":["Kabel und Linkstatus prüfen","IP-Konfiguration vergleichen","Erreichbarkeit des Ziels testen","Anwendungsdienst prüfen"],"options":["Kabel und Linkstatus prüfen","IP-Konfiguration vergleichen","Erreichbarkeit des Ziels testen","Anwendungsdienst prüfen"],"why":"Jede Stufe setzt die darunterliegende voraus. So bleibt der Fehlerbereich überschaubar."},"4.6":{"id":"4.6","mod":4,"type":"calc","prompt":"Ein PoE-Switch stellt 60 W Budget bereit. Drei Geräte beanspruchen je 12 W. Wie viel bleibt rechnerisch übrig?","answer":24,"options":[],"why":"60 − 3 · 12 = 24 W. Für die Planung sind zusätzlich die zulässigen Portleistungen zu prüfen.","unit":"W","tol":0.1},"5.1":{"id":"5.1","mod":5,"type":"calc","prompt":"Im Modell fließen über L 2,40 A und über N 2,37 A zurück. Wie groß ist der Differenzstrom?","answer":30,"options":[],"why":"2,40 − 2,37 = 0,03 A = 30 mA. Das gilt hier für gleichförmige, gegenläufige Ströme.","unit":"mA","tol":0.1},"5.2":{"id":"5.2","mod":5,"type":"choice","prompt":"Ein RCCB trägt die Aufschrift 40 A / 0,03 A. Welche Angabe beschreibt seine Fehlerstromempfindlichkeit?","answer":"0,03 A","options":["0,03 A","40 A","Die Summe beider Werte"],"why":"0,03 A ist IΔn, der Bemessungsdifferenzstrom. 40 A beschreibt den Bemessungsstrom."},"5.3":{"id":"5.3","mod":5,"type":"choice","prompt":"Was unterscheidet einen FI/LS von einem reinen RCCB?","answer":"Der FI/LS besitzt zusätzlich einen Überstromschutz","options":["Der FI/LS besitzt zusätzlich einen Überstromschutz","Er braucht keinen Schutzleiter in der Anlage","Er misst nur die Spannung"],"why":"Ein RCBO kombiniert Fehlerstrom- und Überstromschutz in einem Gerät."},"5.4":{"id":"5.4","mod":5,"type":"calc","prompt":"Für die Lehrrechnung eines B16 gilt Iₐ = 5 · Iₙ. Wie groß ist Iₐ?","answer":80,"options":[],"why":"5 · 16 A = 80 A. Iₐ ist hier die vorgegebene obere Grenze des magnetischen Auslösebereichs.","unit":"A","tol":0.1},"5.5":{"id":"5.5","mod":5,"type":"calc","prompt":"Lehrmodell eines TN-Stromkreises: U₀ = 230 V und Zₛ = 1,15 Ω. Bestimme den rechnerischen Fehlerstrom.","answer":200,"options":[],"why":"I = U₀ / Zₛ = 230 / 1,15 = 200 A. Die Rechnung allein ist kein vollständiger Nachweis der Schutzmaßnahme.","unit":"A","tol":0.5},"5.6":{"id":"5.6","mod":5,"type":"choice","prompt":"Was kennzeichnet ein TN-S-System?","answer":"N und PE werden im betrachteten TN-S-System getrennt geführt","options":["N und PE werden im betrachteten TN-S-System getrennt geführt","Der PE übernimmt im Normalbetrieb den gesamten Rückstrom","Alle Körper sind nur über einen separaten örtlichen Erder verbunden"],"why":"Im TN-S-System sind Neutralleiter und Schutzleiter getrennt. Der PE führt bestimmungsgemäß keinen Betriebsstrom der Last."},"5.7":{"id":"5.7","mod":5,"type":"order","prompt":"Wie lautet die Reihenfolge der fünf Sicherheitsregeln?","answer":["Freischalten","Gegen Wiedereinschalten sichern","Spannungsfreiheit feststellen","Erden und kurzschließen","Benachbarte, unter Spannung stehende Teile abdecken oder abschranken"],"options":["Freischalten","Gegen Wiedereinschalten sichern","Spannungsfreiheit feststellen","Erden und kurzschließen","Benachbarte, unter Spannung stehende Teile abdecken oder abschranken"],"why":"Die Regeln haben eine feste Reihenfolge. Die verantwortliche Elektrofachkraft beurteilt die Anwendung für die konkrete Anlage."},"5.8":{"id":"5.8","mod":5,"type":"choice","prompt":"Ein Stromkreis löst beim Einschalten einer Last gelegentlich magnetisch aus. Was muss vor einer Änderung der LS-Charakteristik bewertet werden?","answer":"Einschaltstrom, Leitung und Abschaltbedingungen","options":["Einschaltstrom, Leitung und Abschaltbedingungen","Allein der Bemessungsstrom des vorhandenen LS","Nur der stationäre Betriebsstrom der Last"],"why":"Eine andere Kennlinie verändert den für die schnelle Auslösung nötigen Strom. Die Schutzwirkung muss weiterhin nachgewiesen sein."},"5.9":{"id":"5.9","mod":5,"type":"choice","prompt":"B16 und C16 werden im Lehrmodell mit der oberen magnetischen Ansprechgrenze verglichen. Bei welchem Gerät sind 125 A rechnerisch bereits oberhalb dieser Grenze?","answer":"Beim B16","options":["Beim B16","Beim C16","Bei beiden"],"why":"B16: 5 · 16 = 80 A. C16: 10 · 16 = 160 A. Bei C16 liegt 125 A innerhalb der Ansprechbandbreite. Eine vollständige Beurteilung braucht Kennlinie und Abschaltzeit."},"6.1":{"id":"6.1","mod":6,"type":"choice","prompt":"Welches Verfahren weist die niederohmige Verbindung einer Schutzleiterstrecke gezielt nach?","answer":"Eine geeignete Niederohmmessung","options":["Eine geeignete Niederohmmessung","Die Betätigung der RCD-Prüftaste","Eine Messung der Netzfrequenz"],"why":"Die Niederohmmessung bewertet die leitfähige Verbindung. Die Prüftaste erfasst diese Strecke nicht."},"6.2":{"id":"6.2","mod":6,"type":"choice","prompt":"Warum wird ein zweipoliger Spannungsprüfer unmittelbar vor und nach der Feststellung der Spannungsfreiheit auf Funktion geprüft?","answer":"Damit ein defekter Prüfer nicht fälschlich Spannungsfreiheit anzeigt","options":["Damit ein defekter Prüfer nicht fälschlich Spannungsfreiheit anzeigt","Um den Messwert auf null zu runden","Um den Schutzleiter zu kalibrieren"],"why":"Der Funktionsnachweis sichert die Aussage der Prüfung ab. Spannungsfreiheit wird an der Arbeitsstelle allpolig festgestellt."},"6.3":{"id":"6.3","mod":6,"type":"choice","prompt":"Ein Isolationsmesswert ist auffällig. Welche Zusatzinformation hilft zuerst bei der Interpretation?","answer":"Welche Betriebsmittel bei der Messung angeschlossen waren","options":["Welche Betriebsmittel bei der Messung angeschlossen waren","Ob am Tag zuvor der Betriebsstrom niedrig war","Wie hoch die Leerlaufspannung beim Funktionstest war"],"why":"Angeschlossene Elektronik und Schutzbauteile können das Ergebnis beeinflussen. Messaufbau und gewähltes Verfahren gehören zur Bewertung."},"6.4":{"id":"6.4","mod":6,"type":"calc","prompt":"Ein Prüfgerät zeigt 0,42 Ω. Die unkompensierten Prüfleitungen wurden mit 0,18 Ω bestimmt. Wie groß ist der rechnerisch korrigierte Wert?","answer":0.24,"options":[],"why":"0,42 − 0,18 = 0,24 Ω. Bereits vom Gerät kompensierte Leitungen dürfen nicht doppelt abgezogen werden.","unit":"Ω","tol":0.005},"6.5":{"id":"6.5","mod":6,"type":"choice","prompt":"Im Protokoll steht nur „0,38 Ω, passt“. Welche Ergänzung ermöglicht eine spätere fachliche Beurteilung?","answer":"Messstelle, Verfahren, Prüfkriterium und Bewertung","options":["Messstelle, Verfahren, Prüfkriterium und Bewertung","Nur der letzte Messwert eines anderen Stromkreises","Nur die Typenbezeichnung des Messgeräts"],"why":"Ein Wert erhält seine Bedeutung erst durch Prüfobjekt, Verfahren und Beurteilungsmaßstab."},"6.6":{"id":"6.6","mod":6,"type":"choice","prompt":"Ein Verbraucher funktioniert, obwohl der Schutzleiter unterbrochen ist. Warum ist das möglich?","answer":"Der Betriebsstrom fließt über die aktiven Leiter","options":["Der Betriebsstrom fließt über die aktiven Leiter","Der Schutzleiter wird nur bei ausgeschaltetem Gerät gebraucht","Ein funktionierender Verbraucher beweist Schutzleiterdurchgang"],"why":"Der Betriebsstromkreis kann intakt sein, während der Schutz im Fehlerfall beeinträchtigt ist."},"6.7":{"id":"6.7","mod":6,"type":"choice","prompt":"Ein Messprotokoll des 24-V-Übungsstands zeigt die Werte unten. In welchem Abschnitt fällt unter Last ungewöhnlich viel Spannung ab?","answer":"Zwischen Verteilung und Leuchte","options":["Zwischen Verteilung und Leuchte","Zwischen Quelle und Verteilung","Innerhalb der unbelasteten Quelle"],"why":"Von der Quelle bis zur Verteilung fehlen 0,1 V. Danach gehen 4,1 V verloren. Dieser Abschnitt verdient eine gezielte Prüfung.","reading":[["Messpunkt","Unter Last"],["Quelle","24,0 V"],["Verteilung","23,9 V"],["Leuchte","19,8 V"]]},"7.1":{"id":"7.1","mod":7,"type":"choice","prompt":"Q = (A ODER B) UND NICHT C. A = 0, B = 1, C = 1. Welcher Ausgangswert entsteht?","answer":"0","options":["0","1","Er wechselt mit jedem Zyklus"],"why":"A ODER B ergibt 1. NICHT C ist 0. Das UND ergibt 0."},"7.2":{"id":"7.2","mod":7,"type":"choice","prompt":"TON mit PT = 5 s; IN ist 3 s lang aktiv und fällt dann ab. Was macht Q bei einem nicht speichernden TON?","answer":"Q bleibt aus","options":["Q bleibt aus","Q ist anschließend 2 s ein","Q schaltet nach weiteren 2 s verzögert ein"],"why":"Der Eingang blieb kürzer als PT aktiv. Mit IN = 0 wird der TON zurückgesetzt."},"7.3":{"id":"7.3","mod":7,"type":"choice","prompt":"Ein Zähler zählt während eines langen Tastendrucks in jedem Zyklus hoch. Welche Auswertung löst genau einmal aus?","answer":"Positive Flanke","options":["Positive Flanke","Dauerhafte Pegelabfrage auf 1","Ein zusätzliches ODER mit dem Taster"],"why":"Eine positive Flanke erkennt den Wechsel von 0 auf 1 einmal."},"7.4":{"id":"7.4","mod":7,"type":"order","prompt":"Ordne den vereinfachten SPS-Zyklus.","answer":["Eingangsabbild aktualisieren","Anwenderprogramm bearbeiten","Ausgangsabbild ausgeben"],"options":["Eingangsabbild aktualisieren","Anwenderprogramm bearbeiten","Ausgangsabbild ausgeben"],"why":"Das zyklische Modell erklärt, warum Ein- und Ausgangsänderungen zeitversetzt erscheinen können."},"7.5":{"id":"7.5","mod":7,"type":"choice","prompt":"Ein Modellantrieb soll nie gleichzeitig Vorwärts- und Rückwärtsbefehl erhalten. Welche Logik passt?","answer":"Gegenseitige Verriegelung der Richtungsbefehle","options":["Gegenseitige Verriegelung der Richtungsbefehle","Beide Befehle mit ODER zusammenlegen","Ein Zeitstempel ohne Verknüpfung"],"why":"Jede Richtung berücksichtigt den Zustand der Gegenrichtung. Reale Antriebe benötigen ein geeignetes Schutz- und Verriegelungskonzept."},"7.6":{"id":"7.6","mod":7,"type":"calc","prompt":"Ein Analogeingang bildet 0–10 V linear auf 0–100 °C ab. Welcher Wert entspricht 6,4 V?","answer":64,"options":[],"why":"6,4 / 10 · 100 = 64 °C. Der Nullpunkt ist hier ausdrücklich 0 °C.","unit":"°C","tol":0.1},"7.7":{"id":"7.7","mod":7,"type":"choice","prompt":"Für eine Lüftung gilt Q = Freigabe UND (Hand ODER Bedarf). Welche Zeile des Testprotokolls widerspricht der Sollfunktion?","answer":"Test B","options":["Test B","Test A","Test C"],"why":"Bei B ist die Freigabe 0. Der Ausgang muss deshalb trotz Handbefehl 0 sein.","reading":[["Test","Frei","Hand","Bedarf","Q"],["A","1","0","1","1"],["B","0","1","0","1"],["C","1","0","0","0"]]},"8.1":{"id":"8.1","mod":8,"type":"calc","prompt":"Ein sechspoliger Motor läuft an 50 Hz. Wie hoch ist seine Synchrondrehzahl?","answer":1000,"options":[],"why":"Sechs Pole sind drei Polpaare. nₛ = 60 · 50 / 3 = 1.000 min⁻¹.","unit":"min⁻¹","tol":1},"8.2":{"id":"8.2","mod":8,"type":"calc","prompt":"Drehfeld 1.500 min⁻¹, Rotor 1.425 min⁻¹. Berechne den Schlupf.","answer":5,"options":[],"why":"s = (1.500 − 1.425) / 1.500 · 100 = 5 %.","unit":"%","tol":0.05},"8.3":{"id":"8.3","mod":8,"type":"choice","prompt":"Typenschild 230/400 V Δ/Y. Welche Schaltung passt für Nennbetrieb an 400 V Außenleiterspannung?","answer":"Stern","options":["Stern","Dreieck","Beide gleichermaßen"],"why":"In Stern liegen 400 / √3 ≈ 230 V je Wicklung an. Im Dreieck wären es 400 V."},"8.4":{"id":"8.4","mod":8,"type":"calc","prompt":"Symmetrischer Drehstrom: 400 V, 5 A, cos φ = 0,8. Wie groß ist die elektrische Wirkleistung in kW?","answer":2.77,"options":[],"why":"P = √3 · 400 · 5 · 0,8 ≈ 2.771 W = 2,77 kW.","unit":"kW","tol":0.02},"8.5":{"id":"8.5","mod":8,"type":"choice","prompt":"Die elektrische Aufnahmeleistung beträgt 4 kW, die Wellenleistung 3,4 kW. Welche Größe beschreibt das Verhältnis?","answer":"Wirkungsgrad","options":["Wirkungsgrad","Leistungsfaktor","Schlupf"],"why":"η = Pab / Pzu = 3,4 / 4 = 0,85. Elektrische und mechanische Leistung sind hier getrennt."},"8.6":{"id":"8.6","mod":8,"type":"choice","prompt":"Auf dem Typenschild steht S2 10 min. Was bedeutet diese Angabe?","answer":"Kurzzeitbetrieb mit 10 Minuten Bemessungsdauer","options":["Kurzzeitbetrieb mit 10 Minuten Bemessungsdauer","Zehn Starts pro Minute","Zehn Minuten Pause bei beliebig langer Belastung"],"why":"Bei S2 folgt auf den begrenzten Betrieb eine ausreichend lange Abkühlphase bis nahe an die Kühlmitteltemperatur."},"8.7":{"id":"8.7","mod":8,"type":"calc","prompt":"Ein Drehstrommotor liefert 3 kW an der Welle. η = 0,85, cos φ = 0,80, U = 400 V. Welchen Außenleiterstrom erwartest du bei symmetrischer Last?","answer":6.37,"options":[],"why":"Zuerst Pzu = 3.000 / 0,85 ≈ 3.529 W. Dann I = Pzu / (√3 · 400 · 0,80) ≈ 6,37 A.","unit":"A","tol":0.03},"9.1":{"id":"9.1","mod":9,"type":"choice","prompt":"Ein Taster sendet laut Gruppenmonitor korrekt. Der gewünschte Aktorkanal reagiert nicht. Was vergleichst du zuerst?","answer":"Verknüpfte Gruppenadresse und Datenpunkttyp","options":["Verknüpfte Gruppenadresse und Datenpunkttyp","Nur den Gerätenamen","Die Abmessungen der Verteilung"],"why":"Sender und Empfänger müssen zur gleichen Funktion mit kompatiblen Objekten projektiert sein."},"9.2":{"id":"9.2","mod":9,"type":"choice","prompt":"Welches Merkmal identifiziert bei KNX ein bestimmtes Gerät für die Inbetriebnahme?","answer":"Physikalische Adresse","options":["Physikalische Adresse","Gruppenadresse für Zentral-Aus","Bezeichnung der Leuchte im Grundriss"],"why":"Eine Gruppenadresse adressiert eine Funktion, die mehrere Geräte betrifft."},"9.3":{"id":"9.3","mod":9,"type":"choice","prompt":"Ein Bedienpanel zeigt nach lokaler Betätigung am Aktor den falschen Zustand. Welche Information fehlt möglicherweise?","answer":"Rückmeldung des tatsächlichen Schaltzustands","options":["Rückmeldung des tatsächlichen Schaltzustands","Ein weiterer Schaltbefehl ohne Rückmeldung","Der Listenpreis des Panels"],"why":"Befehl und Status sind unterschiedliche Informationen. Die Visualisierung braucht die tatsächliche Rückmeldung."},"9.4":{"id":"9.4","mod":9,"type":"choice","prompt":"Ein Temperaturwert wird auf dem Bus empfangen, aber als falsche Größe dargestellt. Was ist zu prüfen?","answer":"Datenpunkttyp und Interpretation des Objekts","options":["Datenpunkttyp und Interpretation des Objekts","Nur die Busleitungslänge","Die Größe des Touchscreens"],"why":"Gleiche Datenlänge garantiert noch keine gleiche Einheit oder Bedeutung."},"9.5":{"id":"9.5","mod":9,"type":"order","prompt":"Verfolge den Weg einer Schaltanforderung im Gebäudebus.","answer":["Taster erkennt Bedienung","Telegramm wird gesendet","Aktor verarbeitet das Gruppenobjekt","Ausgang schaltet die Last"],"options":["Taster erkennt Bedienung","Telegramm wird gesendet","Aktor verarbeitet das Gruppenobjekt","Ausgang schaltet die Last"],"why":"Mit dieser Signalkette lässt sich ein beobachteter Fehler räumlich eingrenzen."},"9.6":{"id":"9.6","mod":9,"type":"choice","prompt":"Im Gruppenmonitor erscheinen die Telegramme unten. Die Bedienung direkt am Aktor funktioniert, eine Busbedienung ändert den Lichtzustand nicht. Was fällt beim Vergleich auf?","answer":"Sende- und Höradresse der Schaltfunktion unterscheiden sich","options":["Sende- und Höradresse der Schaltfunktion unterscheiden sich","Beide Datenpunkttypen sind zu groß","Der lokale Test beweist einen Leitungsbruch zur Leuchte"],"why":"1/1/7 und 1/1/8 sind unterschiedliche Gruppenadressen. Zuerst die beabsichtigte Zuordnung im Projekt klären.","reading":[["Objekt","Gruppenadresse","Typ"],["Taste · sendet","1/1/7","1 Bit"],["Aktor · hört","1/1/8","1 Bit"]]},"10.1":{"id":"10.1","mod":10,"type":"calc","prompt":"Eine Wärmepumpe liefert 9.600 kWh Wärme und benötigt dafür 3.200 kWh Strom im selben Jahr. Bestimme die Jahresarbeitszahl.","answer":3,"options":[],"why":"JAZ = 9.600 / 3.200 = 3. Beide Energiemengen müssen zur selben Bilanzgrenze gehören.","unit":"","tol":0.01},"10.2":{"id":"10.2","mod":10,"type":"choice","prompt":"Ein Raum bleibt kalt. Die Regelung meldet Wärmebedarf, das Ventil ist angesteuert. Welche Information grenzt die Ursache weiter ein?","answer":"Tatsächliche Ventilstellung und Durchfluss","options":["Tatsächliche Ventilstellung und Durchfluss","Nur der Sollwert im Display","Nur das Herstellungsjahr"],"why":"Ein elektrischer Stellbefehl garantiert weder mechanische Bewegung noch hydraulischen Durchfluss."},"10.3":{"id":"10.3","mod":10,"type":"choice","prompt":"Wie prüfst du bei der Übergabe, ob eine bedarfsgeführte Lüftung auf ihren Sensor reagiert?","answer":"Definierte Soll-/Ist-Situation herstellen und Anlagenreaktion dokumentieren","options":["Definierte Soll-/Ist-Situation herstellen und Anlagenreaktion dokumentieren","Nur den Bildschirm einschalten","Nur das Datenblatt unterschreiben"],"why":"Ein Funktionstest verknüpft einen definierten Eingang mit der erwarteten Reaktion."},"10.4":{"id":"10.4","mod":10,"type":"calc","prompt":"Ein Ventilator nimmt konstant 65 W auf und läuft 12 h. Wie viel elektrische Energie benötigt er?","answer":0.78,"options":[],"why":"E = 0,065 kW · 12 h = 0,78 kWh.","unit":"kWh","tol":0.005},"10.5":{"id":"10.5","mod":10,"type":"choice","prompt":"Eine Anlage erreicht die Solltemperatur, taktet aber häufig. Welche Aufzeichnung hilft bei der Diagnose?","answer":"Zeitverlauf von Sollwert, Istwert und Schaltzustand","options":["Zeitverlauf von Sollwert, Istwert und Schaltzustand","Nur der höchste Tageswert","Nur die Raumfläche"],"why":"Erst der gemeinsame zeitliche Verlauf zeigt die Schaltabstände und die Reaktion des Systems."},"11.1":{"id":"11.1","mod":11,"type":"calc","prompt":"Eine PV-Anlage ohne Speicher erzeugt 8.000 kWh; 3.200 kWh davon werden im Gebäude genutzt. Berechne die Eigenverbrauchsquote.","answer":40,"options":[],"why":"3.200 / 8.000 · 100 = 40 %. Bezugsgröße ist die gesamte Erzeugung.","unit":"%","tol":0.1},"11.2":{"id":"11.2","mod":11,"type":"calc","prompt":"Ein Gebäude verbraucht 5.000 kWh, davon stammen 3.200 kWh direkt vom Dach. Wie hoch ist der Autarkiegrad?","answer":64,"options":[],"why":"3.200 / 5.000 · 100 = 64 %. Bezugsgröße ist der Verbrauch.","unit":"%","tol":0.1},"11.3":{"id":"11.3","mod":11,"type":"choice","prompt":"Welches Gerät wandelt den Gleichstrom eines PV-Generators in netzgeeigneten Wechselstrom?","answer":"Wechselrichter","options":["Wechselrichter","Leitungsschutzschalter","Stromwandler allein"],"why":"Der Wechselrichter übernimmt die Leistungsumwandlung und synchronisiert sich im Netzparallelbetrieb mit dem Netz."},"11.4":{"id":"11.4","mod":11,"type":"calc","prompt":"Ein Speicher stellt am betrachteten Ausgang 6 kWh nutzbar bereit. Wie lange versorgt er idealisiert eine konstante Last von 1,5 kW?","answer":4,"options":[],"why":"t = E / P = 6 / 1,5 = 4 h. Die Aufgabe setzt konstante Last und keine weiteren Verluste voraus.","unit":"h","tol":0.05},"11.5":{"id":"11.5","mod":11,"type":"choice","prompt":"Zwei Wallboxen teilen sich eine begrenzte Anschlussleistung mit dem Gebäude. Welcher Eingang ist für dynamisches Lastmanagement besonders wichtig?","answer":"Aktuelle Belastung am Netzanschlusspunkt je relevanter Phase","options":["Aktuelle Belastung am Netzanschlusspunkt je relevanter Phase","Nur der Mittelwert des täglichen Energieverbrauchs","Die Summe der installierten PV-Modulnennleistungen"],"why":"Die Regelung muss den verbleibenden Spielraum unter Berücksichtigung der übrigen Lasten kennen."},"11.6":{"id":"11.6","mod":11,"type":"calc","prompt":"Die PV erzeugt momentan 6,2 kW. Das Haus benötigt 2,1 kW, ein Speicher lädt gerade mit 1,4 kW. Welche Leistung wird idealisiert eingespeist?","answer":2.7,"options":[],"why":"6,2 − 2,1 − 1,4 = 2,7 kW. Die Momentanbilanz verwendet Leistungen, keine Jahresenergien.","unit":"kW","tol":0.01},"12.1":{"id":"12.1","mod":12,"type":"choice","prompt":"Welche Anforderung ist unmittelbar durch einen Abnahmetest prüfbar?","answer":"Licht aus 180 s nach dem letzten erfassten Bewegungssignal","options":["Licht aus 180 s nach dem letzten erfassten Bewegungssignal","Die Anlage soll modern sein","Die Bedienung soll irgendwie besser werden"],"why":"Auslöser, Zeit und erwarteter Zustand sind eindeutig beschrieben."},"12.2":{"id":"12.2","mod":12,"type":"calc","prompt":"Variante B kostet 480 € mehr und spart unter gleichen Annahmen 120 € pro Jahr. Wie lang ist die einfache Amortisationszeit?","answer":4,"options":[],"why":"480 / 120 = 4 Jahre. Die statische Rechnung ignoriert Zinsen und Preisänderungen.","unit":"Jahre","tol":0.05},"12.3":{"id":"12.3","mod":12,"type":"order","prompt":"Ordne die Schritte eines Kundenprojekts.","answer":["Bedarf und Bestand aufnehmen","Lösungsvarianten bewerten","Ausführung planen und umsetzen","Prüfen und dokumentiert übergeben"],"options":["Bedarf und Bestand aufnehmen","Lösungsvarianten bewerten","Ausführung planen und umsetzen","Prüfen und dokumentiert übergeben"],"why":"Erst ein geklärter Bedarf erlaubt einen begründeten Variantenvergleich. Die Übergabe enthält den Nachweis der Leistung."},"12.4":{"id":"12.4","mod":12,"type":"choice","prompt":"Eine Leitungstrasse kreuzt eine brandschutzrelevante Wand. Was gehört vor der Ausführung in die Planung?","answer":"Bauteilanforderung und geeignetes Abschottungssystem klären","options":["Bauteilanforderung und geeignetes Abschottungssystem klären","Jeden Durchbruch nur mit Bauschaum füllen","Die Leitung generell unbeschriftet lassen"],"why":"Die Durchführung muss zum Bauteil, zur Belegung und zum nachgewiesenen System passen."},"12.5":{"id":"12.5","mod":12,"type":"calc","prompt":"Für eine Erweiterung sind 7,5 Arbeitsstunden zu je 58 € und 315 € Material angesetzt. Wie hoch ist die Nettosumme ohne Zuschläge?","answer":750,"options":[],"why":"7,5 · 58 + 315 = 435 + 315 = 750 €.","unit":"€","tol":0.01},"13.1":{"id":"13.1","mod":13,"type":"choice","prompt":"Eine KNX-Änderung ist beauftragt. Was sichert den nachvollziehbaren Ausgangsstand?","answer":"Projektstand sichern und eindeutig versionieren","options":["Projektstand sichern und eindeutig versionieren","Nur ein Foto vom Laptop","Alte Unterlagen gleich überschreiben"],"why":"Mit einer zugeordneten Sicherung lassen sich Unterschiede nachvollziehen und Wiederherstellungen planen."},"13.2":{"id":"13.2","mod":13,"type":"choice","prompt":"Nach Umbau einer Verriegelung funktioniert der Normalbetrieb. Welche Prüfung ist zusätzlich besonders aussagekräftig?","answer":"Die für die Änderung relevanten Sperr- und Fehlerfälle testen","options":["Die für die Änderung relevanten Sperr- und Fehlerfälle testen","Nur nochmals denselben Normalstart auslösen","Die alte Versionsnummer eintragen"],"why":"Die Änderung betrifft gerade Zustände, in denen eine Funktion verhindert werden soll."},"13.3":{"id":"13.3","mod":13,"type":"order","prompt":"Ordne die Dokumentation einer Bestandsänderung.","answer":["Istzustand erfassen","Änderungsumfang festhalten","Ausgeführten Stand und Prüfergebnisse eintragen","Aktuelle Unterlagen übergeben"],"options":["Istzustand erfassen","Änderungsumfang festhalten","Ausgeführten Stand und Prüfergebnisse eintragen","Aktuelle Unterlagen übergeben"],"why":"Die Dokumentation muss die tatsächlich ausgeführte Anlage und die überprüften Funktionen abbilden."},"13.4":{"id":"13.4","mod":13,"type":"choice","prompt":"Warum reicht ein erfolgreicher Export der Projektdatei als Sicherungsnachweis allein nicht aus?","answer":"Die Wiederherstellbarkeit und die Zuordnung zur Anlage sind noch offen","options":["Die Wiederherstellbarkeit und die Zuordnung zur Anlage sind noch offen","Exportdateien enthalten grundsätzlich keine Daten","Die Anlage kann nur mit Papierplänen betrieben werden"],"why":"Ein sinnvoller Sicherungsprozess prüft auch Lesbarkeit, Version und Wiederherstellung."},"13.5":{"id":"13.5","mod":13,"type":"choice","prompt":"Welche Unterlage hilft dem Betreiber am meisten bei einer späteren Störung?","answer":"Aktueller Stromlaufplan mit Betriebsmittelkennzeichen und Prüfprotokoll","options":["Aktueller Stromlaufplan mit Betriebsmittelkennzeichen und Prüfprotokoll","Nur ein Werbeflyer","Nur das Angebot vor der Änderung"],"why":"Aktuelle Unterlagen verknüpfen Betriebsmittel, Anschlüsse und nachgewiesenen Anlagenzustand."},"14.1":{"id":"14.1","mod":14,"type":"calc","prompt":"Vorgegeben sind 840 € netto und 19 % Umsatzsteuer. Wie hoch ist der Bruttobetrag?","answer":999.6,"options":[],"why":"840 · 1,19 = 999,60 €. Gerechnet wird hier mit dem in der Aufgabe vorgegebenen Steuersatz.","unit":"€","tol":0.01},"14.2":{"id":"14.2","mod":14,"type":"choice","prompt":"Warum erfasst ein Betrieb die Arbeitszeit je Kundenauftrag?","answer":"Um Soll- und Istkosten in der Nachkalkulation vergleichen zu können","options":["Um Soll- und Istkosten in der Nachkalkulation vergleichen zu können","Damit Materialkosten entfallen","Weil Arbeitszeit immer dem Gewinn entspricht"],"why":"Die Zuordnung zeigt, welche Aufträge mehr oder weniger Aufwand als geplant verursacht haben."},"14.3":{"id":"14.3","mod":14,"type":"calc","prompt":"Ein Auftrag erzielt 1.800 € Nettoerlös bei 1.140 € variablen Kosten. Bestimme den Deckungsbeitrag.","answer":660,"options":[],"why":"Deckungsbeitrag = Erlös − variable Kosten = 660 €. Davon müssen unter anderem Fixkosten gedeckt werden.","unit":"€","tol":0.01},"14.4":{"id":"14.4","mod":14,"type":"choice","prompt":"Auf der Baustelle verlangt der Kunde eine zusätzliche Leuchte außerhalb des Auftrags. Was klärst du zuerst?","answer":"Leistungsumfang, Mehrkosten und Freigabe mit der zuständigen Stelle","options":["Leistungsumfang, Mehrkosten und Freigabe mit der zuständigen Stelle","Die Zusatzleistung grundsätzlich verschweigen","Den alten Plan kommentarlos löschen"],"why":"Eine geklärte Änderung vermeidet Missverständnisse bei Aufwand, Termin und Abrechnung."},"14.5":{"id":"14.5","mod":14,"type":"choice","prompt":"Bei der Übergabe verlangt ein Betreiber Zugangsdaten für die Visualisierung. Wie gehst du mit ihnen um?","answer":"An die berechtigte Person über einen vereinbarten geschützten Weg übergeben","options":["An die berechtigte Person über einen vereinbarten geschützten Weg übergeben","Im allgemein sichtbaren Flurplan ausdrucken","Ein gemeinsames öffentliches Passwort verwenden"],"why":"Zugangsrechte und Übergabeweg sollen zum Schutzbedarf und zu den Verantwortlichkeiten passen."},"P1.1":{"id":"P1.1","mod":1,"type":"calc","prompt":"Welcher Nennstrom fließt durch eine einzelne Leuchte?","answer":0.5,"options":[],"why":"I = P / U = 12 W / 24 V = 0,5 A.","unit":"A","tol":0.005},"P1.2":{"id":"P1.2","mod":1,"type":"calc","prompt":"Welchen Gesamtstrom muss das Netzteil für beide Leuchten liefern?","answer":1,"options":[],"why":"In der Parallelschaltung addieren sich die Zweigströme: 0,5 + 0,5 = 1 A.","unit":"A","tol":0.005},"P1.3":{"id":"P1.3","mod":2,"type":"calc","prompt":"Wie groß ist der Schleifenwiderstand der gemeinsamen Zuleitung?","answer":0.35,"options":[],"why":"R = ρ · 2l / A = 0,0175 · 30 / 1,5 = 0,35 Ω.","unit":"Ω","tol":0.005},"P1.4":{"id":"P1.4","mod":2,"type":"calc","prompt":"Wie viel Prozent der 24 V fallen bei Nennstrom auf der gemeinsamen Zuleitung ab?","answer":1.46,"options":[],"why":"ΔU = 1 A · 0,35 Ω = 0,35 V. Relativ sind das 0,35 / 24 · 100 ≈ 1,46 %.","unit":"%","tol":0.02},"P1.5":{"id":"P1.5","mod":3,"type":"choice","prompt":"Beide Leuchten sollen nur bei Freigabe UND Tastendruck leuchten. Wie liegen zwei Schließer im Steuerpfad?","answer":"In Reihe","options":["In Reihe","Parallel","Einer parallel zur Versorgung"],"why":"In Reihe müssen beide Kontakte für den Stromfluss geschlossen sein."},"P1.6":{"id":"P1.6","mod":6,"type":"choice","prompt":"Nur eine der beiden parallel angeschlossenen Leuchten fällt aus. Die andere leuchtet normal. Welchen Bereich prüfst du gezielt?","answer":"Den betroffenen Abzweig mit Leuchte und Anschluss","options":["Den betroffenen Abzweig mit Leuchte und Anschluss","Zuerst die gesamte Einspeisung als sicher ausgefallen annehmen","Ausschließlich die gemeinsame Zuleitung vor der Verzweigung"],"why":"Ein gemeinsamer vollständiger Versorgungsausfall würde beide Zweige betreffen."},"P1.7":{"id":"P1.7","mod":6,"type":"choice","prompt":"Welche Dokumentation ermöglicht es, den Spannungsfall später mit der Planung zu vergleichen?","answer":"Lastzustand sowie Spannung am Anfang und Ende der Leitung","options":["Lastzustand sowie Spannung am Anfang und Ende der Leitung","Nur eine Leerlaufmessung am Netzteil","Nur das Typenschild der Werkbank"],"why":"Der Spannungsfall hängt vom Strom ab. Beide Endwerte brauchen einen definierten Lastzustand."},"P2.1":{"id":"P2.1","mod":8,"type":"calc","prompt":"Welche elektrische Wirkleistung kann der Ladepunkt bei 16 A theoretisch aufnehmen?","answer":11.09,"options":[],"why":"P = √3 · 400 · 16 · 1 ≈ 11.085 W = 11,09 kW.","unit":"kW","tol":0.03},"P2.2":{"id":"P2.2","mod":11,"type":"calc","prompt":"Welcher gleich große Ladestrom je Phase steht bei der jetzigen Gebäudelast maximal zur Verfügung (ohne Reserve)?","answer":12,"options":[],"why":"Verbleibend sind 22 A, 18 A und 12 A. Die am stärksten belastete Phase begrenzt den symmetrischen Ladestrom.","unit":"A","tol":0.1},"P2.3":{"id":"P2.3","mod":11,"type":"calc","prompt":"Wie hoch ist die Eigenverbrauchsquote der PV-Anlage im beschriebenen Jahr?","answer":60,"options":[],"why":"6.000 kWh selbst genutzt / 10.000 kWh erzeugt = 60 %.","unit":"%","tol":0.1},"P2.4":{"id":"P2.4","mod":9,"type":"choice","prompt":"Das Messgerät liefert Export als negativen Wert, die Regelung erwartet Export positiv. Was gehört vor der Freigabe geprüft?","answer":"Vorzeichenkonvention und Zuordnung der Messwerte","options":["Vorzeichenkonvention und Zuordnung der Messwerte","Die IP-Adresse des Bedienpanels als alleinige Ursache","Das Aktualisierungsintervall ohne Prüfung der Dateninterpretation"],"why":"Bei vertauschtem Vorzeichen kann eine Regelung Last erhöhen, obwohl sie diese reduzieren müsste."},"P2.5":{"id":"P2.5","mod":12,"type":"choice","prompt":"Welche Anforderung macht der Betrieb für die Abnahme des Lastmanagements messbar?","answer":"Ladestrom passt sich bei definierter Zusatzlast so an, dass jede Phasengrenze eingehalten wird","options":["Ladestrom passt sich bei definierter Zusatzlast so an, dass jede Phasengrenze eingehalten wird","Die Ladung wirkt schnell","Das Display ist modern"],"why":"Eine definierte Laständerung und ein messbares Kriterium machen den Funktionstest reproduzierbar."},"P2.6":{"id":"P2.6","mod":13,"type":"choice","prompt":"Ein Test zeigt, dass bei Verlust der Messkommunikation mit dem letzten Ladestrom weitergeladen wird. Was ist zu bewerten?","answer":"Ob die vorgesehene Rückfallstrategie eine Überlast zuverlässig begrenzt","options":["Ob die vorgesehene Rückfallstrategie eine Überlast zuverlässig begrenzt","Ob der letzte Messwert korrekt gerundet war","Ob die Anlage vor dem Verbindungsabbruch unter Volllast lief"],"why":"Bei veränderlicher Gebäudelast kann ein alter Wert unzulässig werden. Das Verhalten bei Kommunikationsverlust gehört zum Konzept."},"P2.7":{"id":"P2.7","mod":14,"type":"calc","prompt":"Das Angebot enthält 680 € Material und 6 h zu 65 €, alles netto. Welche Nettosumme ergibt sich?","answer":1070,"options":[],"why":"680 + 6 · 65 = 1.070 €.","unit":"€","tol":0.01},"G1.1":{"id":"G1.1","mod":0,"type":"choice","prompt":"Ein ideales 9-V-Modell hat einen offenen Schalter. Welche Größe ist an den Polen der Quelle weiterhin vorhanden?","why":"Die Quelle hält die Potenzialdifferenz aufrecht. Der offene Strompfad verhindert den Lampenstrom.","answer":"Die Spannung","options":["Die Spannung","Der Lampenstrom","Die Leistung der Lampe"]},"G1.2":{"id":"G1.2","mod":0,"type":"calc","prompt":"Ein Sensor nimmt 0,075 A auf. Wie viel sind das in Milliampere?","why":"0,075 · 1.000 = 75 mA.","answer":75,"unit":"mA","tol":0.001,"options":[]},"G1.3":{"id":"G1.3","mod":0,"type":"choice","prompt":"Welche Angabe beschreibt eine Stromstärke?","why":"Milliampere ist eine Einheit für Strom. Volt beschreibt Spannung und Watt Leistung.","answer":"250 mA","options":["250 mA","24 V","60 W"]},"G2.1":{"id":"G2.1","mod":0,"type":"calc","prompt":"An einem Widerstand liegen 6 V. Es fließen 0,03 A. Wie groß ist der Widerstand?","why":"R = U / I = 6 / 0,03 = 200 Ω.","answer":200,"unit":"Ω","tol":0.001,"options":[]},"G2.2":{"id":"G2.2","mod":0,"type":"calc","prompt":"An 2 kΩ liegen 10 V. Wie viele Milliampere fließen?","why":"I = 10 / 2.000 = 0,005 A = 5 mA.","answer":5,"unit":"mA","tol":0.001,"options":[]},"G2.3":{"id":"G2.3","mod":0,"type":"choice","prompt":"Bei gleichbleibender Spannung wird der ohmsche Widerstand verdreifacht. Was passiert mit dem Strom?","why":"I = U / R. Ein dreimal so großer Nenner ergibt ein Drittel des ursprünglichen Wertes.","answer":"Er sinkt auf ein Drittel.","options":["Er sinkt auf ein Drittel.","Er steigt auf das Dreifache.","Er bleibt unverändert."]},"G3.1":{"id":"G3.1","mod":0,"type":"calc","prompt":"33 Ω und 47 Ω liegen in Reihe. Berechne den Ersatzwiderstand.","why":"In Reihe addieren sich die Widerstände: 33 + 47 = 80 Ω.","answer":80,"unit":"Ω","tol":0.001,"options":[]},"G3.2":{"id":"G3.2","mod":0,"type":"calc","prompt":"Zwei ideale Lampenzweige liegen parallel an einer 12-V-Quelle. Welche Spannung liegt an einem Zweig?","why":"Jeder Zweig verbindet dieselben zwei Knoten. Die Spannung ist daher an beiden Zweigen 12 V.","answer":12,"unit":"V","tol":0.001,"options":[]},"G3.3":{"id":"G3.3","mod":0,"type":"calc","prompt":"Zwei parallele Zweige führen 40 mA und 65 mA. Wie groß ist der Gesamtstrom?","why":"Am Verzweigungspunkt addieren sich die Zweigströme: 40 + 65 = 105 mA.","answer":105,"unit":"mA","tol":0.001,"options":[]},"G4.1":{"id":"G4.1","mod":0,"type":"calc","prompt":"Eine 12-V-Leuchte zieht 0,25 A. Welche Leistung setzt sie um?","why":"P = 12 V · 0,25 A = 3 W.","answer":3,"unit":"W","tol":0.001,"options":[]},"G4.2":{"id":"G4.2","mod":0,"type":"calc","prompt":"Eine 20-W-Leuchte läuft 4 Stunden. Wie viel Energie verbraucht sie in Wh?","why":"E = 20 W · 4 h = 80 Wh.","answer":80,"unit":"Wh","tol":0.001,"options":[]},"G4.3":{"id":"G4.3","mod":0,"type":"calc","prompt":"Ein Gerät läuft zwei Stunden mit 500 W. Wie viele kWh sind das?","why":"500 W = 0,5 kW. 0,5 kW · 2 h = 1 kWh.","answer":1,"unit":"kWh","tol":0.001,"options":[]}},"cases":[{"part":1,"title":"Licht für die Werkbank","intro":"Ein 24-V-DC-Netzteil versorgt zwei baugleiche 12-W-Leuchten parallel. Der Leitungsweg beträgt 15 m einfach. Beide Adern haben 1,5 mm², für Kupfer gilt ρ = 0,0175 Ω·mm²/m. Rechne mit den Nennleistungen und vernachlässige den Spannungsfall bei der Stromberechnung.","ids":["P1.1","P1.2","P1.3","P1.4","P1.5","P1.6","P1.7"]},{"part":2,"title":"Laden mit Solarstrom","intro":"Ein Betrieb plant einen Ladepunkt. Für die Rechnung gelten symmetrischer Drehstrom, 400 V, 16 A und cos φ = 1. Am Anschluss sind pro Phase 32 A verfügbar. Die übrigen Lasten belegen auf L1/L2/L3 gerade 10/14/20 A. Die PV-Anlage ohne Speicher erzeugte 10.000 kWh im Jahr, davon nutzte der Betrieb 6.000 kWh selbst.","ids":["P2.1","P2.2","P2.3","P2.4","P2.5","P2.6","P2.7"]}],"sources":{"ls":["ABB · Leitungsschutzschalter","Magnetische Auslösebereiche und Charakteristiken, insbesondere B und C.","https://library.e.abb.com/public/fe5f4e180d70c149c1256fb80047ec87/20225.pdf"],"uba":["Umweltbundesamt · Wärmepumpen","Jahresarbeitszahl, Systemgrenzen und Energieeffizienz.","https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/umweltfreundliches-heizen-dank-effizienter"],"nrw":["Bildungsplan NRW","Lernfelder 1–13, Fachrichtung Energie- und Gebäudetechnik. Übersicht S. 24–25, anschließend Kompetenzbeschreibungen.","https://www.qua-lis.nrw.de/system/files/media/document/file/elektroniker.pdf"],"law":["Elektronikerausbildungsverordnung","§§ 6–15 und Anlage. Zeitlicher Rahmen, Prüfungsaufträge und Gewichtung.","https://www.gesetze-im-internet.de/elekausbv_2021/BJNR069900021.html"],"bibb":["BIBB · Ausbildung gestalten","Umsetzungshilfe für die Ausbildungspraxis, insbesondere Lernen am Kundenauftrag.","https://www.bibb.de/dienst/publikationen/de/17455"],"dguv":["DGUV Information 203-001","Sicherheit bei Arbeiten an elektrischen Anlagen, insbesondere Kapitel 2.","https://publikationen.dguv.de/widgets/pdf/download/article/284"],"abb":["ABB · FI-Anwendungshandbuch","Funktionsprinzip, Kenngrößen und Unterschiede zwischen RCCB und RCBO.","https://library.e.abb.com/public/94b77c66ef504b97b6a9a568baff7ab3/2CDC420027B0101_Rev_E_FI_DE_Anwendungshandbuch_082022_72dpi.pdf"],"knx":["KNX Association · Gruppenadressen","Verknüpfte Kommunikationsobjekte, Datenpunkttypen und Telegramme.","https://support.knx.org/hc/de/articles/360022048059-Gruppenadressenfenster-detailliert"]},"basics":[{"title":"Spannung und Strom","symbol":"bolt.circle","scope":"Erkenne, was in Volt und was in Ampere angegeben wird.","principle":"Spannung U beschreibt die elektrische Potenzialdifferenz zwischen zwei Punkten. Stromstärke I gibt an, wie viel Ladung pro Zeit durch einen Querschnitt fließt. Eine Batterie kann auch bei offenem Schalter Spannung haben.","example":"Ein 9-V-Übungsstromkreis hat einen offenen Schalter. Zwischen den Batteriepolen liegen weiterhin ungefähr 9 V. Durch die Lampe fließt erst Strom, wenn der Strompfad geschlossen ist.","trap":"Volt (V) gehört zur Spannung, Ampere (A) zum Strom. 1 A entspricht 1.000 mA.","sources":["nrw"],"ids":["G1.1","G1.2","G1.3"],"basic":1},{"title":"Widerstand und Ohm","symbol":"waveform.path","scope":"Berechne eine fehlende Größe aus U, R und I.","principle":"Bei einem ohmschen Widerstand gilt U = R · I. Für den Strom teilst du Spannung durch Widerstand. Für den Widerstand teilst du Spannung durch Strom.","example":"Ein 120-Ω-Widerstand liegt an 12 V. Der Strom beträgt 12 / 120 = 0,1 A. Bei derselben Spannung und doppeltem Widerstand halbiert sich der Strom.","trap":"Vor dem Einsetzen umrechnen: 1 kΩ = 1.000 Ω und 1 mA = 0,001 A.","sources":["nrw"],"ids":["G2.1","G2.2","G2.3"],"basic":2},{"title":"Reihe und Parallel","symbol":"point.3.connected.trianglepath.dotted","scope":"Verfolge Strom und Spannung durch ein Netzwerk.","principle":"In Reihe fließt derselbe Strom durch alle Widerstände. Ihre Spannungen addieren sich. Bei parallelen Zweigen liegt dieselbe Spannung an, während sich der Strom aufteilt.","example":"Zwei 100-Ω-Widerstände an 10 V: In Reihe ergeben sie 200 Ω und es fließen 50 mA. Parallel sieht jeder Zweig 10 V; pro Zweig fließen 100 mA, zusammen 200 mA.","trap":"Zeichne den Weg vom Plus- zum Minuspol nach. Eine Verzweigung erlaubt dem Strom mehrere Wege.","sources":["nrw"],"ids":["G3.1","G3.2","G3.3"],"basic":3},{"title":"Leistung und Energie","symbol":"bolt.fill","scope":"Unterscheide die Leistungsaufnahme vom Energieverbrauch.","principle":"Bei Gleichspannung gilt P = U · I. Die Leistung in Watt beschreibt, wie schnell Energie umgesetzt wird. Bei konstanter Leistung berechnest du die Energie aus Leistung mal Zeit.","example":"Eine 24-V-Lampe nimmt 0,5 A auf. Das sind 12 W. Läuft sie drei Stunden, verbraucht sie 36 Wh bzw. 0,036 kWh.","trap":"Wenn du kW mit Stunden multiplizierst, erhältst du kWh. Achte auf den Unterschied zwischen W und Wh.","sources":["nrw"],"ids":["G4.1","G4.2","G4.3"],"basic":4}]}
+{
+  "catalog": [
+    {
+      "id": 1,
+      "title": "Stromkreise",
+      "scope": "Ohm, Leistung und Wechselstrom",
+      "year": 1,
+      "icon": "wave",
+      "principle": "Spannung liegt zwischen zwei Punkten an. Strom fließt durch einen Zweig. In der Reihenschaltung ist der Strom überall gleich, in parallelen Zweigen die Spannung.",
+      "example": "An 24 V liegen 20 Ω und 40 Ω in Reihe. Insgesamt sind es 60 Ω, also 0,4 A. Am größeren Widerstand fallen 16 V ab.",
+      "trap": "Ein Effektivwert beschreibt die gleiche Wärmewirkung wie eine Gleichgröße am selben ohmschen Widerstand. Der Spitzenwert eines Sinus ist um den Faktor √2 größer.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6"
+      ],
+      "symbol": "waveform.path.ecg"
+    },
+    {
+      "id": 2,
+      "title": "Installation",
+      "scope": "Leitungsweg, Pläne und Auslegung",
+      "year": 1,
+      "icon": "plan",
+      "principle": "Ein Grundriss zeigt Montageorte. Ein Stromlaufplan zeigt elektrische Verbindungen. Für den Leitungsquerschnitt zählen unter anderem Betriebsstrom, Verlegeart, Häufung, Temperatur, Spannungsfall und Abschaltbedingungen.",
+      "example": "Im 24-V-Modell mit 10 m einfacher Strecke durchfließt derselbe Strom Hin- und Rückleiter. Für Kupfer mit ρ = 0,0175 Ω·mm²/m und 1,5 mm² ergeben sich rund 0,233 Ω Schleifenwiderstand.",
+      "trap": "Die Länge im Grundriss ist meist nur der einfache Weg. Bei bereits angegebener Schleifenlänge wäre eine weitere Verdopplung falsch.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6"
+      ],
+      "symbol": "powerplug"
+    },
+    {
+      "id": 3,
+      "title": "Steuerungstechnik",
+      "scope": "Kontakte, Selbsthaltung und Regelkreis",
+      "year": 1,
+      "icon": "branch",
+      "principle": "Bei einer Steuerung wirkt ein Eingang auf den Ausgang. Bei einer Regelung wird die Ausgangsgröße als Istwert zurückgeführt und mit dem Sollwert verglichen.",
+      "example": "Eine Selbsthaltung nutzt einen Hilfsschließer parallel zum Starttaster. Ein Stopptaster in Reihe unterbricht beide Pfade.",
+      "trap": "Ein normaler SPS-Eingang oder ein einfacher Stopptaster allein stellt keine bewertete Sicherheitsfunktion dar.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6"
+      ],
+      "symbol": "switch.2"
+    },
+    {
+      "id": 4,
+      "title": "Netzwerktechnik",
+      "scope": "IP-Adressen, Dienste und Diagnose",
+      "year": 1,
+      "icon": "net",
+      "principle": "Ein Switch verbindet Geräte im lokalen Netz. Ein Router vermittelt zwischen Netzen. DHCP verteilt Konfigurationen, DNS löst Namen in Adressen auf.",
+      "example": "Bei 192.168.10.20/24 ist 192.168.10.0 das Netz. Ein lokales Panel kann ein Gerät im selben Subnetz ohne Standardgateway erreichen, wenn VLAN und Verbindung passen.",
+      "trap": "Ein erfolgreicher Ping bestätigt eine IP-Antwort. Die Funktion der Gebäudevisualisierung muss zusätzlich auf Anwendungsebene geprüft werden.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4",
+        "4.5",
+        "4.6"
+      ],
+      "symbol": "network"
+    },
+    {
+      "id": 5,
+      "title": "Schutztechnik",
+      "scope": "RCD, Leitungsschutz und Netzformen",
+      "year": 2,
+      "icon": "shield",
+      "principle": "Ein reiner FI-Schalter (RCCB) überwacht die Summe der Ströme in den aktiven Leitern. Ein Leitungsschutzschalter reagiert auf Überlast und Kurzschluss. Ein FI/LS vereint beide Funktionen.",
+      "example": "Im einphasigen Modell fließen 5,00 A über L hin und 4,96 A über N zurück. 40 mA nehmen einen anderen Rückweg. Der RCD erfasst diese Differenz.",
+      "trap": "Die Kennzeichnung 40 A / 30 mA nennt zwei Größen. 40 A ist der Bemessungsstrom, 30 mA der Bemessungsdifferenzstrom.",
+      "sources": [
+        "nrw",
+        "abb",
+        "ls",
+        "dguv"
+      ],
+      "ids": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7",
+        "5.8",
+        "5.9"
+      ],
+      "symbol": "shield.lefthalf.filled"
+    },
+    {
+      "id": 6,
+      "title": "Prüfen und Messen",
+      "scope": "Messverfahren und Prüfprotokolle",
+      "year": 2,
+      "icon": "meter",
+      "principle": "Besichtigen, Erproben und Messen liefern unterschiedliche Nachweise. Erst die gemeinsame Bewertung mit Prüfkriterien und eindeutiger Zuordnung macht aus Messwerten ein verwertbares Prüfergebnis.",
+      "example": "Ein Protokoll enthält für zwei Stromkreise denselben Messwert, aber keine Stromkreiskennzeichen. Auch bei plausiblen Zahlen bleibt offen, welches Ergebnis zu welchem Anlagenteil gehört.",
+      "trap": "Ein Durchgangssummer liefert nur eine Schwellenanzeige. Ein belastbarer Nachweis braucht ein geeignetes Prüfverfahren und nachvollziehbare Messwerte.",
+      "sources": [
+        "nrw",
+        "dguv",
+        "law"
+      ],
+      "ids": [
+        "6.1",
+        "6.2",
+        "6.3",
+        "6.4",
+        "6.5",
+        "6.6",
+        "6.7"
+      ],
+      "symbol": "gauge"
+    },
+    {
+      "id": 7,
+      "title": "SPS und Logik",
+      "scope": "Zeitglieder, Flanken und Verriegelung",
+      "year": 2,
+      "icon": "logic",
+      "principle": "Bei einer typischen zyklischen SPS wird das Eingangsabbild gelesen, das Programm verarbeitet und das Ausgangsabbild ausgegeben. Ein TON schaltet nach ununterbrochener Einschaltzeit.",
+      "example": "Für eine Kuhbürste gilt im Modell: Freigabe UND Tierkontakt UND kein Störsignal. Wird die Freigabe 0, muss der Fahrbefehl unabhängig vom Kontakt 0 werden.",
+      "trap": "Ein Eingang mit Öffnerkontakt kann im gesunden Ruhezustand eine logische 1 liefern. Kontaktart und logische Abfrage sind verschiedene Dinge.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4",
+        "7.5",
+        "7.6",
+        "7.7"
+      ],
+      "symbol": "cpu"
+    },
+    {
+      "id": 8,
+      "title": "Antriebstechnik",
+      "scope": "Drehstrom, Typenschild und Schlupf",
+      "year": 2,
+      "icon": "motor",
+      "principle": "Die Synchrondrehzahl hängt von Frequenz f und Polpaarzahl p ab: nₛ = 60 · f / p. Beim Asynchronmotor läuft der Rotor im Motorbetrieb langsamer als das Drehfeld.",
+      "example": "Vier Pole entsprechen zwei Polpaaren. Bei 50 Hz dreht das Feld mit 1.500 min⁻¹. Läuft der Rotor mit 1.440 min⁻¹, beträgt der Schlupf 4 %.",
+      "trap": "Die Spannung auf dem Typenschild gehört zur angegebenen Schaltungsart. Erst die zulässige Wicklungsspannung mit der tatsächlichen Netzspannung vergleichen.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5",
+        "8.6",
+        "8.7"
+      ],
+      "symbol": "gearshape.2"
+    },
+    {
+      "id": 9,
+      "title": "Gebäudekommunikation",
+      "scope": "KNX, Datenpunkte und Busdiagnose",
+      "year": 3,
+      "icon": "net",
+      "principle": "Bei KNX adressiert die physikalische Adresse ein bestimmtes Gerät. Gruppenadressen verbinden Kommunikationsobjekte zu einer Funktion. Der Datenpunkttyp beschreibt die Bedeutung bzw. Codierung eines Wertes.",
+      "example": "Ein Taster sendet einen 1-Bit-Schaltbefehl an eine Gruppenadresse. Der Aktorkanal muss ein passendes Kommunikationsobjekt mit dieser Adresse verknüpfen.",
+      "trap": "Eine bestätigte Buskommunikation beweist noch nicht, dass die Leuchte arbeitet. Telegramm, Aktorkanal und Last bilden getrennte Diagnoseabschnitte.",
+      "sources": [
+        "nrw",
+        "knx"
+      ],
+      "ids": [
+        "9.1",
+        "9.2",
+        "9.3",
+        "9.4",
+        "9.5",
+        "9.6"
+      ],
+      "symbol": "antenna.radiowaves.left.and.right"
+    },
+    {
+      "id": 10,
+      "title": "Haustechnik",
+      "scope": "Wärme, Lüftung und Betriebsdaten",
+      "year": 3,
+      "icon": "heat",
+      "principle": "Eine Wärmepumpe gibt mehr Wärmeenergie ab, als sie elektrische Energie aufnimmt, weil sie Umweltwärme nutzt. Die Jahresarbeitszahl bezieht sich auf Energiemengen über ein ganzes Jahr bei festgelegter Bilanzgrenze.",
+      "example": "12.000 kWh abgegebene Wärme und 3.000 kWh eingesetzter Strom ergeben eine Jahresarbeitszahl von 4. Ein einzelner Betriebspunkt beschreibt dagegen den COP.",
+      "trap": "Eine hohe Vorlauftemperatur vergrößert bei gleicher Quelle den Temperaturhub. Sie kann die Effizienz verschlechtern.",
+      "sources": [
+        "nrw",
+        "uba"
+      ],
+      "ids": [
+        "10.1",
+        "10.2",
+        "10.3",
+        "10.4",
+        "10.5"
+      ],
+      "symbol": "house"
+    },
+    {
+      "id": 11,
+      "title": "PV und Speicher",
+      "scope": "Energiefluss, Eigenverbrauch und Lastmanagement",
+      "year": 3,
+      "icon": "sun",
+      "principle": "Die Eigenverbrauchsquote setzt selbst genutzten Solarstrom ins Verhältnis zur PV-Erzeugung. Der Autarkiegrad setzt ihn ins Verhältnis zum Stromverbrauch. Beide brauchen denselben Zeitraum und eindeutige Zählergrenzen.",
+      "example": "Eine Anlage erzeugt 6.000 kWh. Davon werden 2.400 kWh direkt genutzt. Bei 4.000 kWh Jahresverbrauch ergeben sich 40 % Eigenverbrauchsquote und 60 % Autarkiegrad, hier ohne Speicher.",
+      "trap": "kWp beschreibt die Nennleistung der Module unter Prüfbedingungen. kWh ist eine Energiemenge über einen Zeitraum.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "11.1",
+        "11.2",
+        "11.3",
+        "11.4",
+        "11.5",
+        "11.6"
+      ],
+      "symbol": "sun.max"
+    },
+    {
+      "id": 12,
+      "title": "Anlagenplanung",
+      "scope": "Kundenauftrag, Varianten und Kalkulation",
+      "year": 4,
+      "icon": "plan",
+      "principle": "Ein Auftrag beginnt mit überprüfbaren Anforderungen. Aus Bestand, Nutzung und Randbedingungen entstehen Varianten. Die Entscheidung berücksichtigt technische Eignung, Investition und Betriebskosten.",
+      "example": "Für einen Flur verlangt der Kunde, dass sich das Licht nach dem letzten erfassten Bewegungssignal nach drei Minuten ausschaltet. Daraus lässt sich ein Abnahmetest formulieren.",
+      "trap": "Eine unklare Anforderung wie „möglichst sparsam“ wird erst mit Nutzungsprofil, Vergleichswert und messbarem Ziel prüfbar.",
+      "sources": [
+        "nrw",
+        "bibb"
+      ],
+      "ids": [
+        "12.1",
+        "12.2",
+        "12.3",
+        "12.4",
+        "12.5"
+      ],
+      "symbol": "pencil.and.ruler"
+    },
+    {
+      "id": 13,
+      "title": "Änderung und Übergabe",
+      "scope": "Bestand, Versionen und Nachweise",
+      "year": 4,
+      "icon": "files",
+      "principle": "Vor einer Änderung braucht der Betrieb einen verlässlichen Ausgangsstand. Betroffene Schnittstellen, Stromkreise und Funktionen bestimmen den Umfang der nachfolgenden Prüfung.",
+      "example": "Nach dem Umbau einer Flursteuerung funktioniert das Zentral-Aus, aber nicht der Handbetrieb. Ein Testplan mit beiden Betriebsarten hätte den Fehler vor der Übergabe sichtbar gemacht.",
+      "trap": "Ein gesichertes Projekt hilft nur dann beim Wiederherstellen, wenn Version, Anlage und benötigte Werkzeuge eindeutig zugeordnet sind.",
+      "sources": [
+        "nrw",
+        "bibb"
+      ],
+      "ids": [
+        "13.1",
+        "13.2",
+        "13.3",
+        "13.4",
+        "13.5"
+      ],
+      "symbol": "doc.on.doc"
+    },
+    {
+      "id": 14,
+      "title": "Wirtschaft und Beruf",
+      "scope": "Kosten, Qualität und Zusammenarbeit",
+      "year": 0,
+      "icon": "case",
+      "principle": "Im Prüfungsbereich Wirtschafts- und Sozialkunde werden Zusammenhänge der Berufs- und Arbeitswelt anhand praktischer Situationen beurteilt. Diese Einheit übt Kostenverständnis, Kommunikation und Arbeitsorganisation.",
+      "example": "Ein Angebot über 1.000 € netto mit 19 % Umsatzsteuer ergibt 1.190 € brutto. Der Steueranteil ist kein zusätzlicher Gewinn.",
+      "trap": "Umsatz und Gewinn sind verschiedene Größen. Ob ein Auftrag wirtschaftlich war, zeigt sich nach Berücksichtigung der zugehörigen Kosten.",
+      "sources": [
+        "law",
+        "bibb"
+      ],
+      "ids": [
+        "14.1",
+        "14.2",
+        "14.3",
+        "14.4",
+        "14.5"
+      ],
+      "symbol": "briefcase"
+    },
+    {
+      "id": 15,
+      "parent": 1,
+      "title": "Spannungsteiler unter Last",
+      "symbol": "divide.circle",
+      "formula": "U₂ = U · R₂ / (R₁ + R₂)",
+      "scope": "U₂ = U · R₂ / (R₁ + R₂)",
+      "year": 1,
+      "principle": "Am Abgriff eines Spannungsteilers liegt die Spannung über dem unteren Widerstand R₂. Sobald du dort eine Last anschließt, liegt sie parallel zu R₂. Rechne zuerst diesen Parallelersatz aus und setze ihn als neuen unteren Widerstand in die Formel ein.",
+      "example": "Ein Sensor wird durch zwei Widerstände von je 1 kΩ an 12 V nachgebildet. Ohne Last misst du 6 V. Ein Eingang mit 1 kΩ ergibt parallel zum unteren Widerstand 500 Ω. Damit sinkt die Ausgangsspannung auf 12 · 500 / 1.500 = 4 V.",
+      "trap": "Je größer der Eingangswiderstand des Messgeräts ist, desto weniger verändert es die Spannung. Ein hochohmiger Teiler eignet sich nur bei entsprechend kleiner Belastung.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "15.1",
+        "15.2",
+        "15.3"
+      ]
+    },
+    {
+      "id": 16,
+      "parent": 1,
+      "title": "Sinus und Effektivwert",
+      "symbol": "waveform",
+      "formula": "Uₑff = Û / √2",
+      "scope": "Uₑff = Û / √2",
+      "year": 1,
+      "principle": "Die Frequenz gibt die Anzahl der Perioden pro Sekunde an. Die Periodendauer ist der Kehrwert der Frequenz. Auf dem Oszilloskop ist der Abstand zwischen Minimum und Maximum die Spitze-Spitze-Spannung. Beim symmetrischen Sinus ohne Gleichanteil ist die Amplitude die Hälfte davon.",
+      "example": "Das Oszilloskop zeigt 8 Kästchen Spitze zu Spitze bei 5 V pro Kästchen. Das sind 40 Vss, also 20 V Spitze und 14,14 V effektiv. Eine Periode über 4 Kästchen bei 5 ms pro Kästchen dauert 20 ms. Daraus folgen 50 Hz.",
+      "trap": "Der Faktor √2 gilt hier nur für den Sinus. Ein symmetrisches Rechteck mit ±10 V hat 10 V Effektivwert.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "16.1",
+        "16.2",
+        "16.3"
+      ]
+    },
+    {
+      "id": 17,
+      "parent": 1,
+      "title": "Spule und Kondensator",
+      "symbol": "waveform.path",
+      "formula": "Xᴸ = 2πfL     Xᶜ = 1 / (2πfC)",
+      "scope": "Xᴸ = 2πfL     Xᶜ = 1 / (2πfC)",
+      "year": 1,
+      "principle": "Bei sinusförmiger Wechselspannung begrenzt eine ideale Spule schnelle Stromänderungen. Ihr Blindwiderstand wächst mit der Frequenz. Beim Kondensator sinkt der Blindwiderstand mit steigender Frequenz. Bei der idealen Spule eilt der Strom der Spannung um 90° nach, beim idealen Kondensator um 90° voraus.",
+      "example": "L = 100 mH und f = 50 Hz. Zuerst 100 mH in 0,1 H umwandeln. Dann 2 · π · 50 · 0,1 = 31,42 Ω. Ein Kondensator mit 100 µF ergibt bei gleicher Frequenz 1 / (2 · π · 50 · 0,0001) = 31,83 Ω.",
+      "trap": "Bei der Eingabe von Xᶜ muss der ganze Nenner in eine Klammer. Prüfe ob du µF mit dem Faktor 10⁻⁶ umgerechnet hast.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "17.1",
+        "17.2",
+        "17.3"
+      ]
+    },
+    {
+      "id": 18,
+      "parent": 1,
+      "title": "Impedanz und Phasenwinkel",
+      "symbol": "angle",
+      "formula": "Z = √(R² + X²)",
+      "scope": "Z = √(R² + X²)",
+      "year": 1,
+      "principle": "In einer Reihenschaltung aus R, L und C wirken die Blindanteile entgegengesetzt. Bilde X = Xᴸ − Xᶜ. Der Wirkwiderstand und die resultierende Reaktanz bilden ein rechtwinkliges Dreieck. Aus den Seiten folgen der Betrag der Impedanz und der Winkel φ.",
+      "example": "R = 30 Ω, Xᴸ = 60 Ω, Xᶜ = 20 Ω. X = 40 Ω, Z = √(900 + 1.600) = 50 Ω. Mit atan(40 / 30) im Gradmodus erhältst du 53,13°. Die Last wirkt induktiv.",
+      "trap": "Bei X unter null ist das Verhalten kapazitiv. Durch Quadrieren geht das Vorzeichen verloren. Beurteile es deshalb vor der Betragsbildung.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "18.1",
+        "18.2",
+        "18.3"
+      ]
+    },
+    {
+      "id": 19,
+      "parent": 2,
+      "title": "Leitungen und Verlustwärme",
+      "symbol": "cable.connector",
+      "formula": "Pᵥ = I² · R",
+      "scope": "Pᵥ = I² · R",
+      "year": 1,
+      "principle": "Beim Dimensionieren hängen Spannungsfall und Verlustleistung vom Widerstand des gesamten Strompfads ab. Für einen Zweileiterkreis mit gleichen Adern gilt R = 2 · ρ · l / A, sofern l der einfache Weg ist. Das Modell vernachlässigt Übergangswiderstände und Erwärmung.",
+      "example": "Ein 24-V-Antrieb zieht 6 A. Die einfache Leitung ist 15 m lang, A = 1,5 mm² und ρ = 0,0175 Ω·mm²/m. R = 0,35 Ω. Dann fehlen 2,1 V am Verbraucher. Die Leitung setzt 36 · 0,35 = 12,6 W Wärme um.",
+      "trap": "Ein größerer Querschnitt verringert die Verluste. Zur realen Auslegung gehören außerdem Verlegebedingungen, Schutzmaßnahmen und die zulässige Spannung am Gerät.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "19.1",
+        "19.2",
+        "19.3"
+      ]
+    },
+    {
+      "id": 20,
+      "parent": 2,
+      "title": "Lichtplanung und Beleuchtungsstärke",
+      "symbol": "lightbulb",
+      "formula": "Eₘ ≈ n · Φ · η · MF / A",
+      "scope": "Eₘ ≈ n · Φ · η · MF / A",
+      "year": 1,
+      "principle": "Lichtstrom Φ in Lumen beschreibt, wie viel sichtbares Licht eine Leuchte abgibt. Lux gibt an, wie viel davon pro Quadratmeter ankommt. Beim vereinfachten Wirkungsgradverfahren berücksichtigt η die Raumnutzung des Lichts und MF die Wartung.",
+      "example": "40 m² sollen rechnerisch 300 lx erreichen. Eine Leuchte liefert 4.000 lm. Mit η = 0,6 und MF = 0,8 kommen rechnerisch je 1.920 lm an. 300 · 40 / 1.920 = 6,25. Du brauchst im Modell mindestens sieben Leuchten.",
+      "trap": "Runde die Leuchtenanzahl nach oben. Der Durchschnitt allein sagt wenig über Blendung oder dunkle Stellen aus.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "20.1",
+        "20.2",
+        "20.3"
+      ]
+    },
+    {
+      "id": 21,
+      "parent": 3,
+      "title": "Stromstoß und Treppenlicht",
+      "symbol": "timer",
+      "formula": "Impuls → Zustandswechsel oder Zeitablauf",
+      "scope": "Impuls → Zustandswechsel oder Zeitablauf",
+      "year": 1,
+      "principle": "Beim Stromstoßschalter kippt jeder gültige Tastimpuls den gespeicherten Schaltzustand. Beim Treppenlichtautomaten startet ein Impuls eine Zeitfunktion. Bei einem nachschaltbaren Modell beginnt die Zeit durch einen weiteren Impuls erneut.",
+      "example": "Ein nachschaltbarer Automat ist auf 90 s eingestellt. Der erste Impuls kommt bei 0 s, der nächste bei 70 s. Ab dem zweiten Impuls laufen wieder 90 s. Das Licht erlischt bei 160 s.",
+      "trap": "Prüfe in der Funktionsbeschreibung, ob die Zeit neu gestartet oder verlängert wird. Diese Varianten ergeben verschiedene Zeitdiagramme.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "21.1",
+        "21.2",
+        "21.3"
+      ]
+    },
+    {
+      "id": 22,
+      "parent": 4,
+      "title": "Subnetze und Adressplanung",
+      "symbol": "network",
+      "formula": "Nutzbare Hosts = 2ʰ − 2",
+      "scope": "Nutzbare Hosts = 2ʰ − 2",
+      "year": 1,
+      "principle": "Bei einem gewöhnlichen IPv4-LAN bestimmt die Präfixlänge die Anzahl der Netzbits. Die übrigen h Bits stehen für Hostadressen zur Verfügung. Netz- und Broadcastadresse bleiben bei den hier verwendeten Subnetzen reserviert.",
+      "example": "192.168.10.70/26 hat sechs Hostbits. Es gibt Blöcke zu 64 Adressen. Die 70 liegt im Block von 64 bis 127. Netzadresse ist .64, Broadcast .127 und nutzbar sind .65 bis .126.",
+      "trap": "Plane auch das Gateway und spätere Erweiterungen ein. Eine passende Adresse setzt voraus, dass die Geräte dasselbe logische Netz erreichen.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "22.1",
+        "22.2",
+        "22.3"
+      ]
+    },
+    {
+      "id": 23,
+      "parent": 5,
+      "title": "Netzformen und Fehlerstrompfade",
+      "symbol": "shield",
+      "formula": "TN-S · TN-C · TT",
+      "scope": "TN-S · TN-C · TT",
+      "year": 2,
+      "principle": "Entscheidend ist der Rückweg eines Fehlerstroms zur Quelle. In einem TN-System besteht eine leitende Schutzverbindung zum geerdeten Punkt der Quelle. Bei TN-S sind N und PE getrennt. Im TN-C-Abschnitt übernimmt der PEN beide Funktionen. Im TT-System sind die Körper über einen örtlichen Erder geerdet, der vom Erder der Quelle elektrisch unabhängig ist.",
+      "example": "In einem Lehrmodell liegt ein Außenleiter am Gehäuse an. Im TN-S-Modell verläuft die Schleife unter anderem über PE und den Sternpunkt. Im TT-Modell kommen die Erdungswiderstände ins Spiel. Ein größerer Gesamtwiderstand begrenzt den Fehlerstrom.",
+      "trap": "Die Netzform entscheidet mit, wie die Schutzmaßnahme zu beurteilen ist. Eine Modellrechnung allein liefert keine Freigabe.",
+      "sources": [
+        "nrw",
+        "abb",
+        "ls",
+        "dguv"
+      ],
+      "ids": [
+        "23.1",
+        "23.2",
+        "23.3"
+      ]
+    },
+    {
+      "id": 24,
+      "parent": 5,
+      "title": "Schleifenimpedanz und Kennlinien",
+      "symbol": "bolt.shield",
+      "formula": "Zₛ · Iₐ ≤ U₀",
+      "scope": "Zₛ · Iₐ ≤ U₀",
+      "year": 2,
+      "principle": "Für die vereinfachte TN-Lehrrechnung beschreibt Iₐ den Strom, der die Abschaltung in der geforderten Zeit bewirkt. Bei gleicher Spannung bedeutet ein höherer benötigter Strom eine kleinere zulässige Schleifenimpedanz. Der Bemessungsstrom allein reicht für diesen Vergleich nicht aus.",
+      "example": "Für ein B16-Beispiel sei Iₐ = 80 A, für C16 seien 160 A vorgegeben. Bei 230 V ergeben sich 2,875 Ω und 1,4375 Ω als rechnerische Grenzen. Bei 2 Ω fließen rechnerisch 115 A. Nur der erste vorgegebene Wert wird erreicht.",
+      "trap": "Die Aufgabe arbeitet mit fest vorgegebenen Iₐ-Werten. Bei der fachlichen Beurteilung zählen unter anderem Zeitvorgabe, Temperatur, Messunsicherheit und Kennlinie.",
+      "sources": [
+        "nrw",
+        "abb",
+        "ls",
+        "dguv"
+      ],
+      "ids": [
+        "24.1",
+        "24.2",
+        "24.3"
+      ]
+    },
+    {
+      "id": 25,
+      "parent": 5,
+      "title": "Wirk-, Blind- und Scheinleistung",
+      "symbol": "triangle",
+      "formula": "S² = P² + Q²",
+      "scope": "S² = P² + Q²",
+      "year": 2,
+      "principle": "Bei sinusförmiger Spannung und sinusförmigem Strom gibt S die elektrische Beanspruchung in VA an. P in W beschreibt die im Mittel umgesetzte Leistung. Q in var steht für den Pendelanteil. Beim Leistungsdreieck gilt cos φ = P / S.",
+      "example": "Ein einphasiger Verbraucher zieht 5 A bei 230 V und cos φ = 0,8. S = 1.150 VA. P = 920 W. Mit √(1.150² − 920²) erhältst du 690 var als Betrag der Blindleistung.",
+      "trap": "Eine Kompensation kann den Strom der Zuleitung verringern, auch wenn die Nutzleistung gleich bleibt. Die Dreiecksformel setzt sinusförmige Größen voraus.",
+      "sources": [
+        "nrw",
+        "abb",
+        "ls",
+        "dguv"
+      ],
+      "ids": [
+        "25.1",
+        "25.2",
+        "25.3"
+      ]
+    },
+    {
+      "id": 26,
+      "parent": 6,
+      "title": "Geräteprüfung und Schutzklassen",
+      "symbol": "checkmark.shield",
+      "formula": "Schutzprinzip → Prüfziel → Nachweis",
+      "scope": "Schutzprinzip → Prüfziel → Nachweis",
+      "year": 2,
+      "principle": "Schutzklasse I nutzt für den Fehlerschutz eine Schutzleiterverbindung zu den dafür vorgesehenen leitfähigen Teilen. Schutzklasse II beruht auf doppelter oder verstärkter Isolierung. Bei Schutzklasse III steht die Versorgung mit Schutzkleinspannung im Mittelpunkt. Vor der Bewertung muss die Geräteausführung eindeutig feststehen.",
+      "example": "Ein Gerät mit Doppelquadrat und ein Metallgerät der Schutzklasse I stehen im Prüfprotokoll. Ein Feld für den Schutzleiterwiderstand ist beim zweiten Gerät relevant. Beim ersten Gerät begründest du anhand seines Schutzkonzepts, warum dieses Prüffeld nicht zutrifft.",
+      "trap": "Eine fehlende Zuordnung ist kein bestandener Prüfpunkt. Die Fachkraft legt die erforderlichen Prüfungen passend zu Gerät, Anlass und Regelwerk fest.",
+      "sources": [
+        "nrw",
+        "dguv",
+        "law"
+      ],
+      "ids": [
+        "26.1",
+        "26.2",
+        "26.3"
+      ]
+    },
+    {
+      "id": 27,
+      "parent": 6,
+      "title": "Messabweichung und Auflösung",
+      "symbol": "scope",
+      "formula": "Abweichung = Anzeige − Referenz",
+      "scope": "Abweichung = Anzeige − Referenz",
+      "year": 2,
+      "principle": "Die Auflösung sagt, welchen kleinsten Schritt ein Gerät darstellt. Eine Genauigkeitsangabe kann einen prozentualen Anteil vom Anzeigewert und zusätzliche Zählschritte enthalten. Beide Anteile haben nach Umrechnung dieselbe Einheit.",
+      "example": "Bei einer Anzeige von 20,00 V, 0,01 V pro Digit und ±(1 % vom Messwert + 2 Digits) ergeben sich 0,20 V + 0,02 V = 0,22 V. Der Bereich reicht im Rechenmodell von 19,78 bis 20,22 V.",
+      "trap": "Viele Nachkommastellen gewährleisten keine kleine Abweichung. Vergleiche bei Grenzfällen das gesamte Messintervall mit dem vorgegebenen Kriterium.",
+      "sources": [
+        "nrw",
+        "dguv",
+        "law"
+      ],
+      "ids": [
+        "27.1",
+        "27.2",
+        "27.3"
+      ]
+    },
+    {
+      "id": 28,
+      "parent": 7,
+      "title": "Analogwerte und Drahtbruch",
+      "symbol": "slider.horizontal.3",
+      "formula": "Messwert = (I − 4) / 16 · Endwert",
+      "scope": "Messwert = (I − 4) / 16 · Endwert",
+      "year": 2,
+      "principle": "Ein 4–20-mA-Messumformer für einen Messbereich ab null liefert am unteren Bereichsende bereits 4 mA. Diese Verschiebung heißt lebender Nullpunkt. Ziehe zuerst 4 mA ab und dividiere durch die verbleibende Spanne von 16 mA.",
+      "example": "Ein Drucksensor erfasst 0–10 bar. Bei 12 mA sind 8 von 16 mA Nutzspanne erreicht. 8 / 16 · 10 = 5 bar. Bei 0 mA liegt das Signal außerhalb des normalen Bereichs. Eine Unterbrechung ist eine mögliche Ursache.",
+      "trap": "Behandle ein ungültiges Eingangssignal getrennt vom Prozesswert. Die exakten Diagnosegrenzen stehen im Datenblatt des Systems.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "28.1",
+        "28.2",
+        "28.3"
+      ]
+    },
+    {
+      "id": 29,
+      "parent": 8,
+      "title": "Drehstrom in Stern und Dreieck",
+      "symbol": "triangle",
+      "formula": "Stern Uₛ = U / √3     Dreieck Uₛ = U",
+      "scope": "Stern Uₛ = U / √3     Dreieck Uₛ = U",
+      "year": 2,
+      "principle": "Unterscheide Außenleiterspannung U und Spannung am einzelnen Strang Uₛ. Bei symmetrischer Sternschaltung ergibt die vektorielle Differenz zweier Strangspannungen den Faktor √3. Im Dreieck liegt jeder Strang direkt zwischen zwei Außenleitern.",
+      "example": "Drei gleiche ohmsche Widerstände mit 40 Ω liegen im Modell an 400 V. Im Stern erhält jeder 230,94 V und führt 5,77 A. Im Dreieck sind es 400 V und 10 A pro Strang. Der Außenleiterstrom beträgt im Dreieck 17,32 A.",
+      "trap": "Bei gleichen Widerständen und gleicher Außenleiterspannung hat die Dreieckschaltung die dreifache Gesamtleistung. Diese Ableitung setzt unveränderte Impedanzen voraus.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "29.1",
+        "29.2",
+        "29.3"
+      ]
+    },
+    {
+      "id": 30,
+      "parent": 8,
+      "title": "Transformator und Übersetzung",
+      "symbol": "rectangle.connected.to.line.below",
+      "formula": "U₁ / U₂ = N₁ / N₂",
+      "scope": "U₁ / U₂ = N₁ / N₂",
+      "year": 2,
+      "principle": "Eine wechselnde Spannung erzeugt einen veränderlichen magnetischen Fluss im Kern. Beide Wicklungen werden vom Fluss erfasst. Beim idealen Transformator ist die Spannung pro Windung gleich. Die Ströme verhalten sich umgekehrt zu den Windungszahlen.",
+      "example": "Bei 1.000 Windungen primär, 100 sekundär und 230 V primär ergibt sich 23 V sekundär. Ein idealer Verbraucher mit 2 A bezieht 46 VA. Der Primärstrom beträgt 46 / 230 = 0,2 A.",
+      "trap": "Die Übersetzung beschreibt das ideale Modell. Reale Transformatoren haben Wicklungsverluste, Kernverluste und einen Magnetisierungsstrom.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "30.1",
+        "30.2",
+        "30.3"
+      ]
+    },
+    {
+      "id": 31,
+      "parent": 8,
+      "title": "Frequenzumrichter und Drehzahl",
+      "symbol": "speedometer",
+      "formula": "nₛ = 60 · f / p",
+      "scope": "nₛ = 60 · f / p",
+      "year": 2,
+      "principle": "Ein Frequenzumrichter stellt eine Ausgangsspannung mit veränderlicher Grundfrequenz bereit. Die Frequenz bestimmt mit der Polpaarzahl p die Drehfelddrehzahl. Die mechanische Drehzahl eines Asynchronmotors weicht im Motorbetrieb durch den Schlupf davon ab.",
+      "example": "Eine vierpolige Maschine hat zwei Polpaare. Bei 40 Hz dreht ihr Feld mit 1.200 min⁻¹. Für 3 % Schlupf gilt n = 1.200 · 0,97 = 1.164 min⁻¹. Ein Drehzahlmesswert lässt sich erst mit Kenntnis der tatsächlichen Ausgangsfrequenz beurteilen.",
+      "trap": "Die Netzfrequenz vor dem Umrichter und die Ausgangsfrequenz zum Motor können verschieden sein. Der angenommene Schlupf variiert mit der Belastung.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "31.1",
+        "31.2",
+        "31.3"
+      ]
+    },
+    {
+      "id": 32,
+      "parent": 9,
+      "title": "Breitband und Pegelrechnung",
+      "symbol": "antenna.radiowaves.left.and.right",
+      "formula": "Ausgangspegel = Eingangspegel + Gewinn − Verluste",
+      "scope": "Ausgangspegel = Eingangspegel + Gewinn − Verluste",
+      "year": 3,
+      "principle": "Bei einer Antennenverteilung wird der absolute Spannungspegel häufig in dBµV angegeben. Dämpfungen und Verstärkungen stehen in dB. Im logarithmischen Maß lassen sich die Beiträge eines Signalwegs direkt addieren und abziehen.",
+      "example": "Am Eingang liegen 75 dBµV an. Das Kabel dämpft 6 dB, der Verteiler 4 dB und die Dose 8 dB. Am Anschluss bleiben 57 dBµV. Die Rechnung ist für die betrachtete Frequenz gültig.",
+      "trap": "Ein hoher Pegel garantiert keine gute Signalqualität. Bei einer Störung gehören auch frequenzabhängige Verluste und die Qualität des empfangenen Signals zur Analyse.",
+      "sources": [
+        "nrw",
+        "knx"
+      ],
+      "ids": [
+        "32.1",
+        "32.2",
+        "32.3"
+      ]
+    },
+    {
+      "id": 33,
+      "parent": 9,
+      "title": "KNX-Telegramme und Rückmeldung",
+      "symbol": "arrow.triangle.branch",
+      "formula": "Befehl → Aktor → Statusobjekt",
+      "scope": "Befehl → Aktor → Statusobjekt",
+      "year": 3,
+      "principle": "Eine Schaltanforderung und die Rückmeldung eines Aktors haben verschiedene Aufgaben. Der Taster sendet den Wunsch. Der Aktor verarbeitet das Telegramm. Die Visualisierung liest den gemeldeten Zustand über das passende Kommunikationsobjekt.",
+      "example": "Das Panel zeigt ein eingeschaltetes Licht an. Nach lokaler Bedienung des Aktors bleibt das Symbol unverändert. Im Gruppenmonitor erscheint nur der Schaltbefehl. Prüfe anhand der Projektierung, ob ein Statusobjekt sendet und ob das Panel diesen Datenpunkt auswertet.",
+      "trap": "Eine Aktorrückmeldung beschreibt je nach Gerät dessen Ausgangszustand. Ob eine Leuchte tatsächlich Licht abgibt, erfordert gegebenenfalls eine separate Rückmeldung.",
+      "sources": [
+        "nrw",
+        "knx"
+      ],
+      "ids": [
+        "33.1",
+        "33.2",
+        "33.3"
+      ]
+    },
+    {
+      "id": 34,
+      "parent": 10,
+      "title": "Warmwasser und Heizleistung",
+      "symbol": "thermometer",
+      "formula": "Q = m · c · ΔT",
+      "scope": "Q = m · c · ΔT",
+      "year": 3,
+      "principle": "Die Wärmemenge für Wasser ergibt sich aus Masse, spezifischer Wärmekapazität und Temperaturerhöhung. Für diese Rechnungen gilt näherungsweise 1 Liter Wasser = 1 kg und c = 1,163 Wh/(kg·K). Teile die benötigte Energie durch die wirksame Heizleistung, um die Zeit zu erhalten.",
+      "example": "Ein 80-Liter-Speicher wird von 15 auf 55 °C erwärmt. ΔT = 40 K. Q = 80 · 1,163 · 40 = 3.721,6 Wh. Bei 2 kW und ohne Verluste dauert das 3,7216 / 2 = 1,86 Stunden, also rund 112 Minuten.",
+      "trap": "Wärmeverluste und Nachströmung können die Zeit verlängern. Bei einem Wirkungsgrad von 90 % musst du die abgegebene Wärmemenge durch 0,90 teilen, um den Energieeinsatz zu erhalten.",
+      "sources": [
+        "nrw",
+        "uba"
+      ],
+      "ids": [
+        "34.1",
+        "34.2",
+        "34.3"
+      ]
+    },
+    {
+      "id": 35,
+      "parent": 11,
+      "title": "PV-Strings und Temperatur",
+      "symbol": "sun.max",
+      "formula": "U(T) ≈ U₂₅ · [1 + β · (T − 25 °C)]",
+      "scope": "U(T) ≈ U₂₅ · [1 + β · (T − 25 °C)]",
+      "year": 3,
+      "principle": "Bei in Reihe geschalteten PV-Modulen addieren sich die Spannungen. Für die maximale Leerlaufspannung ist bei negativem Temperaturkoeffizienten eine niedrige Zelltemperatur wichtig. Wandle die Datenblattangabe in Prozent pro Kelvin zuerst in einen Dezimalwert um.",
+      "example": "Ein Modul hat 40 V Leerlaufspannung bei 25 °C und β = −0,30 %/K. Bei −5 °C beträgt ΔT = −30 K. Zwei negative Vorzeichen ergeben +0,09. Das Modul erreicht rechnerisch 43,6 V, zehn Module erreichen 436 V.",
+      "trap": "Vergleiche den modellierten Höchstwert mit den zulässigen Spannungen aller betroffenen Komponenten. Die Prüfung des MPP-Bereichs und der Ströme ist ein eigener Planungsschritt.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "35.1",
+        "35.2",
+        "35.3"
+      ]
+    },
+    {
+      "id": 36,
+      "parent": 11,
+      "title": "Speicher und Lastprofil",
+      "symbol": "battery.75",
+      "formula": "Eₙutz = Eₙenn · Nutzungsfenster · η",
+      "scope": "Eₙutz = Eₙenn · Nutzungsfenster · η",
+      "year": 3,
+      "principle": "Ein Speicher kann nur innerhalb seines freigegebenen Ladezustandsfensters arbeiten. Für die nutzbare Wechselstromenergie ist zusätzlich der Entladewirkungsgrad relevant. Eine Leistungsgrenze entscheidet unabhängig davon, welche Lasten gleichzeitig versorgt werden können.",
+      "example": "10 kWh Nennenergie, Ladezustand 90 % bis 20 %, η beim Entladen 95 %. Verfügbar sind 10 · 0,70 · 0,95 = 6,65 kWh am AC-Ausgang. Bei 1,9 kW Last reicht das für 3,5 h, sofern die Leistung abrufbar ist.",
+      "trap": "Wenn im Datenblatt bereits nutzbare Energie steht, darfst du das Nutzungsfenster nicht noch einmal abziehen. Achte immer auf die Bilanzgrenze.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "36.1",
+        "36.2",
+        "36.3"
+      ]
+    },
+    {
+      "id": 37,
+      "parent": 12,
+      "title": "Gleichzeitigkeit und Lastspitzen",
+      "symbol": "chart.bar",
+      "formula": "Pₘₐₓ = g · ΣP",
+      "scope": "Pₘₐₓ = g · ΣP",
+      "year": 4,
+      "principle": "Der Gleichzeitigkeitsfaktor g beschreibt bei einer Gruppe, welcher Anteil der addierten Einzelleistungen zur betrachteten Spitze auftritt. Verwende Gruppenwerte nur für die zugrunde gelegte Nutzung. Ein Lastprofil zeigt, zu welchen Zeiten verschiedene Spitzen tatsächlich zusammentreffen.",
+      "example": "Für ein Büro sind 30 kW mit g = 0,6 angesetzt, für die Werkstatt 20 kW mit g = 0,8. Bei zeitgleicher Gruppenspitze rechnest du 18 + 16 = 34 kW. Für einen Vergleich mit Messdaten brauchst du dieselbe zeitliche Auflösung.",
+      "trap": "Ein geringer Jahresverbrauch schließt hohe kurzzeitige Spitzen nicht aus. Prüfe Phasenaufteilung und Einzellasten gesondert.",
+      "sources": [
+        "nrw",
+        "bibb"
+      ],
+      "ids": [
+        "37.1",
+        "37.2",
+        "37.3"
+      ]
+    },
+    {
+      "id": 38,
+      "parent": 13,
+      "title": "BIM und Bestandsänderung",
+      "symbol": "square.3.layers.3d",
+      "formula": "Bauteilkennung → Änderung → Nachweis",
+      "scope": "Bauteilkennung → Änderung → Nachweis",
+      "year": 4,
+      "principle": "Ein digitales Bauwerksmodell verbindet Geometrie und Sachinformationen. Ein eindeutiges Kennzeichen ordnet ein Betriebsmittel dem Raum, Stromkreis, Datenblatt und Prüfprotokoll zu. Bei einer Änderung prüfst du auch Abhängigkeiten zu anderen Gewerken.",
+      "example": "Die Lüftungsplanung verschiebt einen Kanal in die geplante Kabeltrasse. Vergleiche die aktuellen Modellstände, dokumentiere den Konflikt am betroffenen Ort und stimme eine Lösung ab. Nach Ausführung wird der tatsächliche Verlauf im Bestandsmodell mit Versionsstand hinterlegt.",
+      "trap": "Eine kollisionsfreie Modellansicht belegt noch keine fachgerechte Ausführung. Zugänglichkeit, Wartungsraum und der tatsächliche Bestand müssen ebenfalls bewertet werden.",
+      "sources": [
+        "nrw",
+        "bibb"
+      ],
+      "ids": [
+        "38.1",
+        "38.2",
+        "38.3"
+      ]
+    }
+  ],
+  "bank": {
+    "1.1": {
+      "id": "1.1",
+      "mod": 1,
+      "type": "calc",
+      "prompt": "Ein 24-V-Netzteil speist 120 Ω. Welcher Strom fließt in Milliampere?",
+      "answer": 200,
+      "options": [],
+      "why": "I = U / R = 24 / 120 = 0,2 A. Für Milliampere mit 1.000 multiplizieren.",
+      "unit": "mA",
+      "tol": 0.5
+    },
+    "1.2": {
+      "id": "1.2",
+      "mod": 1,
+      "type": "choice",
+      "prompt": "An welchem Bauteil liegt im gezeigten Kreis die größere Spannung?",
+      "answer": "Am 40-Ω-Widerstand",
+      "options": [
+        "Am 40-Ω-Widerstand",
+        "Am 20-Ω-Widerstand",
+        "An beiden dieselbe"
+      ],
+      "why": "Derselbe Strom durchfließt beide Widerstände. U = R · I liefert 16 V und 8 V.",
+      "figure": "series"
+    },
+    "1.3": {
+      "id": "1.3",
+      "mod": 1,
+      "type": "calc",
+      "prompt": "Zwei 60-Ω-Widerstände sind parallel geschaltet. Wie groß ist der Ersatzwiderstand?",
+      "answer": 30,
+      "options": [],
+      "why": "Bei zwei gleichen parallelen Widerständen halbiert sich der Einzelwert. Allgemein gilt 1/R = 1/R₁ + 1/R₂.",
+      "unit": "Ω",
+      "tol": 0.1
+    },
+    "1.4": {
+      "id": "1.4",
+      "mod": 1,
+      "type": "calc",
+      "prompt": "Ein sinusförmiges Signal hat einen Spitzenwert von 34 V. Berechne den Effektivwert auf eine Nachkommastelle.",
+      "answer": 24,
+      "options": [],
+      "why": "Ueff = 34 / √2 ≈ 24,04 V.",
+      "unit": "V",
+      "tol": 0.1
+    },
+    "1.5": {
+      "id": "1.5",
+      "mod": 1,
+      "type": "choice",
+      "prompt": "Eine Glühlampe im 24-V-Modellkreis ist unterbrochen. Welche Größe fällt im einzigen Strompfad auf null?",
+      "answer": "Der Strom",
+      "options": [
+        "Der Strom",
+        "Die Quellenspannung",
+        "Der Innenwiderstand der Quelle"
+      ],
+      "why": "Ohne geschlossenen Pfad fließt kein stationärer Strom. Die Quelle kann weiter Spannung liefern."
+    },
+    "1.6": {
+      "id": "1.6",
+      "mod": 1,
+      "type": "calc",
+      "prompt": "Eine Spule wird als Reihenschaltung aus R und Xᴸ modelliert. Z = 50 Ω, R = 30 Ω. Berechne Xᴸ.",
+      "answer": 40,
+      "options": [],
+      "why": "Z² = R² + Xᴸ². Also Xᴸ = √(2.500 − 900) = 40 Ω.",
+      "unit": "Ω",
+      "tol": 0.1
+    },
+    "2.1": {
+      "id": "2.1",
+      "mod": 2,
+      "type": "choice",
+      "prompt": "Der Trockenbau schließt morgen die Installationswand. Was brauchst du für die spätere Zuordnung der Leitungen?",
+      "answer": "Beschriftung und dokumentierte Leitungswege mit Bezugspunkten",
+      "options": [
+        "Beschriftung und dokumentierte Leitungswege mit Bezugspunkten",
+        "Nur ein Foto der geschlossenen Wand",
+        "Ausschließlich die Rechnung für das Material"
+      ],
+      "why": "Eine nachvollziehbare Zuordnung verbindet Leitungskennzeichen, Verlauf und Anlagenunterlagen."
+    },
+    "2.2": {
+      "id": "2.2",
+      "mod": 2,
+      "type": "calc",
+      "prompt": "Kupferleitung, 20 m einfacher Weg, 2,5 mm², ρ = 0,0175 Ω·mm²/m. Bestimme den Widerstand von Hin- und Rückleiter zusammen.",
+      "answer": 0.28,
+      "options": [],
+      "why": "R = ρ · 2l / A = 0,0175 · 40 / 2,5 = 0,28 Ω.",
+      "unit": "Ω",
+      "tol": 0.005
+    },
+    "2.3": {
+      "id": "2.3",
+      "mod": 2,
+      "type": "calc",
+      "prompt": "Bei 8 A und 0,28 Ω Schleifenwiderstand beträgt der Spannungsfall wie viel?",
+      "answer": 2.24,
+      "options": [],
+      "why": "ΔU = I · R = 8 · 0,28 = 2,24 V. Bei 24 V Versorgung ist das bereits ein deutlicher Anteil.",
+      "unit": "V",
+      "tol": 0.01
+    },
+    "2.4": {
+      "id": "2.4",
+      "mod": 2,
+      "type": "choice",
+      "prompt": "Mehrere belastete Leitungen liegen zusammen in Wärmedämmung. Welche Annahme aus einer alten Berechnung wird fraglich?",
+      "answer": "Die zulässige Strombelastbarkeit",
+      "options": [
+        "Die zulässige Strombelastbarkeit",
+        "Der Gleichzeitigkeitsfaktor der angeschlossenen Verbraucher",
+        "Der Bemessungsstrom auf dem Typenschild der Last"
+      ],
+      "why": "Wärme kann schlechter abgeführt werden. Verlegebedingungen müssen anhand der maßgebenden Tabellen neu bewertet werden."
+    },
+    "2.5": {
+      "id": "2.5",
+      "mod": 2,
+      "type": "choice",
+      "prompt": "Zwei Stellen sollen eine Leuchte unabhängig umschalten. Welche klassische Schaltung passt?",
+      "answer": "Wechselschaltung",
+      "options": [
+        "Wechselschaltung",
+        "Ausschaltung mit zwei Schließern in Reihe",
+        "Reihenschaltung zweier Leuchten"
+      ],
+      "why": "Zwei Wechselschalter wählen jeweils einen von zwei korrespondierenden Leitern."
+    },
+    "2.6": {
+      "id": "2.6",
+      "mod": 2,
+      "type": "order",
+      "prompt": "Bringe den Planungsweg für einen neuen Stromkreis in eine sinnvolle Reihenfolge.",
+      "answer": [
+        "Nutzungsanforderung klären",
+        "Last und Leitungsweg ermitteln",
+        "Schutz und Leitung dimensionieren",
+        "Ergebnis in den Plan übernehmen"
+      ],
+      "options": [
+        "Nutzungsanforderung klären",
+        "Last und Leitungsweg ermitteln",
+        "Schutz und Leitung dimensionieren",
+        "Ergebnis in den Plan übernehmen"
+      ],
+      "why": "Die Berechnung benötigt Last und Verlegebedingungen. Der Plan hält das überprüfte Ergebnis fest."
+    },
+    "3.1": {
+      "id": "3.1",
+      "mod": 3,
+      "type": "choice",
+      "prompt": "S1 ist offen, S2 geschlossen. Welchen Zustand hat die Lampe?",
+      "answer": "Sie ist aus",
+      "options": [
+        "Sie ist aus",
+        "Sie leuchtet",
+        "Sie blinkt"
+      ],
+      "why": "In der Reihenschaltung muss jeder Kontakt leiten. S1 unterbricht den Strompfad.",
+      "figure": "contacts"
+    },
+    "3.2": {
+      "id": "3.2",
+      "mod": 3,
+      "type": "choice",
+      "prompt": "Nach Loslassen von Start hält K1 an. Welches Element überbrückt den Starttaster bei einer Selbsthaltung?",
+      "answer": "Ein Schließer von K1",
+      "options": [
+        "Ein Schließer von K1",
+        "Ein Öffner von K1 in Reihe",
+        "Die Spule eines zweiten Schützes"
+      ],
+      "why": "Der Hilfskontakt schließt, wenn K1 anzieht, und hält den Strompfad geschlossen."
+    },
+    "3.3": {
+      "id": "3.3",
+      "mod": 3,
+      "type": "choice",
+      "prompt": "Eine Lüftung läuft bei Tastendruck acht Minuten ohne Rückmeldung der Luftqualität. Was liegt vor?",
+      "answer": "Eine zeitabhängige Steuerung",
+      "options": [
+        "Eine zeitabhängige Steuerung",
+        "Eine CO₂-Regelung",
+        "Eine Drehzahlregelung"
+      ],
+      "why": "Ohne zurückgeführten Istwert der Zielgröße bildet sich kein geschlossener Regelkreis."
+    },
+    "3.4": {
+      "id": "3.4",
+      "mod": 3,
+      "type": "order",
+      "prompt": "Ordne die Glieder eines Temperaturregelkreises ab der gemessenen Raumtemperatur.",
+      "answer": [
+        "Temperaturfühler erfasst Istwert",
+        "Regler vergleicht mit Sollwert",
+        "Ventilantrieb verändert Durchfluss",
+        "Raumtemperatur reagiert"
+      ],
+      "options": [
+        "Temperaturfühler erfasst Istwert",
+        "Regler vergleicht mit Sollwert",
+        "Ventilantrieb verändert Durchfluss",
+        "Raumtemperatur reagiert"
+      ],
+      "why": "Die neue Raumtemperatur wird wieder gemessen. Damit schließt sich der Kreis."
+    },
+    "3.5": {
+      "id": "3.5",
+      "mod": 3,
+      "type": "choice",
+      "prompt": "Eine Schützspule ist spannungslos. Welcher Hilfskontakt ist im unbetätigten Zustand leitend?",
+      "answer": "Öffner",
+      "options": [
+        "Öffner",
+        "Schließer",
+        "Beide grundsätzlich"
+      ],
+      "why": "Öffner sind in Ruhestellung geschlossen. Schaltpläne stellen üblicherweise die unbetätigte Lage dar."
+    },
+    "3.6": {
+      "id": "3.6",
+      "mod": 3,
+      "type": "choice",
+      "prompt": "Ein Thermostat schaltet bei 19,5 °C ein und bei 20,5 °C aus. Warum verwendet er zwei Schwellen?",
+      "answer": "Die Hysterese verhindert ständiges Schalten nahe dem Sollwert",
+      "options": [
+        "Die Hysterese verhindert ständiges Schalten nahe dem Sollwert",
+        "Damit die Messung schneller erfolgt",
+        "Damit der Sensor keinen Istwert braucht"
+      ],
+      "why": "Die beiden Schaltschwellen geben dem System ein Temperaturband."
+    },
+    "4.1": {
+      "id": "4.1",
+      "mod": 4,
+      "type": "choice",
+      "prompt": "Die Visualisierung ist über die IP-Adresse erreichbar, über ihren Namen nicht. Welchen Dienst prüfst du zuerst?",
+      "answer": "DNS",
+      "options": [
+        "DNS",
+        "PoE",
+        "NTP"
+      ],
+      "why": "Die IP-Verbindung funktioniert bereits. Die Namensauflösung ist der gezielte nächste Prüfschritt."
+    },
+    "4.2": {
+      "id": "4.2",
+      "mod": 4,
+      "type": "choice",
+      "prompt": "Ein Panel hat 192.168.10.37/24. Welches Ziel liegt im gleichen IPv4-Subnetz?",
+      "answer": "192.168.10.240",
+      "options": [
+        "192.168.10.240",
+        "192.168.11.37",
+        "192.168.100.37"
+      ],
+      "why": "Bei /24 bestimmen die ersten 24 Bit, hier die ersten drei Zahlenblöcke, das Netz."
+    },
+    "4.3": {
+      "id": "4.3",
+      "mod": 4,
+      "type": "choice",
+      "prompt": "Eine Kamera meldet fehlende Leistung am PoE-Switch. Welche zwei Angaben gehören zusammen?",
+      "answer": "Leistung je Port und Gesamtbudget des Switches",
+      "options": [
+        "Leistung je Port und Gesamtbudget des Switches",
+        "SSID und DNS-Suffix",
+        "Kabelmantelfarbe und Portnummer"
+      ],
+      "why": "Auch bei ausreichender Einzelleistung kann das Gesamtbudget bereits ausgeschöpft sein."
+    },
+    "4.4": {
+      "id": "4.4",
+      "mod": 4,
+      "type": "choice",
+      "prompt": "Zwei Geräte nutzen dieselbe feste IPv4-Adresse. Was erklärt die wechselnde Erreichbarkeit?",
+      "answer": "Ein Adresskonflikt",
+      "options": [
+        "Ein Adresskonflikt",
+        "Zu viele DNS-Einträge allein",
+        "Ein fehlender Zeitzonenabgleich"
+      ],
+      "why": "Unterschiedliche MAC-Adressen beanspruchen dieselbe IP im lokalen Netz."
+    },
+    "4.5": {
+      "id": "4.5",
+      "mod": 4,
+      "type": "order",
+      "prompt": "Ordne die Diagnose vom Übertragungsmedium bis zur Visualisierung.",
+      "answer": [
+        "Kabel und Linkstatus prüfen",
+        "IP-Konfiguration vergleichen",
+        "Erreichbarkeit des Ziels testen",
+        "Anwendungsdienst prüfen"
+      ],
+      "options": [
+        "Kabel und Linkstatus prüfen",
+        "IP-Konfiguration vergleichen",
+        "Erreichbarkeit des Ziels testen",
+        "Anwendungsdienst prüfen"
+      ],
+      "why": "Jede Stufe setzt die darunterliegende voraus. So bleibt der Fehlerbereich überschaubar."
+    },
+    "4.6": {
+      "id": "4.6",
+      "mod": 4,
+      "type": "calc",
+      "prompt": "Ein PoE-Switch stellt 60 W Budget bereit. Drei Geräte beanspruchen je 12 W. Wie viel bleibt rechnerisch übrig?",
+      "answer": 24,
+      "options": [],
+      "why": "60 − 3 · 12 = 24 W. Für die Planung sind zusätzlich die zulässigen Portleistungen zu prüfen.",
+      "unit": "W",
+      "tol": 0.1
+    },
+    "5.1": {
+      "id": "5.1",
+      "mod": 5,
+      "type": "calc",
+      "prompt": "Im Modell fließen über L 2,40 A und über N 2,37 A zurück. Wie groß ist der Differenzstrom?",
+      "answer": 30,
+      "options": [],
+      "why": "2,40 − 2,37 = 0,03 A = 30 mA. Das gilt hier für gleichförmige, gegenläufige Ströme.",
+      "unit": "mA",
+      "tol": 0.1
+    },
+    "5.2": {
+      "id": "5.2",
+      "mod": 5,
+      "type": "choice",
+      "prompt": "Ein RCCB trägt die Aufschrift 40 A / 0,03 A. Welche Angabe beschreibt seine Fehlerstromempfindlichkeit?",
+      "answer": "0,03 A",
+      "options": [
+        "0,03 A",
+        "40 A",
+        "Die Summe beider Werte"
+      ],
+      "why": "0,03 A ist IΔn, der Bemessungsdifferenzstrom. 40 A beschreibt den Bemessungsstrom."
+    },
+    "5.3": {
+      "id": "5.3",
+      "mod": 5,
+      "type": "choice",
+      "prompt": "Was unterscheidet einen FI/LS von einem reinen RCCB?",
+      "answer": "Der FI/LS besitzt zusätzlich einen Überstromschutz",
+      "options": [
+        "Der FI/LS besitzt zusätzlich einen Überstromschutz",
+        "Er braucht keinen Schutzleiter in der Anlage",
+        "Er misst nur die Spannung"
+      ],
+      "why": "Ein RCBO kombiniert Fehlerstrom- und Überstromschutz in einem Gerät."
+    },
+    "5.4": {
+      "id": "5.4",
+      "mod": 5,
+      "type": "calc",
+      "prompt": "Für die Lehrrechnung eines B16 gilt Iₐ = 5 · Iₙ. Wie groß ist Iₐ?",
+      "answer": 80,
+      "options": [],
+      "why": "5 · 16 A = 80 A. Iₐ ist hier die vorgegebene obere Grenze des magnetischen Auslösebereichs.",
+      "unit": "A",
+      "tol": 0.1
+    },
+    "5.5": {
+      "id": "5.5",
+      "mod": 5,
+      "type": "calc",
+      "prompt": "Lehrmodell eines TN-Stromkreises: U₀ = 230 V und Zₛ = 1,15 Ω. Bestimme den rechnerischen Fehlerstrom.",
+      "answer": 200,
+      "options": [],
+      "why": "I = U₀ / Zₛ = 230 / 1,15 = 200 A. Die Rechnung allein ist kein vollständiger Nachweis der Schutzmaßnahme.",
+      "unit": "A",
+      "tol": 0.5
+    },
+    "5.6": {
+      "id": "5.6",
+      "mod": 5,
+      "type": "choice",
+      "prompt": "Was kennzeichnet ein TN-S-System?",
+      "answer": "N und PE werden im betrachteten TN-S-System getrennt geführt",
+      "options": [
+        "N und PE werden im betrachteten TN-S-System getrennt geführt",
+        "Der PE übernimmt im Normalbetrieb den gesamten Rückstrom",
+        "Alle Körper sind nur über einen separaten örtlichen Erder verbunden"
+      ],
+      "why": "Im TN-S-System sind Neutralleiter und Schutzleiter getrennt. Der PE führt bestimmungsgemäß keinen Betriebsstrom der Last."
+    },
+    "5.7": {
+      "id": "5.7",
+      "mod": 5,
+      "type": "order",
+      "prompt": "Wie lautet die Reihenfolge der fünf Sicherheitsregeln?",
+      "answer": [
+        "Freischalten",
+        "Gegen Wiedereinschalten sichern",
+        "Spannungsfreiheit feststellen",
+        "Erden und kurzschließen",
+        "Benachbarte, unter Spannung stehende Teile abdecken oder abschranken"
+      ],
+      "options": [
+        "Freischalten",
+        "Gegen Wiedereinschalten sichern",
+        "Spannungsfreiheit feststellen",
+        "Erden und kurzschließen",
+        "Benachbarte, unter Spannung stehende Teile abdecken oder abschranken"
+      ],
+      "why": "Die Regeln haben eine feste Reihenfolge. Die verantwortliche Elektrofachkraft beurteilt die Anwendung für die konkrete Anlage."
+    },
+    "5.8": {
+      "id": "5.8",
+      "mod": 5,
+      "type": "choice",
+      "prompt": "Ein Stromkreis löst beim Einschalten einer Last gelegentlich magnetisch aus. Was muss vor einer Änderung der LS-Charakteristik bewertet werden?",
+      "answer": "Einschaltstrom, Leitung und Abschaltbedingungen",
+      "options": [
+        "Einschaltstrom, Leitung und Abschaltbedingungen",
+        "Allein der Bemessungsstrom des vorhandenen LS",
+        "Nur der stationäre Betriebsstrom der Last"
+      ],
+      "why": "Eine andere Kennlinie verändert den für die schnelle Auslösung nötigen Strom. Die Schutzwirkung muss weiterhin nachgewiesen sein."
+    },
+    "5.9": {
+      "id": "5.9",
+      "mod": 5,
+      "type": "choice",
+      "prompt": "B16 und C16 werden im Lehrmodell mit der oberen magnetischen Ansprechgrenze verglichen. Bei welchem Gerät sind 125 A rechnerisch bereits oberhalb dieser Grenze?",
+      "answer": "Beim B16",
+      "options": [
+        "Beim B16",
+        "Beim C16",
+        "Bei beiden"
+      ],
+      "why": "B16: 5 · 16 = 80 A. C16: 10 · 16 = 160 A. Bei C16 liegt 125 A innerhalb der Ansprechbandbreite. Eine vollständige Beurteilung braucht Kennlinie und Abschaltzeit."
+    },
+    "6.1": {
+      "id": "6.1",
+      "mod": 6,
+      "type": "choice",
+      "prompt": "Welches Verfahren weist die niederohmige Verbindung einer Schutzleiterstrecke gezielt nach?",
+      "answer": "Eine geeignete Niederohmmessung",
+      "options": [
+        "Eine geeignete Niederohmmessung",
+        "Die Betätigung der RCD-Prüftaste",
+        "Eine Messung der Netzfrequenz"
+      ],
+      "why": "Die Niederohmmessung bewertet die leitfähige Verbindung. Die Prüftaste erfasst diese Strecke nicht."
+    },
+    "6.2": {
+      "id": "6.2",
+      "mod": 6,
+      "type": "choice",
+      "prompt": "Warum wird ein zweipoliger Spannungsprüfer unmittelbar vor und nach der Feststellung der Spannungsfreiheit auf Funktion geprüft?",
+      "answer": "Damit ein defekter Prüfer nicht fälschlich Spannungsfreiheit anzeigt",
+      "options": [
+        "Damit ein defekter Prüfer nicht fälschlich Spannungsfreiheit anzeigt",
+        "Um den Messwert auf null zu runden",
+        "Um den Schutzleiter zu kalibrieren"
+      ],
+      "why": "Der Funktionsnachweis sichert die Aussage der Prüfung ab. Spannungsfreiheit wird an der Arbeitsstelle allpolig festgestellt."
+    },
+    "6.3": {
+      "id": "6.3",
+      "mod": 6,
+      "type": "choice",
+      "prompt": "Ein Isolationsmesswert ist auffällig. Welche Zusatzinformation hilft zuerst bei der Interpretation?",
+      "answer": "Welche Betriebsmittel bei der Messung angeschlossen waren",
+      "options": [
+        "Welche Betriebsmittel bei der Messung angeschlossen waren",
+        "Ob am Tag zuvor der Betriebsstrom niedrig war",
+        "Wie hoch die Leerlaufspannung beim Funktionstest war"
+      ],
+      "why": "Angeschlossene Elektronik und Schutzbauteile können das Ergebnis beeinflussen. Messaufbau und gewähltes Verfahren gehören zur Bewertung."
+    },
+    "6.4": {
+      "id": "6.4",
+      "mod": 6,
+      "type": "calc",
+      "prompt": "Ein Prüfgerät zeigt 0,42 Ω. Die unkompensierten Prüfleitungen wurden mit 0,18 Ω bestimmt. Wie groß ist der rechnerisch korrigierte Wert?",
+      "answer": 0.24,
+      "options": [],
+      "why": "0,42 − 0,18 = 0,24 Ω. Bereits vom Gerät kompensierte Leitungen dürfen nicht doppelt abgezogen werden.",
+      "unit": "Ω",
+      "tol": 0.005
+    },
+    "6.5": {
+      "id": "6.5",
+      "mod": 6,
+      "type": "choice",
+      "prompt": "Im Protokoll steht nur „0,38 Ω, passt“. Welche Ergänzung ermöglicht eine spätere fachliche Beurteilung?",
+      "answer": "Messstelle, Verfahren, Prüfkriterium und Bewertung",
+      "options": [
+        "Messstelle, Verfahren, Prüfkriterium und Bewertung",
+        "Nur der letzte Messwert eines anderen Stromkreises",
+        "Nur die Typenbezeichnung des Messgeräts"
+      ],
+      "why": "Ein Wert erhält seine Bedeutung erst durch Prüfobjekt, Verfahren und Beurteilungsmaßstab."
+    },
+    "6.6": {
+      "id": "6.6",
+      "mod": 6,
+      "type": "choice",
+      "prompt": "Ein Verbraucher funktioniert, obwohl der Schutzleiter unterbrochen ist. Warum ist das möglich?",
+      "answer": "Der Betriebsstrom fließt über die aktiven Leiter",
+      "options": [
+        "Der Betriebsstrom fließt über die aktiven Leiter",
+        "Der Schutzleiter wird nur bei ausgeschaltetem Gerät gebraucht",
+        "Ein funktionierender Verbraucher beweist Schutzleiterdurchgang"
+      ],
+      "why": "Der Betriebsstromkreis kann intakt sein, während der Schutz im Fehlerfall beeinträchtigt ist."
+    },
+    "6.7": {
+      "id": "6.7",
+      "mod": 6,
+      "type": "choice",
+      "prompt": "Ein Messprotokoll des 24-V-Übungsstands zeigt die Werte unten. In welchem Abschnitt fällt unter Last ungewöhnlich viel Spannung ab?",
+      "answer": "Zwischen Verteilung und Leuchte",
+      "options": [
+        "Zwischen Verteilung und Leuchte",
+        "Zwischen Quelle und Verteilung",
+        "Innerhalb der unbelasteten Quelle"
+      ],
+      "why": "Von der Quelle bis zur Verteilung fehlen 0,1 V. Danach gehen 4,1 V verloren. Dieser Abschnitt verdient eine gezielte Prüfung.",
+      "reading": [
+        [
+          "Messpunkt",
+          "Unter Last"
+        ],
+        [
+          "Quelle",
+          "24,0 V"
+        ],
+        [
+          "Verteilung",
+          "23,9 V"
+        ],
+        [
+          "Leuchte",
+          "19,8 V"
+        ]
+      ]
+    },
+    "7.1": {
+      "id": "7.1",
+      "mod": 7,
+      "type": "choice",
+      "prompt": "Q = (A ODER B) UND NICHT C. A = 0, B = 1, C = 1. Welcher Ausgangswert entsteht?",
+      "answer": "0",
+      "options": [
+        "0",
+        "1",
+        "Er wechselt mit jedem Zyklus"
+      ],
+      "why": "A ODER B ergibt 1. NICHT C ist 0. Das UND ergibt 0."
+    },
+    "7.2": {
+      "id": "7.2",
+      "mod": 7,
+      "type": "choice",
+      "prompt": "TON mit PT = 5 s; IN ist 3 s lang aktiv und fällt dann ab. Was macht Q bei einem nicht speichernden TON?",
+      "answer": "Q bleibt aus",
+      "options": [
+        "Q bleibt aus",
+        "Q ist anschließend 2 s ein",
+        "Q schaltet nach weiteren 2 s verzögert ein"
+      ],
+      "why": "Der Eingang blieb kürzer als PT aktiv. Mit IN = 0 wird der TON zurückgesetzt."
+    },
+    "7.3": {
+      "id": "7.3",
+      "mod": 7,
+      "type": "choice",
+      "prompt": "Ein Zähler zählt während eines langen Tastendrucks in jedem Zyklus hoch. Welche Auswertung löst genau einmal aus?",
+      "answer": "Positive Flanke",
+      "options": [
+        "Positive Flanke",
+        "Dauerhafte Pegelabfrage auf 1",
+        "Ein zusätzliches ODER mit dem Taster"
+      ],
+      "why": "Eine positive Flanke erkennt den Wechsel von 0 auf 1 einmal."
+    },
+    "7.4": {
+      "id": "7.4",
+      "mod": 7,
+      "type": "order",
+      "prompt": "Ordne den vereinfachten SPS-Zyklus.",
+      "answer": [
+        "Eingangsabbild aktualisieren",
+        "Anwenderprogramm bearbeiten",
+        "Ausgangsabbild ausgeben"
+      ],
+      "options": [
+        "Eingangsabbild aktualisieren",
+        "Anwenderprogramm bearbeiten",
+        "Ausgangsabbild ausgeben"
+      ],
+      "why": "Das zyklische Modell erklärt, warum Ein- und Ausgangsänderungen zeitversetzt erscheinen können."
+    },
+    "7.5": {
+      "id": "7.5",
+      "mod": 7,
+      "type": "choice",
+      "prompt": "Ein Modellantrieb soll nie gleichzeitig Vorwärts- und Rückwärtsbefehl erhalten. Welche Logik passt?",
+      "answer": "Gegenseitige Verriegelung der Richtungsbefehle",
+      "options": [
+        "Gegenseitige Verriegelung der Richtungsbefehle",
+        "Beide Befehle mit ODER zusammenlegen",
+        "Ein Zeitstempel ohne Verknüpfung"
+      ],
+      "why": "Jede Richtung berücksichtigt den Zustand der Gegenrichtung. Reale Antriebe benötigen ein geeignetes Schutz- und Verriegelungskonzept."
+    },
+    "7.6": {
+      "id": "7.6",
+      "mod": 7,
+      "type": "calc",
+      "prompt": "Ein Analogeingang bildet 0–10 V linear auf 0–100 °C ab. Welcher Wert entspricht 6,4 V?",
+      "answer": 64,
+      "options": [],
+      "why": "6,4 / 10 · 100 = 64 °C. Der Nullpunkt ist hier ausdrücklich 0 °C.",
+      "unit": "°C",
+      "tol": 0.1
+    },
+    "7.7": {
+      "id": "7.7",
+      "mod": 7,
+      "type": "choice",
+      "prompt": "Für eine Lüftung gilt Q = Freigabe UND (Hand ODER Bedarf). Welche Zeile des Testprotokolls widerspricht der Sollfunktion?",
+      "answer": "Test B",
+      "options": [
+        "Test B",
+        "Test A",
+        "Test C"
+      ],
+      "why": "Bei B ist die Freigabe 0. Der Ausgang muss deshalb trotz Handbefehl 0 sein.",
+      "reading": [
+        [
+          "Test",
+          "Frei",
+          "Hand",
+          "Bedarf",
+          "Q"
+        ],
+        [
+          "A",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "B",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "C",
+          "1",
+          "0",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    "8.1": {
+      "id": "8.1",
+      "mod": 8,
+      "type": "calc",
+      "prompt": "Ein sechspoliger Motor läuft an 50 Hz. Wie hoch ist seine Synchrondrehzahl?",
+      "answer": 1000,
+      "options": [],
+      "why": "Sechs Pole sind drei Polpaare. nₛ = 60 · 50 / 3 = 1.000 min⁻¹.",
+      "unit": "min⁻¹",
+      "tol": 1
+    },
+    "8.2": {
+      "id": "8.2",
+      "mod": 8,
+      "type": "calc",
+      "prompt": "Drehfeld 1.500 min⁻¹, Rotor 1.425 min⁻¹. Berechne den Schlupf.",
+      "answer": 5,
+      "options": [],
+      "why": "s = (1.500 − 1.425) / 1.500 · 100 = 5 %.",
+      "unit": "%",
+      "tol": 0.05
+    },
+    "8.3": {
+      "id": "8.3",
+      "mod": 8,
+      "type": "choice",
+      "prompt": "Typenschild 230/400 V Δ/Y. Welche Schaltung passt für Nennbetrieb an 400 V Außenleiterspannung?",
+      "answer": "Stern",
+      "options": [
+        "Stern",
+        "Dreieck",
+        "Beide gleichermaßen"
+      ],
+      "why": "In Stern liegen 400 / √3 ≈ 230 V je Wicklung an. Im Dreieck wären es 400 V."
+    },
+    "8.4": {
+      "id": "8.4",
+      "mod": 8,
+      "type": "calc",
+      "prompt": "Symmetrischer Drehstrom: 400 V, 5 A, cos φ = 0,8. Wie groß ist die elektrische Wirkleistung in kW?",
+      "answer": 2.77,
+      "options": [],
+      "why": "P = √3 · 400 · 5 · 0,8 ≈ 2.771 W = 2,77 kW.",
+      "unit": "kW",
+      "tol": 0.02
+    },
+    "8.5": {
+      "id": "8.5",
+      "mod": 8,
+      "type": "choice",
+      "prompt": "Die elektrische Aufnahmeleistung beträgt 4 kW, die Wellenleistung 3,4 kW. Welche Größe beschreibt das Verhältnis?",
+      "answer": "Wirkungsgrad",
+      "options": [
+        "Wirkungsgrad",
+        "Leistungsfaktor",
+        "Schlupf"
+      ],
+      "why": "η = Pab / Pzu = 3,4 / 4 = 0,85. Elektrische und mechanische Leistung sind hier getrennt."
+    },
+    "8.6": {
+      "id": "8.6",
+      "mod": 8,
+      "type": "choice",
+      "prompt": "Auf dem Typenschild steht S2 10 min. Was bedeutet diese Angabe?",
+      "answer": "Kurzzeitbetrieb mit 10 Minuten Bemessungsdauer",
+      "options": [
+        "Kurzzeitbetrieb mit 10 Minuten Bemessungsdauer",
+        "Zehn Starts pro Minute",
+        "Zehn Minuten Pause bei beliebig langer Belastung"
+      ],
+      "why": "Bei S2 folgt auf den begrenzten Betrieb eine ausreichend lange Abkühlphase bis nahe an die Kühlmitteltemperatur."
+    },
+    "8.7": {
+      "id": "8.7",
+      "mod": 8,
+      "type": "calc",
+      "prompt": "Ein Drehstrommotor liefert 3 kW an der Welle. η = 0,85, cos φ = 0,80, U = 400 V. Welchen Außenleiterstrom erwartest du bei symmetrischer Last?",
+      "answer": 6.37,
+      "options": [],
+      "why": "Zuerst Pzu = 3.000 / 0,85 ≈ 3.529 W. Dann I = Pzu / (√3 · 400 · 0,80) ≈ 6,37 A.",
+      "unit": "A",
+      "tol": 0.03
+    },
+    "9.1": {
+      "id": "9.1",
+      "mod": 9,
+      "type": "choice",
+      "prompt": "Ein Taster sendet laut Gruppenmonitor korrekt. Der gewünschte Aktorkanal reagiert nicht. Was vergleichst du zuerst?",
+      "answer": "Verknüpfte Gruppenadresse und Datenpunkttyp",
+      "options": [
+        "Verknüpfte Gruppenadresse und Datenpunkttyp",
+        "Nur den Gerätenamen",
+        "Die Abmessungen der Verteilung"
+      ],
+      "why": "Sender und Empfänger müssen zur gleichen Funktion mit kompatiblen Objekten projektiert sein."
+    },
+    "9.2": {
+      "id": "9.2",
+      "mod": 9,
+      "type": "choice",
+      "prompt": "Welches Merkmal identifiziert bei KNX ein bestimmtes Gerät für die Inbetriebnahme?",
+      "answer": "Physikalische Adresse",
+      "options": [
+        "Physikalische Adresse",
+        "Gruppenadresse für Zentral-Aus",
+        "Bezeichnung der Leuchte im Grundriss"
+      ],
+      "why": "Eine Gruppenadresse adressiert eine Funktion, die mehrere Geräte betrifft."
+    },
+    "9.3": {
+      "id": "9.3",
+      "mod": 9,
+      "type": "choice",
+      "prompt": "Ein Bedienpanel zeigt nach lokaler Betätigung am Aktor den falschen Zustand. Welche Information fehlt möglicherweise?",
+      "answer": "Rückmeldung des tatsächlichen Schaltzustands",
+      "options": [
+        "Rückmeldung des tatsächlichen Schaltzustands",
+        "Ein weiterer Schaltbefehl ohne Rückmeldung",
+        "Der Listenpreis des Panels"
+      ],
+      "why": "Befehl und Status sind unterschiedliche Informationen. Die Visualisierung braucht die tatsächliche Rückmeldung."
+    },
+    "9.4": {
+      "id": "9.4",
+      "mod": 9,
+      "type": "choice",
+      "prompt": "Ein Temperaturwert wird auf dem Bus empfangen, aber als falsche Größe dargestellt. Was ist zu prüfen?",
+      "answer": "Datenpunkttyp und Interpretation des Objekts",
+      "options": [
+        "Datenpunkttyp und Interpretation des Objekts",
+        "Nur die Busleitungslänge",
+        "Die Größe des Touchscreens"
+      ],
+      "why": "Gleiche Datenlänge garantiert noch keine gleiche Einheit oder Bedeutung."
+    },
+    "9.5": {
+      "id": "9.5",
+      "mod": 9,
+      "type": "order",
+      "prompt": "Verfolge den Weg einer Schaltanforderung im Gebäudebus.",
+      "answer": [
+        "Taster erkennt Bedienung",
+        "Telegramm wird gesendet",
+        "Aktor verarbeitet das Gruppenobjekt",
+        "Ausgang schaltet die Last"
+      ],
+      "options": [
+        "Taster erkennt Bedienung",
+        "Telegramm wird gesendet",
+        "Aktor verarbeitet das Gruppenobjekt",
+        "Ausgang schaltet die Last"
+      ],
+      "why": "Mit dieser Signalkette lässt sich ein beobachteter Fehler räumlich eingrenzen."
+    },
+    "9.6": {
+      "id": "9.6",
+      "mod": 9,
+      "type": "choice",
+      "prompt": "Im Gruppenmonitor erscheinen die Telegramme unten. Die Bedienung direkt am Aktor funktioniert, eine Busbedienung ändert den Lichtzustand nicht. Was fällt beim Vergleich auf?",
+      "answer": "Sende- und Höradresse der Schaltfunktion unterscheiden sich",
+      "options": [
+        "Sende- und Höradresse der Schaltfunktion unterscheiden sich",
+        "Beide Datenpunkttypen sind zu groß",
+        "Der lokale Test beweist einen Leitungsbruch zur Leuchte"
+      ],
+      "why": "1/1/7 und 1/1/8 sind unterschiedliche Gruppenadressen. Zuerst die beabsichtigte Zuordnung im Projekt klären.",
+      "reading": [
+        [
+          "Objekt",
+          "Gruppenadresse",
+          "Typ"
+        ],
+        [
+          "Taste · sendet",
+          "1/1/7",
+          "1 Bit"
+        ],
+        [
+          "Aktor · hört",
+          "1/1/8",
+          "1 Bit"
+        ]
+      ]
+    },
+    "10.1": {
+      "id": "10.1",
+      "mod": 10,
+      "type": "calc",
+      "prompt": "Eine Wärmepumpe liefert 9.600 kWh Wärme und benötigt dafür 3.200 kWh Strom im selben Jahr. Bestimme die Jahresarbeitszahl.",
+      "answer": 3,
+      "options": [],
+      "why": "JAZ = 9.600 / 3.200 = 3. Beide Energiemengen müssen zur selben Bilanzgrenze gehören.",
+      "unit": "",
+      "tol": 0.01
+    },
+    "10.2": {
+      "id": "10.2",
+      "mod": 10,
+      "type": "choice",
+      "prompt": "Ein Raum bleibt kalt. Die Regelung meldet Wärmebedarf, das Ventil ist angesteuert. Welche Information grenzt die Ursache weiter ein?",
+      "answer": "Tatsächliche Ventilstellung und Durchfluss",
+      "options": [
+        "Tatsächliche Ventilstellung und Durchfluss",
+        "Nur der Sollwert im Display",
+        "Nur das Herstellungsjahr"
+      ],
+      "why": "Ein elektrischer Stellbefehl garantiert weder mechanische Bewegung noch hydraulischen Durchfluss."
+    },
+    "10.3": {
+      "id": "10.3",
+      "mod": 10,
+      "type": "choice",
+      "prompt": "Wie prüfst du bei der Übergabe, ob eine bedarfsgeführte Lüftung auf ihren Sensor reagiert?",
+      "answer": "Definierte Soll-/Ist-Situation herstellen und Anlagenreaktion dokumentieren",
+      "options": [
+        "Definierte Soll-/Ist-Situation herstellen und Anlagenreaktion dokumentieren",
+        "Nur den Bildschirm einschalten",
+        "Nur das Datenblatt unterschreiben"
+      ],
+      "why": "Ein Funktionstest verknüpft einen definierten Eingang mit der erwarteten Reaktion."
+    },
+    "10.4": {
+      "id": "10.4",
+      "mod": 10,
+      "type": "calc",
+      "prompt": "Ein Ventilator nimmt konstant 65 W auf und läuft 12 h. Wie viel elektrische Energie benötigt er?",
+      "answer": 0.78,
+      "options": [],
+      "why": "E = 0,065 kW · 12 h = 0,78 kWh.",
+      "unit": "kWh",
+      "tol": 0.005
+    },
+    "10.5": {
+      "id": "10.5",
+      "mod": 10,
+      "type": "choice",
+      "prompt": "Eine Anlage erreicht die Solltemperatur, taktet aber häufig. Welche Aufzeichnung hilft bei der Diagnose?",
+      "answer": "Zeitverlauf von Sollwert, Istwert und Schaltzustand",
+      "options": [
+        "Zeitverlauf von Sollwert, Istwert und Schaltzustand",
+        "Nur der höchste Tageswert",
+        "Nur die Raumfläche"
+      ],
+      "why": "Erst der gemeinsame zeitliche Verlauf zeigt die Schaltabstände und die Reaktion des Systems."
+    },
+    "11.1": {
+      "id": "11.1",
+      "mod": 11,
+      "type": "calc",
+      "prompt": "Eine PV-Anlage ohne Speicher erzeugt 8.000 kWh; 3.200 kWh davon werden im Gebäude genutzt. Berechne die Eigenverbrauchsquote.",
+      "answer": 40,
+      "options": [],
+      "why": "3.200 / 8.000 · 100 = 40 %. Bezugsgröße ist die gesamte Erzeugung.",
+      "unit": "%",
+      "tol": 0.1
+    },
+    "11.2": {
+      "id": "11.2",
+      "mod": 11,
+      "type": "calc",
+      "prompt": "Ein Gebäude verbraucht 5.000 kWh, davon stammen 3.200 kWh direkt vom Dach. Wie hoch ist der Autarkiegrad?",
+      "answer": 64,
+      "options": [],
+      "why": "3.200 / 5.000 · 100 = 64 %. Bezugsgröße ist der Verbrauch.",
+      "unit": "%",
+      "tol": 0.1
+    },
+    "11.3": {
+      "id": "11.3",
+      "mod": 11,
+      "type": "choice",
+      "prompt": "Welches Gerät wandelt den Gleichstrom eines PV-Generators in netzgeeigneten Wechselstrom?",
+      "answer": "Wechselrichter",
+      "options": [
+        "Wechselrichter",
+        "Leitungsschutzschalter",
+        "Stromwandler allein"
+      ],
+      "why": "Der Wechselrichter übernimmt die Leistungsumwandlung und synchronisiert sich im Netzparallelbetrieb mit dem Netz."
+    },
+    "11.4": {
+      "id": "11.4",
+      "mod": 11,
+      "type": "calc",
+      "prompt": "Ein Speicher stellt am betrachteten Ausgang 6 kWh nutzbar bereit. Wie lange versorgt er idealisiert eine konstante Last von 1,5 kW?",
+      "answer": 4,
+      "options": [],
+      "why": "t = E / P = 6 / 1,5 = 4 h. Die Aufgabe setzt konstante Last und keine weiteren Verluste voraus.",
+      "unit": "h",
+      "tol": 0.05
+    },
+    "11.5": {
+      "id": "11.5",
+      "mod": 11,
+      "type": "choice",
+      "prompt": "Zwei Wallboxen teilen sich eine begrenzte Anschlussleistung mit dem Gebäude. Welcher Eingang ist für dynamisches Lastmanagement besonders wichtig?",
+      "answer": "Aktuelle Belastung am Netzanschlusspunkt je relevanter Phase",
+      "options": [
+        "Aktuelle Belastung am Netzanschlusspunkt je relevanter Phase",
+        "Nur der Mittelwert des täglichen Energieverbrauchs",
+        "Die Summe der installierten PV-Modulnennleistungen"
+      ],
+      "why": "Die Regelung muss den verbleibenden Spielraum unter Berücksichtigung der übrigen Lasten kennen."
+    },
+    "11.6": {
+      "id": "11.6",
+      "mod": 11,
+      "type": "calc",
+      "prompt": "Die PV erzeugt momentan 6,2 kW. Das Haus benötigt 2,1 kW, ein Speicher lädt gerade mit 1,4 kW. Welche Leistung wird idealisiert eingespeist?",
+      "answer": 2.7,
+      "options": [],
+      "why": "6,2 − 2,1 − 1,4 = 2,7 kW. Die Momentanbilanz verwendet Leistungen, keine Jahresenergien.",
+      "unit": "kW",
+      "tol": 0.01
+    },
+    "12.1": {
+      "id": "12.1",
+      "mod": 12,
+      "type": "choice",
+      "prompt": "Welche Anforderung ist unmittelbar durch einen Abnahmetest prüfbar?",
+      "answer": "Licht aus 180 s nach dem letzten erfassten Bewegungssignal",
+      "options": [
+        "Licht aus 180 s nach dem letzten erfassten Bewegungssignal",
+        "Die Anlage soll modern sein",
+        "Die Bedienung soll irgendwie besser werden"
+      ],
+      "why": "Auslöser, Zeit und erwarteter Zustand sind eindeutig beschrieben."
+    },
+    "12.2": {
+      "id": "12.2",
+      "mod": 12,
+      "type": "calc",
+      "prompt": "Variante B kostet 480 € mehr und spart unter gleichen Annahmen 120 € pro Jahr. Wie lang ist die einfache Amortisationszeit?",
+      "answer": 4,
+      "options": [],
+      "why": "480 / 120 = 4 Jahre. Die statische Rechnung ignoriert Zinsen und Preisänderungen.",
+      "unit": "Jahre",
+      "tol": 0.05
+    },
+    "12.3": {
+      "id": "12.3",
+      "mod": 12,
+      "type": "order",
+      "prompt": "Ordne die Schritte eines Kundenprojekts.",
+      "answer": [
+        "Bedarf und Bestand aufnehmen",
+        "Lösungsvarianten bewerten",
+        "Ausführung planen und umsetzen",
+        "Prüfen und dokumentiert übergeben"
+      ],
+      "options": [
+        "Bedarf und Bestand aufnehmen",
+        "Lösungsvarianten bewerten",
+        "Ausführung planen und umsetzen",
+        "Prüfen und dokumentiert übergeben"
+      ],
+      "why": "Erst ein geklärter Bedarf erlaubt einen begründeten Variantenvergleich. Die Übergabe enthält den Nachweis der Leistung."
+    },
+    "12.4": {
+      "id": "12.4",
+      "mod": 12,
+      "type": "choice",
+      "prompt": "Eine Leitungstrasse kreuzt eine brandschutzrelevante Wand. Was gehört vor der Ausführung in die Planung?",
+      "answer": "Bauteilanforderung und geeignetes Abschottungssystem klären",
+      "options": [
+        "Bauteilanforderung und geeignetes Abschottungssystem klären",
+        "Jeden Durchbruch nur mit Bauschaum füllen",
+        "Die Leitung generell unbeschriftet lassen"
+      ],
+      "why": "Die Durchführung muss zum Bauteil, zur Belegung und zum nachgewiesenen System passen."
+    },
+    "12.5": {
+      "id": "12.5",
+      "mod": 12,
+      "type": "calc",
+      "prompt": "Für eine Erweiterung sind 7,5 Arbeitsstunden zu je 58 € und 315 € Material angesetzt. Wie hoch ist die Nettosumme ohne Zuschläge?",
+      "answer": 750,
+      "options": [],
+      "why": "7,5 · 58 + 315 = 435 + 315 = 750 €.",
+      "unit": "€",
+      "tol": 0.01
+    },
+    "13.1": {
+      "id": "13.1",
+      "mod": 13,
+      "type": "choice",
+      "prompt": "Eine KNX-Änderung ist beauftragt. Was sichert den nachvollziehbaren Ausgangsstand?",
+      "answer": "Projektstand sichern und eindeutig versionieren",
+      "options": [
+        "Projektstand sichern und eindeutig versionieren",
+        "Nur ein Foto vom Laptop",
+        "Alte Unterlagen gleich überschreiben"
+      ],
+      "why": "Mit einer zugeordneten Sicherung lassen sich Unterschiede nachvollziehen und Wiederherstellungen planen."
+    },
+    "13.2": {
+      "id": "13.2",
+      "mod": 13,
+      "type": "choice",
+      "prompt": "Nach Umbau einer Verriegelung funktioniert der Normalbetrieb. Welche Prüfung ist zusätzlich besonders aussagekräftig?",
+      "answer": "Die für die Änderung relevanten Sperr- und Fehlerfälle testen",
+      "options": [
+        "Die für die Änderung relevanten Sperr- und Fehlerfälle testen",
+        "Nur nochmals denselben Normalstart auslösen",
+        "Die alte Versionsnummer eintragen"
+      ],
+      "why": "Die Änderung betrifft gerade Zustände, in denen eine Funktion verhindert werden soll."
+    },
+    "13.3": {
+      "id": "13.3",
+      "mod": 13,
+      "type": "order",
+      "prompt": "Ordne die Dokumentation einer Bestandsänderung.",
+      "answer": [
+        "Istzustand erfassen",
+        "Änderungsumfang festhalten",
+        "Ausgeführten Stand und Prüfergebnisse eintragen",
+        "Aktuelle Unterlagen übergeben"
+      ],
+      "options": [
+        "Istzustand erfassen",
+        "Änderungsumfang festhalten",
+        "Ausgeführten Stand und Prüfergebnisse eintragen",
+        "Aktuelle Unterlagen übergeben"
+      ],
+      "why": "Die Dokumentation muss die tatsächlich ausgeführte Anlage und die überprüften Funktionen abbilden."
+    },
+    "13.4": {
+      "id": "13.4",
+      "mod": 13,
+      "type": "choice",
+      "prompt": "Warum reicht ein erfolgreicher Export der Projektdatei als Sicherungsnachweis allein nicht aus?",
+      "answer": "Die Wiederherstellbarkeit und die Zuordnung zur Anlage sind noch offen",
+      "options": [
+        "Die Wiederherstellbarkeit und die Zuordnung zur Anlage sind noch offen",
+        "Exportdateien enthalten grundsätzlich keine Daten",
+        "Die Anlage kann nur mit Papierplänen betrieben werden"
+      ],
+      "why": "Ein sinnvoller Sicherungsprozess prüft auch Lesbarkeit, Version und Wiederherstellung."
+    },
+    "13.5": {
+      "id": "13.5",
+      "mod": 13,
+      "type": "choice",
+      "prompt": "Welche Unterlage hilft dem Betreiber am meisten bei einer späteren Störung?",
+      "answer": "Aktueller Stromlaufplan mit Betriebsmittelkennzeichen und Prüfprotokoll",
+      "options": [
+        "Aktueller Stromlaufplan mit Betriebsmittelkennzeichen und Prüfprotokoll",
+        "Nur ein Werbeflyer",
+        "Nur das Angebot vor der Änderung"
+      ],
+      "why": "Aktuelle Unterlagen verknüpfen Betriebsmittel, Anschlüsse und nachgewiesenen Anlagenzustand."
+    },
+    "14.1": {
+      "id": "14.1",
+      "mod": 14,
+      "type": "calc",
+      "prompt": "Vorgegeben sind 840 € netto und 19 % Umsatzsteuer. Wie hoch ist der Bruttobetrag?",
+      "answer": 999.6,
+      "options": [],
+      "why": "840 · 1,19 = 999,60 €. Gerechnet wird hier mit dem in der Aufgabe vorgegebenen Steuersatz.",
+      "unit": "€",
+      "tol": 0.01
+    },
+    "14.2": {
+      "id": "14.2",
+      "mod": 14,
+      "type": "choice",
+      "prompt": "Warum erfasst ein Betrieb die Arbeitszeit je Kundenauftrag?",
+      "answer": "Um Soll- und Istkosten in der Nachkalkulation vergleichen zu können",
+      "options": [
+        "Um Soll- und Istkosten in der Nachkalkulation vergleichen zu können",
+        "Damit Materialkosten entfallen",
+        "Weil Arbeitszeit immer dem Gewinn entspricht"
+      ],
+      "why": "Die Zuordnung zeigt, welche Aufträge mehr oder weniger Aufwand als geplant verursacht haben."
+    },
+    "14.3": {
+      "id": "14.3",
+      "mod": 14,
+      "type": "calc",
+      "prompt": "Ein Auftrag erzielt 1.800 € Nettoerlös bei 1.140 € variablen Kosten. Bestimme den Deckungsbeitrag.",
+      "answer": 660,
+      "options": [],
+      "why": "Deckungsbeitrag = Erlös − variable Kosten = 660 €. Davon müssen unter anderem Fixkosten gedeckt werden.",
+      "unit": "€",
+      "tol": 0.01
+    },
+    "14.4": {
+      "id": "14.4",
+      "mod": 14,
+      "type": "choice",
+      "prompt": "Auf der Baustelle verlangt der Kunde eine zusätzliche Leuchte außerhalb des Auftrags. Was klärst du zuerst?",
+      "answer": "Leistungsumfang, Mehrkosten und Freigabe mit der zuständigen Stelle",
+      "options": [
+        "Leistungsumfang, Mehrkosten und Freigabe mit der zuständigen Stelle",
+        "Die Zusatzleistung grundsätzlich verschweigen",
+        "Den alten Plan kommentarlos löschen"
+      ],
+      "why": "Eine geklärte Änderung vermeidet Missverständnisse bei Aufwand, Termin und Abrechnung."
+    },
+    "14.5": {
+      "id": "14.5",
+      "mod": 14,
+      "type": "choice",
+      "prompt": "Bei der Übergabe verlangt ein Betreiber Zugangsdaten für die Visualisierung. Wie gehst du mit ihnen um?",
+      "answer": "An die berechtigte Person über einen vereinbarten geschützten Weg übergeben",
+      "options": [
+        "An die berechtigte Person über einen vereinbarten geschützten Weg übergeben",
+        "Im allgemein sichtbaren Flurplan ausdrucken",
+        "Ein gemeinsames öffentliches Passwort verwenden"
+      ],
+      "why": "Zugangsrechte und Übergabeweg sollen zum Schutzbedarf und zu den Verantwortlichkeiten passen."
+    },
+    "P1.1": {
+      "id": "P1.1",
+      "mod": 1,
+      "type": "calc",
+      "prompt": "Welcher Nennstrom fließt durch eine einzelne Leuchte?",
+      "answer": 0.5,
+      "options": [],
+      "why": "I = P / U = 12 W / 24 V = 0,5 A.",
+      "unit": "A",
+      "tol": 0.005
+    },
+    "P1.2": {
+      "id": "P1.2",
+      "mod": 1,
+      "type": "calc",
+      "prompt": "Welchen Gesamtstrom muss das Netzteil für beide Leuchten liefern?",
+      "answer": 1,
+      "options": [],
+      "why": "In der Parallelschaltung addieren sich die Zweigströme: 0,5 + 0,5 = 1 A.",
+      "unit": "A",
+      "tol": 0.005
+    },
+    "P1.3": {
+      "id": "P1.3",
+      "mod": 2,
+      "type": "calc",
+      "prompt": "Wie groß ist der Schleifenwiderstand der gemeinsamen Zuleitung?",
+      "answer": 0.35,
+      "options": [],
+      "why": "R = ρ · 2l / A = 0,0175 · 30 / 1,5 = 0,35 Ω.",
+      "unit": "Ω",
+      "tol": 0.005
+    },
+    "P1.4": {
+      "id": "P1.4",
+      "mod": 2,
+      "type": "calc",
+      "prompt": "Wie viel Prozent der 24 V fallen bei Nennstrom auf der gemeinsamen Zuleitung ab?",
+      "answer": 1.46,
+      "options": [],
+      "why": "ΔU = 1 A · 0,35 Ω = 0,35 V. Relativ sind das 0,35 / 24 · 100 ≈ 1,46 %.",
+      "unit": "%",
+      "tol": 0.02
+    },
+    "P1.5": {
+      "id": "P1.5",
+      "mod": 3,
+      "type": "choice",
+      "prompt": "Beide Leuchten sollen nur bei Freigabe UND Tastendruck leuchten. Wie liegen zwei Schließer im Steuerpfad?",
+      "answer": "In Reihe",
+      "options": [
+        "In Reihe",
+        "Parallel",
+        "Einer parallel zur Versorgung"
+      ],
+      "why": "In Reihe müssen beide Kontakte für den Stromfluss geschlossen sein."
+    },
+    "P1.6": {
+      "id": "P1.6",
+      "mod": 6,
+      "type": "choice",
+      "prompt": "Nur eine der beiden parallel angeschlossenen Leuchten fällt aus. Die andere leuchtet normal. Welchen Bereich prüfst du gezielt?",
+      "answer": "Den betroffenen Abzweig mit Leuchte und Anschluss",
+      "options": [
+        "Den betroffenen Abzweig mit Leuchte und Anschluss",
+        "Zuerst die gesamte Einspeisung als sicher ausgefallen annehmen",
+        "Ausschließlich die gemeinsame Zuleitung vor der Verzweigung"
+      ],
+      "why": "Ein gemeinsamer vollständiger Versorgungsausfall würde beide Zweige betreffen."
+    },
+    "P1.7": {
+      "id": "P1.7",
+      "mod": 6,
+      "type": "choice",
+      "prompt": "Welche Dokumentation ermöglicht es, den Spannungsfall später mit der Planung zu vergleichen?",
+      "answer": "Lastzustand sowie Spannung am Anfang und Ende der Leitung",
+      "options": [
+        "Lastzustand sowie Spannung am Anfang und Ende der Leitung",
+        "Nur eine Leerlaufmessung am Netzteil",
+        "Nur das Typenschild der Werkbank"
+      ],
+      "why": "Der Spannungsfall hängt vom Strom ab. Beide Endwerte brauchen einen definierten Lastzustand."
+    },
+    "P2.1": {
+      "id": "P2.1",
+      "mod": 8,
+      "type": "calc",
+      "prompt": "Welche elektrische Wirkleistung kann der Ladepunkt bei 16 A theoretisch aufnehmen?",
+      "answer": 11.09,
+      "options": [],
+      "why": "P = √3 · 400 · 16 · 1 ≈ 11.085 W = 11,09 kW.",
+      "unit": "kW",
+      "tol": 0.03
+    },
+    "P2.2": {
+      "id": "P2.2",
+      "mod": 11,
+      "type": "calc",
+      "prompt": "Welcher gleich große Ladestrom je Phase steht bei der jetzigen Gebäudelast maximal zur Verfügung (ohne Reserve)?",
+      "answer": 12,
+      "options": [],
+      "why": "Verbleibend sind 22 A, 18 A und 12 A. Die am stärksten belastete Phase begrenzt den symmetrischen Ladestrom.",
+      "unit": "A",
+      "tol": 0.1
+    },
+    "P2.3": {
+      "id": "P2.3",
+      "mod": 11,
+      "type": "calc",
+      "prompt": "Wie hoch ist die Eigenverbrauchsquote der PV-Anlage im beschriebenen Jahr?",
+      "answer": 60,
+      "options": [],
+      "why": "6.000 kWh selbst genutzt / 10.000 kWh erzeugt = 60 %.",
+      "unit": "%",
+      "tol": 0.1
+    },
+    "P2.4": {
+      "id": "P2.4",
+      "mod": 9,
+      "type": "choice",
+      "prompt": "Das Messgerät liefert Export als negativen Wert, die Regelung erwartet Export positiv. Was gehört vor der Freigabe geprüft?",
+      "answer": "Vorzeichenkonvention und Zuordnung der Messwerte",
+      "options": [
+        "Vorzeichenkonvention und Zuordnung der Messwerte",
+        "Die IP-Adresse des Bedienpanels als alleinige Ursache",
+        "Das Aktualisierungsintervall ohne Prüfung der Dateninterpretation"
+      ],
+      "why": "Bei vertauschtem Vorzeichen kann eine Regelung Last erhöhen, obwohl sie diese reduzieren müsste."
+    },
+    "P2.5": {
+      "id": "P2.5",
+      "mod": 12,
+      "type": "choice",
+      "prompt": "Welche Anforderung macht der Betrieb für die Abnahme des Lastmanagements messbar?",
+      "answer": "Ladestrom passt sich bei definierter Zusatzlast so an, dass jede Phasengrenze eingehalten wird",
+      "options": [
+        "Ladestrom passt sich bei definierter Zusatzlast so an, dass jede Phasengrenze eingehalten wird",
+        "Die Ladung wirkt schnell",
+        "Das Display ist modern"
+      ],
+      "why": "Eine definierte Laständerung und ein messbares Kriterium machen den Funktionstest reproduzierbar."
+    },
+    "P2.6": {
+      "id": "P2.6",
+      "mod": 13,
+      "type": "choice",
+      "prompt": "Ein Test zeigt, dass bei Verlust der Messkommunikation mit dem letzten Ladestrom weitergeladen wird. Was ist zu bewerten?",
+      "answer": "Ob die vorgesehene Rückfallstrategie eine Überlast zuverlässig begrenzt",
+      "options": [
+        "Ob die vorgesehene Rückfallstrategie eine Überlast zuverlässig begrenzt",
+        "Ob der letzte Messwert korrekt gerundet war",
+        "Ob die Anlage vor dem Verbindungsabbruch unter Volllast lief"
+      ],
+      "why": "Bei veränderlicher Gebäudelast kann ein alter Wert unzulässig werden. Das Verhalten bei Kommunikationsverlust gehört zum Konzept."
+    },
+    "P2.7": {
+      "id": "P2.7",
+      "mod": 14,
+      "type": "calc",
+      "prompt": "Das Angebot enthält 680 € Material und 6 h zu 65 €, alles netto. Welche Nettosumme ergibt sich?",
+      "answer": 1070,
+      "options": [],
+      "why": "680 + 6 · 65 = 1.070 €.",
+      "unit": "€",
+      "tol": 0.01
+    },
+    "G1.1": {
+      "id": "G1.1",
+      "mod": 0,
+      "type": "choice",
+      "prompt": "Ein ideales 9-V-Modell hat einen offenen Schalter. Welche Größe ist an den Polen der Quelle weiterhin vorhanden?",
+      "why": "Die Quelle hält die Potenzialdifferenz aufrecht. Der offene Strompfad verhindert den Lampenstrom.",
+      "answer": "Die Spannung",
+      "options": [
+        "Die Spannung",
+        "Der Lampenstrom",
+        "Die Leistung der Lampe"
+      ]
+    },
+    "G1.2": {
+      "id": "G1.2",
+      "mod": 0,
+      "type": "calc",
+      "prompt": "Ein Sensor nimmt 0,075 A auf. Wie viel sind das in Milliampere?",
+      "why": "0,075 · 1.000 = 75 mA.",
+      "answer": 75,
+      "unit": "mA",
+      "tol": 0.001,
+      "options": []
+    },
+    "G1.3": {
+      "id": "G1.3",
+      "mod": 0,
+      "type": "choice",
+      "prompt": "Welche Angabe beschreibt eine Stromstärke?",
+      "why": "Milliampere ist eine Einheit für Strom. Volt beschreibt Spannung und Watt Leistung.",
+      "answer": "250 mA",
+      "options": [
+        "250 mA",
+        "24 V",
+        "60 W"
+      ]
+    },
+    "G2.1": {
+      "id": "G2.1",
+      "mod": 0,
+      "type": "calc",
+      "prompt": "An einem Widerstand liegen 6 V. Es fließen 0,03 A. Wie groß ist der Widerstand?",
+      "why": "R = U / I = 6 / 0,03 = 200 Ω.",
+      "answer": 200,
+      "unit": "Ω",
+      "tol": 0.001,
+      "options": []
+    },
+    "G2.2": {
+      "id": "G2.2",
+      "mod": 0,
+      "type": "calc",
+      "prompt": "An 2 kΩ liegen 10 V. Wie viele Milliampere fließen?",
+      "why": "I = 10 / 2.000 = 0,005 A = 5 mA.",
+      "answer": 5,
+      "unit": "mA",
+      "tol": 0.001,
+      "options": []
+    },
+    "G2.3": {
+      "id": "G2.3",
+      "mod": 0,
+      "type": "choice",
+      "prompt": "Bei gleichbleibender Spannung wird der ohmsche Widerstand verdreifacht. Was passiert mit dem Strom?",
+      "why": "I = U / R. Ein dreimal so großer Nenner ergibt ein Drittel des ursprünglichen Wertes.",
+      "answer": "Er sinkt auf ein Drittel.",
+      "options": [
+        "Er sinkt auf ein Drittel.",
+        "Er steigt auf das Dreifache.",
+        "Er bleibt unverändert."
+      ]
+    },
+    "G3.1": {
+      "id": "G3.1",
+      "mod": 0,
+      "type": "calc",
+      "prompt": "33 Ω und 47 Ω liegen in Reihe. Berechne den Ersatzwiderstand.",
+      "why": "In Reihe addieren sich die Widerstände: 33 + 47 = 80 Ω.",
+      "answer": 80,
+      "unit": "Ω",
+      "tol": 0.001,
+      "options": []
+    },
+    "G3.2": {
+      "id": "G3.2",
+      "mod": 0,
+      "type": "calc",
+      "prompt": "Zwei ideale Lampenzweige liegen parallel an einer 12-V-Quelle. Welche Spannung liegt an einem Zweig?",
+      "why": "Jeder Zweig verbindet dieselben zwei Knoten. Die Spannung ist daher an beiden Zweigen 12 V.",
+      "answer": 12,
+      "unit": "V",
+      "tol": 0.001,
+      "options": []
+    },
+    "G3.3": {
+      "id": "G3.3",
+      "mod": 0,
+      "type": "calc",
+      "prompt": "Zwei parallele Zweige führen 40 mA und 65 mA. Wie groß ist der Gesamtstrom?",
+      "why": "Am Verzweigungspunkt addieren sich die Zweigströme: 40 + 65 = 105 mA.",
+      "answer": 105,
+      "unit": "mA",
+      "tol": 0.001,
+      "options": []
+    },
+    "G4.1": {
+      "id": "G4.1",
+      "mod": 0,
+      "type": "calc",
+      "prompt": "Eine 12-V-Leuchte zieht 0,25 A. Welche Leistung setzt sie um?",
+      "why": "P = 12 V · 0,25 A = 3 W.",
+      "answer": 3,
+      "unit": "W",
+      "tol": 0.001,
+      "options": []
+    },
+    "G4.2": {
+      "id": "G4.2",
+      "mod": 0,
+      "type": "calc",
+      "prompt": "Eine 20-W-Leuchte läuft 4 Stunden. Wie viel Energie verbraucht sie in Wh?",
+      "why": "E = 20 W · 4 h = 80 Wh.",
+      "answer": 80,
+      "unit": "Wh",
+      "tol": 0.001,
+      "options": []
+    },
+    "G4.3": {
+      "id": "G4.3",
+      "mod": 0,
+      "type": "calc",
+      "prompt": "Ein Gerät läuft zwei Stunden mit 500 W. Wie viele kWh sind das?",
+      "why": "500 W = 0,5 kW. 0,5 kW · 2 h = 1 kWh.",
+      "answer": 1,
+      "unit": "kWh",
+      "tol": 0.001,
+      "options": []
+    },
+    "15.1": {
+      "id": "15.1",
+      "mod": 15,
+      "prompt": "An 18 V liegen oben 2 kΩ und unten 1 kΩ. Bestimme die unbelastete Ausgangsspannung.",
+      "why": "Der untere Widerstand hat ein Drittel des Gesamtwiderstands. U₂ = 18 · 1 / 3 = 6 V.",
+      "type": "calc",
+      "unit": "V",
+      "answer": 6.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "15.2": {
+      "id": "15.2",
+      "mod": 15,
+      "prompt": "Welche Spannung bleibt, wenn bei 18 V und 2 kΩ oben zum unteren 1 kΩ ein weiterer 1 kΩ parallel kommt?",
+      "why": "Unten wirken 500 Ω. Damit U₂ = 18 · 500 / 2.500 = 3,6 V.",
+      "type": "calc",
+      "unit": "V",
+      "answer": 3.6,
+      "tol": 0.00501,
+      "options": []
+    },
+    "15.3": {
+      "id": "15.3",
+      "mod": 15,
+      "prompt": "Der Abgriff liefert mit Sensor deutlich weniger Spannung als im Leerlauf. Was prüfst du zuerst?",
+      "why": "Eine kleine Eingangsimpedanz belastet den Abgriff und verkleinert den unteren Ersatzwiderstand.",
+      "type": "choice",
+      "answer": "Eingangswiderstand des Sensors",
+      "options": [
+        "Eingangswiderstand des Sensors",
+        "Toleranz der Netzfrequenz",
+        "Reihenfolge der beiden gleich großen Teilerwiderstände"
+      ]
+    },
+    "16.1": {
+      "id": "16.1",
+      "mod": 16,
+      "prompt": "Eine Periode belegt 5 Kästchen mit je 2 ms. Welche Frequenz liegt an?",
+      "why": "T = 10 ms = 0,01 s. Der Kehrwert ist 100 Hz.",
+      "type": "calc",
+      "unit": "Hz",
+      "answer": 100.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "16.2": {
+      "id": "16.2",
+      "mod": 16,
+      "prompt": "Ein sinusförmiges Signal ohne Gleichanteil misst 48 Vss. Berechne Ueff auf zwei Nachkommastellen.",
+      "why": "Erst halbieren, dann durch √2 teilen. 24 / √2 ≈ 16,97 V.",
+      "type": "calc",
+      "unit": "V",
+      "answer": 16.97,
+      "tol": 0.00501,
+      "options": []
+    },
+    "16.3": {
+      "id": "16.3",
+      "mod": 16,
+      "prompt": "Zwei Spannungen erzeugen am selben ohmschen Widerstand dieselbe mittlere Wärmeleistung. Welche Größe stimmt überein?",
+      "why": "Die mittlere Leistung beträgt Ueff² / R. Verschiedene Kurvenformen können den gleichen Effektivwert haben.",
+      "type": "choice",
+      "answer": "Effektivwert",
+      "options": [
+        "Effektivwert",
+        "Spitze-Spitze-Wert",
+        "Periodendauer"
+      ]
+    },
+    "17.1": {
+      "id": "17.1",
+      "mod": 17,
+      "prompt": "Eine ideale 200-mH-Spule liegt an 50 Hz. Berechne Xᴸ auf zwei Stellen.",
+      "why": "L = 0,2 H. 2π · 50 · 0,2 = 62,83 Ω.",
+      "type": "calc",
+      "unit": "Ω",
+      "answer": 62.83,
+      "tol": 0.00501,
+      "options": []
+    },
+    "17.2": {
+      "id": "17.2",
+      "mod": 17,
+      "prompt": "Was ergibt sich für Xᶜ bei 50 Hz und 47 µF? Runde auf zwei Stellen.",
+      "why": "C = 47 · 10⁻⁶ F. Der Kehrwert von 2π · 50 · 47 · 10⁻⁶ ist 67,73 Ω.",
+      "type": "calc",
+      "unit": "Ω",
+      "answer": 67.73,
+      "tol": 0.00501,
+      "options": []
+    },
+    "17.3": {
+      "id": "17.3",
+      "mod": 17,
+      "prompt": "Die Frequenz steigt von 50 auf 100 Hz. Was gilt für unverändertes L und C?",
+      "why": "In der Spulenformel steht f im Zähler, in der Kondensatorformel im Nenner.",
+      "type": "choice",
+      "answer": "Xᴸ verdoppelt sich, Xᶜ halbiert sich",
+      "options": [
+        "Xᴸ verdoppelt sich, Xᶜ halbiert sich",
+        "Beide verdoppeln sich",
+        "Xᶜ verdoppelt sich, Xᴸ halbiert sich"
+      ]
+    },
+    "18.1": {
+      "id": "18.1",
+      "mod": 18,
+      "prompt": "R = 12 Ω, Xᴸ = 25 Ω und Xᶜ = 20 Ω liegen in Reihe. Berechne Z.",
+      "why": "X = 25 − 20 = 5 Ω. Die Wurzel aus 144 + 25 ist 13 Ω.",
+      "type": "calc",
+      "unit": "Ω",
+      "answer": 13.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "18.2": {
+      "id": "18.2",
+      "mod": 18,
+      "prompt": "Bei R = 20 Ω und Xᴸ = 20 Ω einer RL-Reihe ist der Winkel in Grad gesucht.",
+      "why": "φ = atan(20 / 20) = 45° im DEG-Modus.",
+      "type": "calc",
+      "unit": "°",
+      "answer": 45.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "18.3": {
+      "id": "18.3",
+      "mod": 18,
+      "prompt": "Eine Reihenschaltung hat Xᴸ = 25 Ω und Xᶜ = 40 Ω. Welche Aussage trifft zu?",
+      "why": "X = −15 Ω. Die kapazitive Wirkung überwiegt.",
+      "type": "choice",
+      "answer": "Der Strom eilt voraus",
+      "options": [
+        "Der Strom eilt voraus",
+        "Der Strom eilt nach",
+        "Der Strom ist phasengleich"
+      ]
+    },
+    "19.1": {
+      "id": "19.1",
+      "mod": 19,
+      "prompt": "Ein Modellkreis hat 0,4 Ω Leitungswiderstand und führt 8 A. Wie groß ist die Verlustleistung?",
+      "why": "Pᵥ = 8² · 0,4 = 25,6 W.",
+      "type": "calc",
+      "unit": "W",
+      "answer": 25.6,
+      "tol": 0.00501,
+      "options": []
+    },
+    "19.2": {
+      "id": "19.2",
+      "mod": 19,
+      "prompt": "Ein 24-V-Netzteil liefert 4 A über einen Leitungswiderstand von 0,6 Ω. Welche Spannung erreicht die Last?",
+      "why": "ΔU = 4 · 0,6 = 2,4 V. 24 − 2,4 = 21,6 V.",
+      "type": "calc",
+      "unit": "V",
+      "answer": 21.6,
+      "tol": 0.00501,
+      "options": []
+    },
+    "19.3": {
+      "id": "19.3",
+      "mod": 19,
+      "prompt": "Welche Änderung halbiert bei gleichem Strom den Leitungsverlust im idealisierten Modell?",
+      "why": "Der Widerstand ist umgekehrt proportional zum Querschnitt. Bei konstantem I halbiert sich damit auch I²R.",
+      "type": "choice",
+      "answer": "Querschnitt verdoppeln",
+      "options": [
+        "Querschnitt verdoppeln",
+        "Leitungslänge verdoppeln",
+        "Querschnitt halbieren"
+      ]
+    },
+    "20.1": {
+      "id": "20.1",
+      "mod": 20,
+      "prompt": "Sechs Leuchten zu 3.000 lm, η = 0,7, MF = 0,8, Fläche 36 m². Berechne Eₘ.",
+      "why": "6 · 3.000 · 0,7 · 0,8 / 36 = 280 lx.",
+      "type": "calc",
+      "unit": "lx",
+      "answer": 280.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "20.2": {
+      "id": "20.2",
+      "mod": 20,
+      "prompt": "Für 50 m² werden im Beispiel 400 lx verlangt. Jede Leuchte liefert nach allen Faktoren 2.400 lm nutzbar. Mindestanzahl?",
+      "why": "20.000 / 2.400 = 8,33. Acht wären zu wenig, also neun.",
+      "type": "calc",
+      "unit": "Stück",
+      "answer": 9.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "20.3": {
+      "id": "20.3",
+      "mod": 20,
+      "prompt": "Der errechnete Mittelwert passt, an der Werkbank entstehen Schatten. Welche zusätzliche Auswertung hilft?",
+      "why": "Die Positionen von Leuchten und Hindernissen verändern die örtliche Beleuchtung.",
+      "type": "choice",
+      "answer": "Räumliche Verteilung der Beleuchtungsstärke",
+      "options": [
+        "Räumliche Verteilung der Beleuchtungsstärke",
+        "Summe aller Anschlussleistungen",
+        "Mittlere Farbtemperatur allein"
+      ]
+    },
+    "21.1": {
+      "id": "21.1",
+      "mod": 21,
+      "prompt": "Ein nachschaltbarer Automat startet bei t = 0 s und erneut bei 42 s. Laufzeit 60 s ab letztem Impuls. Bei welcher Sekunde schaltet er ab?",
+      "why": "42 + 60 = 102 s ab dem ersten Impuls.",
+      "type": "calc",
+      "unit": "s",
+      "answer": 102.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "21.2": {
+      "id": "21.2",
+      "mod": 21,
+      "prompt": "Ein Stromstoßschalter ist zunächst aus. Fünf einzelne Impulse folgen. Wie endet die Folge?",
+      "why": "Jedes Paar hebt sich auf. Ein Impuls bleibt.",
+      "type": "choice",
+      "answer": "Ein",
+      "options": [
+        "Ein",
+        "Aus",
+        "Nach fünf Sekunden aus"
+      ]
+    },
+    "21.3": {
+      "id": "21.3",
+      "mod": 21,
+      "prompt": "Nach einem Tastendruck soll das Licht ohne zweite Bedienung erlöschen. Welche Funktion erfüllt die Vorgabe direkt?",
+      "why": "Die Zeitfunktion liefert das selbsttätige Abschaltkriterium.",
+      "type": "choice",
+      "answer": "Zeitgesteuerte Abschaltung",
+      "options": [
+        "Zeitgesteuerte Abschaltung",
+        "Bistabiles Umschalten allein",
+        "Reine Selbsthaltung ohne Rücksetzung"
+      ]
+    },
+    "22.1": {
+      "id": "22.1",
+      "mod": 22,
+      "prompt": "Wie viele übliche Hostadressen bietet ein /27-LAN?",
+      "why": "32 − 27 = 5 Hostbits. 2⁵ − 2 = 30.",
+      "type": "calc",
+      "unit": "Hosts",
+      "answer": 30.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "22.2": {
+      "id": "22.2",
+      "mod": 22,
+      "prompt": "Welches Ziel liegt mit 192.168.1.90/26 im selben Subnetz und ist eine nutzbare Geräteadresse?",
+      "why": "Der Block geht von 64 bis 127. 127 ist Broadcast, 128 gehört zum nächsten Block.",
+      "type": "choice",
+      "answer": "192.168.1.126",
+      "options": [
+        "192.168.1.126",
+        "192.168.1.127",
+        "192.168.1.128"
+      ]
+    },
+    "22.3": {
+      "id": "22.3",
+      "mod": 22,
+      "prompt": "Welches kleinste der drei Subnetze bietet Platz für 31 Geräte und ein Gateway?",
+      "why": "32 Geräteadressen werden benötigt. /27 hat nur 30 nutzbare Adressen, /26 bietet 62.",
+      "type": "choice",
+      "answer": "/26",
+      "options": [
+        "/26",
+        "/27",
+        "/28"
+      ]
+    },
+    "23.1": {
+      "id": "23.1",
+      "mod": 23,
+      "prompt": "In einem Plan sind Schutz- und Neutralleiter durchgehend getrennt und der Schutzleiter ist an den geerdeten Punkt der Quelle angebunden. Welche Netzform passt?",
+      "why": "Die getrennte Führung und die Schutzverbindung zur Quelle kennzeichnen TN-S.",
+      "type": "choice",
+      "answer": "TN-S",
+      "options": [
+        "TN-S",
+        "TN-C",
+        "TT"
+      ]
+    },
+    "23.2": {
+      "id": "23.2",
+      "mod": 23,
+      "prompt": "Welche Bezeichnung steht für den Leiter mit kombinierter Schutz- und Neutralleiterfunktion?",
+      "why": "PEN bezeichnet die Kombination beider Funktionen in einem Leiter.",
+      "type": "choice",
+      "answer": "PEN",
+      "options": [
+        "PEN",
+        "PE",
+        "N"
+      ]
+    },
+    "23.3": {
+      "id": "23.3",
+      "mod": 23,
+      "prompt": "Ein Modell setzt 230 V und 46 Ω für die gesamte Fehlerschleife an. Welcher Strom ergibt sich rechnerisch?",
+      "why": "230 / 46 = 5 A. Bewertet wurde hier nur die Höhe des Stroms.",
+      "type": "calc",
+      "unit": "A",
+      "answer": 5.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "24.1": {
+      "id": "24.1",
+      "mod": 24,
+      "prompt": "Für U₀ = 230 V und Iₐ = 100 A ist Zₛ maximal wie groß? Nutze das vereinfachte Modell.",
+      "why": "Zₛ = U₀ / Iₐ = 230 / 100 = 2,3 Ω.",
+      "type": "calc",
+      "unit": "Ω",
+      "answer": 2.3,
+      "tol": 0.00501,
+      "options": []
+    },
+    "24.2": {
+      "id": "24.2",
+      "mod": 24,
+      "prompt": "Im Lehrmodell gelten 230 V und 1,84 Ω. Wie groß ist der Fehlerstrom?",
+      "why": "230 / 1,84 = 125 A.",
+      "type": "calc",
+      "unit": "A",
+      "answer": 125.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "24.3": {
+      "id": "24.3",
+      "mod": 24,
+      "prompt": "Ein Modell ergibt 125 A. Vorgegeben sind für B16 80 A und für C16 160 A. Welcher geforderte Strom wird erreicht?",
+      "why": "125 A liegt über 80 A und unter 160 A. Der Vergleich gilt für diese Vorgaben.",
+      "type": "choice",
+      "answer": "Nur der für B16",
+      "options": [
+        "Nur der für B16",
+        "Beide",
+        "Nur der für C16"
+      ]
+    },
+    "25.1": {
+      "id": "25.1",
+      "mod": 25,
+      "prompt": "Eine Last hat P = 3 kW und Q = 4 kvar. Berechne S.",
+      "why": "√(3² + 4²) = 5 kVA.",
+      "type": "calc",
+      "unit": "kVA",
+      "answer": 5.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "25.2": {
+      "id": "25.2",
+      "mod": 25,
+      "prompt": "Ein Motor nimmt 4,8 kW bei 6 kVA auf. Berechne cos φ bei sinusförmigen Größen.",
+      "why": "4,8 / 6 = 0,8.",
+      "type": "calc",
+      "unit": "",
+      "answer": 0.8,
+      "tol": 0.00501,
+      "options": []
+    },
+    "25.3": {
+      "id": "25.3",
+      "mod": 25,
+      "prompt": "Bei gleicher Spannung und Wirkleistung steigt cos φ von 0,6 auf 0,9. Was geschieht mit dem Strom?",
+      "why": "I ist bei fester Wirkleistung umgekehrt proportional zu cos φ. 0,6 / 0,9 = 2/3.",
+      "type": "choice",
+      "answer": "Er sinkt auf zwei Drittel",
+      "options": [
+        "Er sinkt auf zwei Drittel",
+        "Er steigt um die Hälfte",
+        "Er bleibt gleich"
+      ]
+    },
+    "26.1": {
+      "id": "26.1",
+      "mod": 26,
+      "prompt": "Wofür steht das Symbol mit zwei ineinanderliegenden Quadraten?",
+      "why": "Das Doppelquadrat kennzeichnet doppelte oder verstärkte Isolierung als Schutzprinzip.",
+      "type": "choice",
+      "answer": "Schutzklasse II",
+      "options": [
+        "Schutzklasse II",
+        "Schutzklasse I",
+        "IP22"
+      ]
+    },
+    "26.2": {
+      "id": "26.2",
+      "mod": 26,
+      "prompt": "Welches Ergebnis ist bei einem Gerät der Schutzklasse I für zugängliche, schutzleiterverbundene Gehäuseteile relevant?",
+      "why": "Ein Funktionstest belegt die Schutzleiterverbindung nicht.",
+      "type": "choice",
+      "answer": "Nachweis der Schutzleiterverbindung",
+      "options": [
+        "Nachweis der Schutzleiterverbindung",
+        "Allein die Helligkeit einer Betriebsleuchte",
+        "Nur die Leerlaufleistung"
+      ]
+    },
+    "26.3": {
+      "id": "26.3",
+      "mod": 26,
+      "prompt": "Ein altes Protokoll enthält ein leeres Messfeld. Welche Angabe macht den Eintrag nachvollziehbar?",
+      "why": "Ein fehlender Wert muss von einem fachlich begründet entfallenden Prüfschritt unterscheidbar sein.",
+      "type": "choice",
+      "answer": "Begründung zur Anwendbarkeit des Prüfschritts",
+      "options": [
+        "Begründung zur Anwendbarkeit des Prüfschritts",
+        "Pauschaler Wert von 0 Ω",
+        "Mittelwert der anderen Geräte"
+      ]
+    },
+    "27.1": {
+      "id": "27.1",
+      "mod": 27,
+      "prompt": "10,00 V Anzeige, ±(0,5 % vom Messwert + 3 Digits), 0,01 V je Digit. Welche absolute Fehlergrenze in V ergibt sich?",
+      "why": "0,005 · 10 + 3 · 0,01 = 0,08 V.",
+      "type": "calc",
+      "unit": "V",
+      "answer": 0.08,
+      "tol": 0.00501,
+      "options": []
+    },
+    "27.2": {
+      "id": "27.2",
+      "mod": 27,
+      "prompt": "Eine Referenz liefert 12,00 V, das Gerät zeigt 11,95 V. Wie groß ist der Betrag der Abweichung in mV?",
+      "why": "Der Betrag von 11,95 − 12,00 ist 0,05 V = 50 mV.",
+      "type": "calc",
+      "unit": "mV",
+      "answer": 50.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "27.3": {
+      "id": "27.3",
+      "mod": 27,
+      "prompt": "Die Anzeige ist 9,99 V mit einer Grenze von ±0,05 V. Was folgt für eine geforderte Obergrenze von 10,00 V?",
+      "why": "Das Intervall 9,94 bis 10,04 V umfasst Werte beiderseits der Grenze.",
+      "type": "choice",
+      "answer": "Das Intervall überschneidet die Grenze",
+      "options": [
+        "Das Intervall überschneidet die Grenze",
+        "Jeder plausible Wert liegt darunter",
+        "Jeder plausible Wert liegt darüber"
+      ]
+    },
+    "28.1": {
+      "id": "28.1",
+      "mod": 28,
+      "prompt": "Ein Messumformer bildet 0–16 bar auf 4–20 mA ab. Wie viel Druck entsprechen 10 mA?",
+      "why": "(10 − 4) / 16 · 16 = 6 bar.",
+      "type": "calc",
+      "unit": "bar",
+      "answer": 6.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "28.2": {
+      "id": "28.2",
+      "mod": 28,
+      "prompt": "Ein 4–20-mA-Sensor für 0–100 °C misst 75 °C. Welchen Strom liefert er?",
+      "why": "4 + 0,75 · 16 = 16 mA.",
+      "type": "calc",
+      "unit": "mA",
+      "answer": 16.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "28.3": {
+      "id": "28.3",
+      "mod": 28,
+      "prompt": "Ein intakter Sensor für 0–10 bar sollte bei 0 bar welchen Nennstrom liefern, wenn er 4–20 mA verwendet?",
+      "why": "Das untere Bereichsende ist 4 mA. Ein stromloses Signal erfordert eine Diagnose.",
+      "type": "choice",
+      "answer": "4 mA",
+      "options": [
+        "4 mA",
+        "0 mA",
+        "10 mA"
+      ]
+    },
+    "29.1": {
+      "id": "29.1",
+      "mod": 29,
+      "prompt": "Ein symmetrischer Stern liegt an 400 V. Wie hoch ist die Strangspannung auf zwei Stellen?",
+      "why": "400 / √3 ≈ 230,94 V.",
+      "type": "calc",
+      "unit": "V",
+      "answer": 230.94,
+      "tol": 0.00501,
+      "options": []
+    },
+    "29.2": {
+      "id": "29.2",
+      "mod": 29,
+      "prompt": "In einem symmetrischen Dreieck fließen je Strang 6 A. Welcher Außenleiterstrom ergibt sich auf zwei Stellen?",
+      "why": "I = √3 · 6 A ≈ 10,39 A.",
+      "type": "calc",
+      "unit": "A",
+      "answer": 10.39,
+      "tol": 0.00501,
+      "options": []
+    },
+    "29.3": {
+      "id": "29.3",
+      "mod": 29,
+      "prompt": "Ein Typenschild nennt 400/690 V Δ/Y. Für welche Wicklungsspannung ist der Motor ausgelegt?",
+      "why": "Bei 400 V im Dreieck erhält jede Wicklung 400 V. 690 / √3 ergibt annähernd denselben Wert.",
+      "type": "choice",
+      "answer": "Etwa 400 V",
+      "options": [
+        "Etwa 400 V",
+        "Etwa 690 V",
+        "Etwa 230 V"
+      ]
+    },
+    "30.1": {
+      "id": "30.1",
+      "mod": 30,
+      "prompt": "N₁ = 800, N₂ = 120, U₁ = 200 V. Bestimme die ideale Sekundärspannung.",
+      "why": "U₂ = 200 · 120 / 800 = 30 V.",
+      "type": "calc",
+      "unit": "V",
+      "answer": 30.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "30.2": {
+      "id": "30.2",
+      "mod": 30,
+      "prompt": "Ein idealer 230/23-V-Trafo liefert sekundär 4 A. Wie groß ist der Primärstrom?",
+      "why": "S₂ = 23 · 4 = 92 VA. I₁ = 92 / 230 = 0,4 A.",
+      "type": "calc",
+      "unit": "A",
+      "answer": 0.4,
+      "tol": 0.00501,
+      "options": []
+    },
+    "30.3": {
+      "id": "30.3",
+      "mod": 30,
+      "prompt": "Bei unveränderter Primärseite wird die Sekundärwindungszahl halbiert. Was passiert mit der idealen Leerlaufspannung sekundär?",
+      "why": "U₂ ist proportional zu N₂.",
+      "type": "choice",
+      "answer": "Sie halbiert sich",
+      "options": [
+        "Sie halbiert sich",
+        "Sie verdoppelt sich",
+        "Sie bleibt gleich"
+      ]
+    },
+    "31.1": {
+      "id": "31.1",
+      "mod": 31,
+      "prompt": "Sechspoliger Motor bei 45 Hz. Welche Drehfelddrehzahl ergibt sich?",
+      "why": "Sechs Pole sind drei Polpaare. 60 · 45 / 3 = 900.",
+      "type": "calc",
+      "unit": "min⁻¹",
+      "answer": 900.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "31.2": {
+      "id": "31.2",
+      "mod": 31,
+      "prompt": "Drehfeld 1.200 min⁻¹, Schlupf 4 %. Berechne die Rotordrehzahl.",
+      "why": "1.200 · (1 − 0,04) = 1.152 min⁻¹.",
+      "type": "calc",
+      "unit": "min⁻¹",
+      "answer": 1152.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "31.3": {
+      "id": "31.3",
+      "mod": 31,
+      "prompt": "Ein Motor läuft mit konstantem Schlupfanteil und unveränderter Polpaarzahl. Die Ausgangsfrequenz sinkt um 20 %. Wie ändert sich die Drehzahl?",
+      "why": "Bei festem p und s ist n = (1 − s) · 60f / p proportional zu f.",
+      "type": "choice",
+      "answer": "Sie sinkt um 20 %",
+      "options": [
+        "Sie sinkt um 20 %",
+        "Sie steigt um 20 %",
+        "Sie sinkt um 50 %"
+      ]
+    },
+    "32.1": {
+      "id": "32.1",
+      "mod": 32,
+      "prompt": "Am Eingang liegen 72 dBµV. Der Verstärker liefert 10 dB Gewinn, der Pfad hat 17 dB Dämpfung. Wie hoch ist der Ausgangspegel?",
+      "why": "72 + 10 − 17 = 65 dBµV.",
+      "type": "calc",
+      "unit": "dBµV",
+      "answer": 65.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "32.2": {
+      "id": "32.2",
+      "mod": 32,
+      "prompt": "Ein Kabel dämpft bei der betrachteten Frequenz 20 dB pro 100 m. Welchen Verlust verursachen 35 m?",
+      "why": "20 · 35 / 100 = 7 dB.",
+      "type": "calc",
+      "unit": "dB",
+      "answer": 7.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "32.3": {
+      "id": "32.3",
+      "mod": 32,
+      "prompt": "Die oberen Kanäle sind stärker gedämpft. Welche Angabe hilft bei der Ursachenprüfung besonders?",
+      "why": "Dämpfung hängt von Leitung, Länge und Frequenz ab.",
+      "type": "choice",
+      "answer": "Kabeldämpfung über der Frequenz",
+      "options": [
+        "Kabeldämpfung über der Frequenz",
+        "Anzahl gespeicherter Sender",
+        "Nennleistung des Fernsehers"
+      ]
+    },
+    "33.1": {
+      "id": "33.1",
+      "mod": 33,
+      "prompt": "Welche Information aktualisiert ein Panel auch nach direkter Bedienung am Aktor?",
+      "why": "Ein separater Status kann Änderungen aus unterschiedlichen Bedienwegen abbilden.",
+      "type": "choice",
+      "answer": "Statusobjekt des Aktors",
+      "options": [
+        "Statusobjekt des Aktors",
+        "Letzter Tastendruck am Panel",
+        "Nur die physikalische Adresse"
+      ]
+    },
+    "33.2": {
+      "id": "33.2",
+      "mod": 33,
+      "prompt": "Ein Telegramm trifft ein, sein Wert erscheint mit falscher Einheit. Was vergleichst du?",
+      "why": "Sender und Empfänger müssen die Nutzdaten gleich interpretieren.",
+      "type": "choice",
+      "answer": "Datenpunkttyp und Skalierung",
+      "options": [
+        "Datenpunkttyp und Skalierung",
+        "Ausschließlich die Liniennummer",
+        "Anzahl der Taster im Raum"
+      ]
+    },
+    "33.3": {
+      "id": "33.3",
+      "mod": 33,
+      "prompt": "Die Aktorrückmeldung lautet Ein, die Lampe bleibt dunkel. Welche Schlussfolgerung ist zulässig?",
+      "why": "Die verfügbare Rückmeldung entscheidet, welche Stufe der Wirkungskette nachgewiesen ist.",
+      "type": "choice",
+      "answer": "Der gemeldete Zustand allein belegt keine Lichtabgabe",
+      "options": [
+        "Der gemeldete Zustand allein belegt keine Lichtabgabe",
+        "Die Lampe ist sicher intakt",
+        "Der Bus hat sicher keine Spannung"
+      ]
+    },
+    "34.1": {
+      "id": "34.1",
+      "mod": 34,
+      "prompt": "50 kg Wasser werden um 30 K erwärmt. Nutze c = 1,163 Wh/(kg·K). Welche Wärmemenge wird benötigt?",
+      "why": "50 · 30 · 1,163 = 1.744,5 Wh.",
+      "type": "calc",
+      "unit": "Wh",
+      "answer": 1744.5,
+      "tol": 0.00501,
+      "options": []
+    },
+    "34.2": {
+      "id": "34.2",
+      "mod": 34,
+      "prompt": "Ein Speicher benötigt 3 kWh Wärme. Der Heizstab gibt konstant 2 kW Wärme ab. Wie viele Minuten dauert das?",
+      "why": "3 / 2 = 1,5 Stunden. 1,5 · 60 = 90 Minuten.",
+      "type": "calc",
+      "unit": "min",
+      "answer": 90.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "34.3": {
+      "id": "34.3",
+      "mod": 34,
+      "prompt": "Die Nutzwärme beträgt 4,5 kWh bei einem Wirkungsgrad von 90 %. Wie hoch ist der Energieeinsatz?",
+      "why": "Ezu = 4,5 / 0,9 = 5 kWh.",
+      "type": "calc",
+      "unit": "kWh",
+      "answer": 5.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "35.1": {
+      "id": "35.1",
+      "mod": 35,
+      "prompt": "Uₒc = 50 V bei 25 °C, β = −0,25 %/K. Berechne die Leerlaufspannung eines Moduls bei 5 °C.",
+      "why": "50 · (1 + 0,0025 · 20) = 52,5 V.",
+      "type": "calc",
+      "unit": "V",
+      "answer": 52.5,
+      "tol": 0.00501,
+      "options": []
+    },
+    "35.2": {
+      "id": "35.2",
+      "mod": 35,
+      "prompt": "Zwölf identische Module mit jeweils 43,6 V Leerlaufspannung liegen in Reihe. Welche Leerlaufspannung hat der String?",
+      "why": "12 · 43,6 = 523,2 V.",
+      "type": "calc",
+      "unit": "V",
+      "answer": 523.2,
+      "tol": 0.00501,
+      "options": []
+    },
+    "35.3": {
+      "id": "35.3",
+      "mod": 35,
+      "prompt": "Bei negativer Temperaturabhängigkeit von Uₒc liefert welche der folgenden Zelltemperaturen den höchsten Leerlaufwert?",
+      "why": "Die Leerlaufspannung steigt bei fallender Zelltemperatur.",
+      "type": "choice",
+      "answer": "−10 °C",
+      "options": [
+        "−10 °C",
+        "25 °C",
+        "65 °C"
+      ]
+    },
+    "36.1": {
+      "id": "36.1",
+      "mod": 36,
+      "prompt": "Ein 12-kWh-Speicher entlädt von 80 % auf 30 %. Wie viele kWh werden dem Speicher vor Verlusten entnommen?",
+      "why": "Das Fenster beträgt 50 Prozentpunkte. 12 · 0,5 = 6 kWh.",
+      "type": "calc",
+      "unit": "kWh",
+      "answer": 6.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "36.2": {
+      "id": "36.2",
+      "mod": 36,
+      "prompt": "6 kWh werden mit 92 % Entladewirkungsgrad abgegeben. Was erreicht die AC-Seite?",
+      "why": "6 · 0,92 = 5,52 kWh.",
+      "type": "calc",
+      "unit": "kWh",
+      "answer": 5.52,
+      "tol": 0.00501,
+      "options": []
+    },
+    "36.3": {
+      "id": "36.3",
+      "mod": 36,
+      "prompt": "Der Speicher enthält 8 kWh nutzbar, der Wechselrichter liefert höchstens 3 kW. Eine Last verlangt dauerhaft 4 kW. Was fehlt im Inselmodell?",
+      "why": "Die momentane Leistungsgrenze wird überschritten, auch wenn noch Energie gespeichert ist.",
+      "type": "choice",
+      "answer": "Mindestens 1 kW Ausgangsleistung",
+      "options": [
+        "Mindestens 1 kW Ausgangsleistung",
+        "Genau 1 kWh Kapazität",
+        "Eine höhere PV-Leerlaufspannung allein"
+      ]
+    },
+    "37.1": {
+      "id": "37.1",
+      "mod": 37,
+      "prompt": "Anschlussleistung 48 kW, angenommener Gleichzeitigkeitsfaktor 0,75. Welche Leistung wird angesetzt?",
+      "why": "48 · 0,75 = 36 kW.",
+      "type": "calc",
+      "unit": "kW",
+      "answer": 36.0,
+      "tol": 0.00501,
+      "options": []
+    },
+    "37.2": {
+      "id": "37.2",
+      "mod": 37,
+      "prompt": "Ein Lastgang erreicht 21 kW bei 35 kW installierter Leistung. Wie groß ist g?",
+      "why": "21 / 35 = 0,6.",
+      "type": "calc",
+      "unit": "",
+      "answer": 0.6,
+      "tol": 0.00501,
+      "options": []
+    },
+    "37.3": {
+      "id": "37.3",
+      "mod": 37,
+      "prompt": "Zwei Gruppen erreichen ihr jeweiliges Maximum zu verschiedenen Zeiten. Was liefert die Summe ihrer Einzelmaxima?",
+      "why": "Die gemeinsame Spitze kann kleiner sein, wenn die Einzelspitzen zeitlich auseinanderliegen.",
+      "type": "choice",
+      "answer": "Eine obere Grenze der gemeinsamen Spitze",
+      "options": [
+        "Eine obere Grenze der gemeinsamen Spitze",
+        "Den exakten Jahresverbrauch",
+        "Die sichere minimale Last"
+      ]
+    },
+    "38.1": {
+      "id": "38.1",
+      "mod": 38,
+      "prompt": "Was verbindet ein Prüfprotokoll eindeutig mit dem betreffenden Betriebsmittel im Modell?",
+      "why": "Ein stabiles Kennzeichen bleibt über unterschiedliche Dokumente hinweg nachvollziehbar.",
+      "type": "choice",
+      "answer": "Durchgängige Bauteilkennung",
+      "options": [
+        "Durchgängige Bauteilkennung",
+        "Dateigröße des Modells",
+        "Name des letzten Bearbeiters"
+      ]
+    },
+    "38.2": {
+      "id": "38.2",
+      "mod": 38,
+      "prompt": "Zwei Fachmodelle zeigen unterschiedliche Trassenverläufe. Was klärst du zuerst?",
+      "why": "Erst vergleichbare und freigegebene Stände erlauben eine fachliche Konfliktbewertung.",
+      "type": "choice",
+      "answer": "Freigabe- und Versionsstand beider Modelle",
+      "options": [
+        "Freigabe- und Versionsstand beider Modelle",
+        "Welche Darstellung schöner aussieht",
+        "Welche Datei kleiner ist"
+      ]
+    },
+    "38.3": {
+      "id": "38.3",
+      "mod": 38,
+      "prompt": "Eine Trasse wurde vor Ort versetzt. Welche Darstellung gehört in die Bestandsunterlagen?",
+      "why": "Die spätere Wartung benötigt den vorgefundenen Anlagenstand.",
+      "type": "choice",
+      "answer": "Der geprüfte tatsächliche Verlauf",
+      "options": [
+        "Der geprüfte tatsächliche Verlauf",
+        "Nur der erste Entwurf",
+        "Die verworfene Variante"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "part": 1,
+      "title": "Licht für die Werkbank",
+      "intro": "Ein 24-V-DC-Netzteil versorgt zwei baugleiche 12-W-Leuchten parallel. Der Leitungsweg beträgt 15 m einfach. Beide Adern haben 1,5 mm², für Kupfer gilt ρ = 0,0175 Ω·mm²/m. Rechne mit den Nennleistungen und vernachlässige den Spannungsfall bei der Stromberechnung.",
+      "ids": [
+        "P1.1",
+        "P1.2",
+        "P1.3",
+        "P1.4",
+        "P1.5",
+        "P1.6",
+        "P1.7"
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Laden mit Solarstrom",
+      "intro": "Ein Betrieb plant einen Ladepunkt. Für die Rechnung gelten symmetrischer Drehstrom, 400 V, 16 A und cos φ = 1. Am Anschluss sind pro Phase 32 A verfügbar. Die übrigen Lasten belegen auf L1/L2/L3 gerade 10/14/20 A. Die PV-Anlage ohne Speicher erzeugte 10.000 kWh im Jahr, davon nutzte der Betrieb 6.000 kWh selbst.",
+      "ids": [
+        "P2.1",
+        "P2.2",
+        "P2.3",
+        "P2.4",
+        "P2.5",
+        "P2.6",
+        "P2.7"
+      ]
+    }
+  ],
+  "sources": {
+    "ls": [
+      "ABB · Leitungsschutzschalter",
+      "Magnetische Auslösebereiche und Charakteristiken, insbesondere B und C.",
+      "https://library.e.abb.com/public/fe5f4e180d70c149c1256fb80047ec87/20225.pdf"
+    ],
+    "uba": [
+      "Umweltbundesamt · Wärmepumpen",
+      "Jahresarbeitszahl, Systemgrenzen und Energieeffizienz.",
+      "https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/umweltfreundliches-heizen-dank-effizienter"
+    ],
+    "nrw": [
+      "Bildungsplan NRW",
+      "Lernfelder 1–13, Fachrichtung Energie- und Gebäudetechnik. Übersicht S. 24–25, anschließend Kompetenzbeschreibungen.",
+      "https://www.qua-lis.nrw.de/system/files/media/document/file/elektroniker.pdf"
+    ],
+    "law": [
+      "Elektronikerausbildungsverordnung",
+      "§§ 6–15 und Anlage. Zeitlicher Rahmen, Prüfungsaufträge und Gewichtung.",
+      "https://www.gesetze-im-internet.de/elekausbv_2021/BJNR069900021.html"
+    ],
+    "bibb": [
+      "BIBB · Ausbildung gestalten",
+      "Umsetzungshilfe für die Ausbildungspraxis, insbesondere Lernen am Kundenauftrag.",
+      "https://www.bibb.de/dienst/publikationen/de/17455"
+    ],
+    "dguv": [
+      "DGUV Information 203-001",
+      "Sicherheit bei Arbeiten an elektrischen Anlagen, insbesondere Kapitel 2.",
+      "https://publikationen.dguv.de/widgets/pdf/download/article/284"
+    ],
+    "abb": [
+      "ABB · FI-Anwendungshandbuch",
+      "Funktionsprinzip, Kenngrößen und Unterschiede zwischen RCCB und RCBO.",
+      "https://library.e.abb.com/public/94b77c66ef504b97b6a9a568baff7ab3/2CDC420027B0101_Rev_E_FI_DE_Anwendungshandbuch_082022_72dpi.pdf"
+    ],
+    "knx": [
+      "KNX Association · Gruppenadressen",
+      "Verknüpfte Kommunikationsobjekte, Datenpunkttypen und Telegramme.",
+      "https://support.knx.org/hc/de/articles/360022048059-Gruppenadressenfenster-detailliert"
+    ]
+  },
+  "basics": [
+    {
+      "title": "Spannung und Strom",
+      "symbol": "bolt.circle",
+      "scope": "Erkenne, was in Volt und was in Ampere angegeben wird.",
+      "principle": "Spannung U beschreibt die elektrische Potenzialdifferenz zwischen zwei Punkten. Stromstärke I gibt an, wie viel Ladung pro Zeit durch einen Querschnitt fließt. Eine Batterie kann auch bei offenem Schalter Spannung haben.",
+      "example": "Ein 9-V-Übungsstromkreis hat einen offenen Schalter. Zwischen den Batteriepolen liegen weiterhin ungefähr 9 V. Durch die Lampe fließt erst Strom, wenn der Strompfad geschlossen ist.",
+      "trap": "Volt (V) gehört zur Spannung, Ampere (A) zum Strom. 1 A entspricht 1.000 mA.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "G1.1",
+        "G1.2",
+        "G1.3"
+      ],
+      "basic": 1
+    },
+    {
+      "title": "Widerstand und Ohm",
+      "symbol": "waveform.path",
+      "scope": "Berechne eine fehlende Größe aus U, R und I.",
+      "principle": "Bei einem ohmschen Widerstand gilt U = R · I. Für den Strom teilst du Spannung durch Widerstand. Für den Widerstand teilst du Spannung durch Strom.",
+      "example": "Ein 120-Ω-Widerstand liegt an 12 V. Der Strom beträgt 12 / 120 = 0,1 A. Bei derselben Spannung und doppeltem Widerstand halbiert sich der Strom.",
+      "trap": "Vor dem Einsetzen umrechnen: 1 kΩ = 1.000 Ω und 1 mA = 0,001 A.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "G2.1",
+        "G2.2",
+        "G2.3"
+      ],
+      "basic": 2
+    },
+    {
+      "title": "Reihe und Parallel",
+      "symbol": "point.3.connected.trianglepath.dotted",
+      "scope": "Verfolge Strom und Spannung durch ein Netzwerk.",
+      "principle": "In Reihe fließt derselbe Strom durch alle Widerstände. Ihre Spannungen addieren sich. Bei parallelen Zweigen liegt dieselbe Spannung an, während sich der Strom aufteilt.",
+      "example": "Zwei 100-Ω-Widerstände an 10 V: In Reihe ergeben sie 200 Ω und es fließen 50 mA. Parallel sieht jeder Zweig 10 V; pro Zweig fließen 100 mA, zusammen 200 mA.",
+      "trap": "Zeichne den Weg vom Plus- zum Minuspol nach. Eine Verzweigung erlaubt dem Strom mehrere Wege.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "G3.1",
+        "G3.2",
+        "G3.3"
+      ],
+      "basic": 3
+    },
+    {
+      "title": "Leistung und Energie",
+      "symbol": "bolt.fill",
+      "scope": "Unterscheide die Leistungsaufnahme vom Energieverbrauch.",
+      "principle": "Bei Gleichspannung gilt P = U · I. Die Leistung in Watt beschreibt, wie schnell Energie umgesetzt wird. Bei konstanter Leistung berechnest du die Energie aus Leistung mal Zeit.",
+      "example": "Eine 24-V-Lampe nimmt 0,5 A auf. Das sind 12 W. Läuft sie drei Stunden, verbraucht sie 36 Wh bzw. 0,036 kWh.",
+      "trap": "Wenn du kW mit Stunden multiplizierst, erhältst du kWh. Achte auf den Unterschied zwischen W und Wh.",
+      "sources": [
+        "nrw"
+      ],
+      "ids": [
+        "G4.1",
+        "G4.2",
+        "G4.3"
+      ],
+      "basic": 4
+    }
+  ]
+}
