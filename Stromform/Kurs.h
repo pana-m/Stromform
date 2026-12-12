@@ -1,7 +1,7 @@
 #import <Foundation/Foundation.h>
 
 @interface SFKurs : NSObject
-@property(nonatomic, strong, readonly) NSArray *modules, *cases;
+@property(nonatomic, strong, readonly) NSArray *modules, *cases, *basics;
 @property(nonatomic, strong, readonly) NSDictionary *questions, *sources;
 @property(nonatomic, strong, readonly) NSMutableDictionary *progress;
 @property(nonatomic, strong, readonly) NSArray *history;

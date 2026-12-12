@@ -1,7 +1,7 @@
-# Stromform 2.0
+# Stromform
 
-Native iOS-Lernapp in Objective-C mit UIKit. Mindestversion iOS 15. Die 100 Übungen und Fachquellen sind in Stromform/Kurs.json enthalten. Für die Bedienung und die Lernrunden ist keine Internetverbindung erforderlich. Die App speichert die Ergebnisse im lokalen App-Datenbereich.
+Stromform ist eine native iOS-Lernapp für die Ausbildung zum Elektroniker in der Fachrichtung Energie- und Gebäudetechnik. Der Grundkurs gliedert sich in Spannung und Strom, Ohmsches Gesetz, Reihen- und Parallelschaltung sowie Leistung und Energie. Fachthemen sind nach Ausbildungsjahr sortiert. Jede Lektion führt von der Erklärung über ein Beispiel zu Übungen.
 
-Auf einem Mac öffnest du Stromform.xcodeproj, wählst das Scheme Stromform und ein iPhone oder einen Simulator. Für die Installation auf einem eigenen iPhone wählst du in Signing & Capabilities dein Team und gegebenenfalls eine eigene Bundle-ID.
+Zum Werkzeugbereich gehören ein Taschenrechner mit Punkt-vor-Strich, Klammern, Prozent und Quadratwurzel sowie vier interaktive SceneKit-Modelle. In Rechenaufgaben lässt sich das Ergebnis des Rechners übernehmen. Lektionen, Modelle und Rechenfunktionen sind offline verfügbar.
 
-Die fertige IPA ist für den Import in LiveContainer ad hoc signiert. LiveContainer übernimmt das gerätebezogene Signieren mit seiner bereits eingerichteten Signierkonfiguration.
+Öffne Stromform.xcodeproj in Xcode. Das Scheme Stromform baut die App und enthält einen iPhone-Oberflächentest für den Grundkurs, den Rechner und den Modellbetrachter. GitHub Actions erzeugt eine ad hoc signierte IPA.

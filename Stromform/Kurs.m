@@ -12,7 +12,7 @@ static NSString *const storageKey=@"StromformNative.Lernstand.1";
     if ((self=[super init])) {
         NSData *bytes=[NSData dataWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"Kurs" withExtension:@"json"]];
         NSDictionary *data=bytes ? [NSJSONSerialization JSONObjectWithData:bytes options:0 error:NULL] : nil;
-        _modules=data[@"catalog"]; _cases=data[@"cases"]; _questions=data[@"bank"]; _sources=data[@"sources"];
+        _basics=data[@"basics"]; _modules=data[@"catalog"]; _cases=data[@"cases"]; _questions=data[@"bank"]; _sources=data[@"sources"];
         NSDictionary *stored=[[NSUserDefaults standardUserDefaults] dictionaryForKey:storageKey];
         _progress=[stored[@"progress"] mutableCopy] ?: [NSMutableDictionary dictionary];
         _history=stored[@"history"] ?: @[]; _session=[stored[@"session"] mutableCopy];

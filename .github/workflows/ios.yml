@@ -33,3 +33,15 @@ jobs:
           name: Stromform-iOS
           path: Stromform.ipa
           if-no-files-found: error
+  interface:
+    name: Test learning, calculator and models on iPhone
+    runs-on: macos-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run iOS interface test
+        run: |
+          set -euo pipefail
+          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; devices=json.load(sys.stdin)["devices"]; print(next(d["udid"] for r in sorted(devices,reverse=True) if ".iOS-" in r for d in devices[r] if d["name"].startswith("iPhone")))')
+          xcodebuild test -project Stromform.xcodeproj -scheme Stromform -configuration Debug \
+            -destination "id=$device" -parallel-testing-enabled NO -maximum-test-execution-time-allowance 180

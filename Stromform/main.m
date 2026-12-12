@@ -1,9 +1,10 @@
 #import <UIKit/UIKit.h>
 #import "Kurs.h"
+#import "Werkzeuge.h"
 #import "Diagramm.h"
 #import <math.h>
 
-typedef NS_ENUM(NSInteger, SFSicht){SFHeute,SFPfad,SFPruefung,SFStand,SFLektion,SFFall,SFRunde,SFBericht,SFLabor,SFQuellen};
+typedef NS_ENUM(NSInteger, SFSicht){SFHeute,SFPfad,SFPruefung,SFStand,SFLektion,SFFall,SFRunde,SFBericht,SFLabor,SFQuellen,SFBasis};
 static UIColor *ink(void){return [UIColor colorWithWhite:.075 alpha:1];}
 static UIColor *paper(void){return [UIColor colorWithWhite:.966 alpha:1];}
 static NSString *fmtNum(double x){return [[NSString stringWithFormat:@"%.2f",x] stringByReplacingOccurrencesOfString:@"." withString:@","];}
@@ -24,7 +25,7 @@ static NSString *valueText(id v,NSDictionary *q){
 @property(nonatomic,strong) UILabel *labResult;
 @property(nonatomic,strong) SFDiagramm *diagram;
 @property(nonatomic,strong) NSMutableArray<UILabel*> *labLabels;
-@property(nonatomic) NSInteger filter;
+@property(nonatomic) NSInteger filter,lessonStep;
 @property(nonatomic) double volts,r1,r2;
 + (instancetype)page:(SFSicht)mode object:(NSDictionary *)obj;
 @end
@@ -56,8 +57,8 @@ typedef void(^SFAction)(SFPage *p);
     l.adjustsFontForContentSizeCategory=YES;return l;
 }
 - (void)head:(NSString *)k title:(NSString *)s{
-    UILabel *ey=[self label:k.uppercaseString size:11 weight:UIFontWeightSemibold];ey.textColor=UIColor.darkGrayColor;
-    [_stack addArrangedSubview:ey];UILabel *h=[self label:s size:33 weight:UIFontWeightBold];h.accessibilityTraits=UIAccessibilityTraitHeader;[_stack addArrangedSubview:h];
+    if(k.length){UILabel *ey=[self label:k.uppercaseString size:11 weight:UIFontWeightSemibold];ey.textColor=UIColor.darkGrayColor;
+    [_stack addArrangedSubview:ey];}UILabel *h=[self label:s size:33 weight:UIFontWeightBold];h.accessibilityTraits=UIAccessibilityTraitHeader;[_stack addArrangedSubview:h];
 }
 - (void)section:(NSString *)t{
     UILabel *h=[self label:t size:21 weight:UIFontWeightBold];h.accessibilityTraits=UIAccessibilityTraitHeader;[_stack addArrangedSubview:h];
@@ -78,7 +79,7 @@ typedef void(^SFAction)(SFPage *p);
     cfg.background.backgroundColor=dark?ink():UIColor.whiteColor;cfg.cornerStyle=UIButtonConfigurationCornerStyleMedium;
     cfg.titleLineBreakMode=NSLineBreakByWordWrapping;cfg.subtitleLineBreakMode=NSLineBreakByWordWrapping;cfg.titlePadding=4;
     cfg.contentInsets=NSDirectionalEdgeInsetsMake(13,15,13,15);
-    if(symbol){cfg.image=[UIImage systemImageNamed:symbol];cfg.imagePadding=12;}
+    if(symbol){cfg.image=[UIImage systemImageNamed:symbol]?:[UIImage systemImageNamed:@"circle.grid.2x2"];cfg.imagePadding=12;}
     __weak SFPage *weak=self;
     UIButton *b=[UIButton buttonWithConfiguration:cfg primaryAction:[UIAction actionWithHandler:^(__kindof UIAction *a){SFPage *p=weak;if(p)block(p);}]];
     b.contentHorizontalAlignment=UIControlContentHorizontalAlignmentLeading;[b.heightAnchor constraintGreaterThanOrEqualToConstant:48].active=YES;
@@ -98,45 +99,88 @@ typedef void(^SFAction)(SFPage *p);
     switch(_mode){
         case SFHeute:[self home];break;case SFPfad:[self path];break;case SFPruefung:[self exams];break;case SFStand:[self stats];break;
         case SFLektion:[self lesson];break;case SFFall:[self casePage];break;case SFRunde:[self quiz];break;case SFBericht:[self report];break;
-        case SFLabor:[self lab];break;case SFQuellen:[self sources];break;
+        case SFLabor:[self lab];break;case SFQuellen:[self sources];break;case SFBasis:[self basics];break;
     }
 }
 - (void)moduleButton:(NSDictionary *)m{
-    NSString *sub=[m[@"id"] intValue]==14?@"WiSo":[NSString stringWithFormat:@"LF %02d · %@",[m[@"id"] intValue],m[@"scope"]];
-    [self button:m[@"title"] detail:sub symbol:@"book" dark:NO action:^(SFPage *p){[p push:SFLektion object:m];}];
+    NSString *sub=m[@"scope"];
+    UIButton *row=[self button:m[@"title"] detail:sub symbol:m[@"symbol"] dark:NO action:^(SFPage *p){[p push:SFLektion object:m];}];
+    if(m[@"basic"])row.accessibilityIdentifier=[@"basic." stringByAppendingString:[m[@"basic"] stringValue]];
 }
 - (void)resumeButton{
     if(self.kurs.session)[self button:@"Runde fortsetzen" detail:self.kurs.session[@"title"] symbol:@"play.fill" dark:YES action:^(SFPage *p){[p push:SFRunde object:nil];}];
 }
+- (void)openCalculator{
+    SFCalculator *c=[SFCalculator new];c.hidesBottomBarWhenPushed=YES;
+    if(self.mode==SFRunde && [self.kurs.question[@"type"] isEqual:@"calc"] && ![self.kurs.session[@"graded"] boolValue]){
+        __weak SFPage *weak=self;
+        c.adopt=^(NSString *n){ [weak.kurs setDraft:n]; };
+    }[self.navigationController pushViewController:c animated:YES];
+}
+- (void)models:(NSInteger)n{
+    SFModels *m=[SFModels new];m.initialModel=n;m.hidesBottomBarWhenPushed=YES;[self.navigationController pushViewController:m animated:YES];
+}
+- (void)toolsRow{
+    UIStackView *line=[UIStackView new];line.distribution=UIStackViewDistributionFillEqually;line.spacing=10;
+    NSArray *titles=@[@"Taschenrechner",@"3D-Modelle"],*symbols=@[@"plus.forwardslash.minus",@"cube"];
+    for(NSInteger i=0;i<2;i++){
+        UIButton *b=[self button:titles[i] detail:nil symbol:symbols[i] dark:NO action:^(SFPage *p){if(i==0)[p openCalculator];else[p models:0];}];
+        b.accessibilityIdentifier=i==0?@"calculator.browser":@"model.browser";
+        [_stack removeArrangedSubview:b];[b removeFromSuperview];UIButtonConfiguration *cfg=b.configuration;cfg.imagePlacement=NSDirectionalRectEdgeTop;cfg.imagePadding=10;cfg.titleAlignment=UIButtonConfigurationTitleAlignmentCenter;cfg.contentInsets=NSDirectionalEdgeInsetsMake(15,4,15,4);b.configuration=cfg;b.contentHorizontalAlignment=UIControlContentHorizontalAlignmentCenter;
+        [line addArrangedSubview:b];
+    }[_stack addArrangedSubview:line];
+}
 - (void)home{
     self.navigationItem.title=@"Stromform";self.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"info.circle"] style:UIBarButtonItemStylePlain target:self action:@selector(openSources)];
-    [self head:@"Energie- und Gebäudetechnik" title:@"Deine Werkstatt"];
-    if(!self.kurs.modules.count){[self body:@"Der Kurs konnte nicht geladen werden."];return;}
-    [self resumeButton];NSDictionary *focus=self.kurs.modules[4];
-    [self card:@"Schutztechnik" text:@"Fehlerströme verstehen, Messwerte einordnen und das passende Schutzorgan begründen." dark:YES];
-    [self button:@"Lektion öffnen" detail:@"Lernfeld 05" symbol:@"bolt.shield" dark:NO action:^(SFPage *p){[p push:SFLektion object:focus];}];
-    [self section:@"Direkt üben"];
-    [self button:@"Schaltungslabor" detail:@"Strom und Spannung selbst verändern" symbol:@"slider.horizontal.3" dark:NO action:^(SFPage *p){[p push:SFLabor object:nil];}];
-    NSDictionary *c=self.kurs.cases.firstObject;
-    if(c)[self button:@"Prüfung Teil 1" detail:c[@"title"] symbol:@"doc.text" dark:NO action:^(SFPage *p){[p push:SFFall object:c];}];
-    [self section:@"Für dein zweites Lehrjahr"];for(NSNumber *i in @[@5,@6,@7])[self moduleButton:self.kurs.modules[i.integerValue]];
+    [self section:@"Lernen"];[self resumeButton];
+    UIButton *hero=[self button:@"Grundlagen Elektrotechnik" detail:@"Vier kurze Lektionen für den Einstieg" symbol:@"bolt.circle.fill" dark:YES action:^(SFPage *p){[p push:SFBasis object:nil];}];
+    hero.accessibilityIdentifier=@"Grundkurs";
+    UIButtonConfiguration *cfg=hero.configuration;cfg.imagePlacement=NSDirectionalRectEdgeTop;cfg.imagePadding=13;cfg.contentInsets=NSDirectionalEdgeInsetsMake(21,20,20,20);hero.configuration=cfg;
+    [self button:@"Fachthemen" detail:@"Lernfelder nach Ausbildungsjahr" symbol:@"square.grid.2x2" dark:NO action:^(SFPage *p){[p push:SFPfad object:nil];}];
+    [self section:@"Werkzeuge"];[self toolsRow];
 }
 - (void)openSources{[self push:SFQuellen object:nil];}
+- (void)basics{
+    self.navigationItem.title=@"Grundkurs";[self head:nil title:@"Grundlagen Elektrotechnik"];
+    for(NSDictionary *m in self.kurs.basics)[self moduleButton:m];
+    [self button:@"Im Schaltungslabor ausprobieren" detail:nil symbol:@"slider.horizontal.3" dark:NO action:^(SFPage *p){[p push:SFLabor object:nil];}];
+}
 - (void)path{
-    self.navigationItem.title=@"Lernpfad";[self head:@"Ausbildungsplan NRW" title:@"Lernfelder"];
-    NSArray *labels=@[@"Alle",@"1. J.",@"2. J.",@"3. J.",@"4. J.",@"WiSo"];
-    UISegmentedControl *segments=[[UISegmentedControl alloc] initWithItems:labels];segments.selectedSegmentIndex=_filter;
-    [segments addTarget:self action:@selector(filterChanged:) forControlEvents:UIControlEventValueChanged];[_stack addArrangedSubview:segments];
-    for(NSDictionary *m in self.kurs.modules){NSInteger y=[m[@"year"] integerValue];if(!_filter||(_filter==5?y==0:y==_filter))[self moduleButton:m];}
+    self.navigationItem.title=@"Fachthemen";
+    if(!_filter)_filter=1;
+    UIButton *pick=[self button:_filter==5?@"Wirtschaft und Beruf":[NSString stringWithFormat:@"%ld. Ausbildungsjahr",(long)_filter] detail:@"Bereich auswählen" symbol:@"chevron.down" dark:NO action:^(SFPage *p){}];
+    __weak SFPage *weak=self;NSMutableArray *actions=[NSMutableArray array];
+    for(NSInteger i=1;i<=5;i++){
+        NSString *t=i==5?@"Wirtschaft und Beruf":[NSString stringWithFormat:@"%ld. Ausbildungsjahr",(long)i];
+        UIAction *a=[UIAction actionWithTitle:t image:nil identifier:nil handler:^(UIAction *action){weak.filter=i;[weak render];}];
+        a.state=i==_filter?UIMenuElementStateOn:UIMenuElementStateOff;[actions addObject:a];
+    }
+    pick.menu=[UIMenu menuWithTitle:@"Ausbildungsbereich" children:actions];pick.showsMenuAsPrimaryAction=YES;
+    for(NSDictionary *m in self.kurs.modules){NSInteger y=[m[@"year"] integerValue];if(_filter==5?y==0:y==_filter)[self moduleButton:m];}
 }
-- (void)filterChanged:(UISegmentedControl *)s{_filter=s.selectedSegmentIndex;[self render];}
+- (void)setLessonStep:(NSInteger)i{_lessonStep=i;[self render];[self.scroll setContentOffset:CGPointZero animated:NO];}
 - (void)lesson{
-    NSDictionary *m=_object;self.navigationItem.title=@"Lektion";[self head:m[@"scope"] title:m[@"title"]];
-    [self card:@"Das Prinzip" text:m[@"principle"] dark:YES];[self card:@"Aus der Praxis" text:m[@"example"] dark:NO];
-    [self card:@"Darauf kommt es an" text:m[@"trap"] dark:NO];
-    [self button:@"Übungen starten" detail:[NSString stringWithFormat:@"%lu Aufgaben",(unsigned long)[m[@"ids"] count]] symbol:@"play.fill" dark:YES action:^(SFPage *p){[p startTitle:m[@"title"] ids:m[@"ids"] exam:NO];}];
-    [self button:@"Fachquellen" detail:nil symbol:@"books.vertical" dark:NO action:^(SFPage *p){[p push:SFQuellen object:@{@"ids":m[@"sources"]}];}];
+    NSDictionary *m=_object;self.navigationItem.title=m[@"title"];
+    self.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"info.circle"] style:UIBarButtonItemStylePlain target:self action:@selector(lessonSources)];
+    NSArray *steps=@[@"Verstehen",@"Beispiel",@"Üben"];UISegmentedControl *seg=[[UISegmentedControl alloc] initWithItems:steps];
+    seg.selectedSegmentIndex=_lessonStep;[seg addTarget:self action:@selector(lessonChanged:) forControlEvents:UIControlEventValueChanged];[_stack addArrangedSubview:seg];
+    if(_lessonStep==0){
+        [self card:m[@"title"] text:m[@"principle"] dark:NO];
+        [self button:@"Zum Beispiel" detail:nil symbol:@"arrow.right" dark:YES action:^(SFPage *p){[p setLessonStep:1];}];
+    }else if(_lessonStep==1){
+        [self card:@"Beispiel" text:m[@"example"] dark:NO];
+        [self body:m[@"trap"]];
+        [self button:@"Zur Übung" detail:nil symbol:@"arrow.right" dark:YES action:^(SFPage *p){[p setLessonStep:2];}];
+        if([m[@"basic"] integerValue]==2 || [m[@"id"] integerValue]==1)[self button:@"Widerstand in 3D" detail:nil symbol:@"cube" dark:NO action:^(SFPage *p){[p models:0];}];
+        if([m[@"basic"] integerValue]==3)[self button:@"Schaltungslabor öffnen" detail:nil symbol:@"slider.horizontal.3" dark:NO action:^(SFPage *p){[p push:SFLabor object:nil];}];
+    }else{
+        NSUInteger right=0;for(NSString *qid in m[@"ids"])if([self.kurs.progress[qid][@"ok"] boolValue])right++;
+        [self card:@"Selbst prüfen" text:[NSString stringWithFormat:@"%@\n\n%lu von %lu Aufgaben zuletzt richtig.",m[@"scope"],(unsigned long)right,(unsigned long)[m[@"ids"] count]] dark:NO];
+        [self button:@"Übung starten" detail:nil symbol:@"play.fill" dark:YES action:^(SFPage *p){[p startTitle:m[@"title"] ids:m[@"ids"] exam:NO];}];
+    }
 }
+- (void)lessonChanged:(UISegmentedControl *)s{[self setLessonStep:s.selectedSegmentIndex];}
+- (void)lessonSources{[self push:SFQuellen object:@{@"ids":self.object[@"sources"]}];}
 - (void)exams{
     self.navigationItem.title=@"Prüfung";[self head:@"Gesellenprüfung" title:@"Falltraining"];[self resumeButton];
     for(NSDictionary *c in self.kurs.cases)[self button:c[@"title"] detail:[NSString stringWithFormat:@"Teil %@ · 7 Aufgaben",c[@"part"]] symbol:@"doc.text" dark:NO action:^(SFPage *p){[p push:SFFall object:c];}];
@@ -198,6 +242,7 @@ typedef void(^SFAction)(SFPage *p);
     NSDictionary *s=self.kurs.session,*q=self.kurs.question;
     if(!q){self.navigationItem.title=@"Lernrunde";[self body:@"Die Runde ist abgeschlossen."];return;}
     self.navigationItem.title=s[@"title"];
+    self.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"plus.forwardslash.minus"] style:UIBarButtonItemStylePlain target:self action:@selector(openCalculator)];self.navigationItem.rightBarButtonItem.accessibilityLabel=@"Taschenrechner";
     BOOL graded=[s[@"graded"] boolValue];NSUInteger index=[s[@"index"] unsignedIntegerValue],total=[s[@"ids"] count];
     NSDictionary *ctx=[self.kurs context:q[@"id"]];
     if(ctx)[self button:@"Auftrag nachlesen" detail:ctx[@"title"] symbol:@"doc.plaintext" dark:NO action:^(SFPage *p){[p showAlert:ctx[@"title"] text:ctx[@"intro"]];}];
@@ -251,7 +296,7 @@ typedef void(^SFAction)(SFPage *p);
 - (void)closeKeyboard{[self.view endEditing:YES];}
 - (BOOL)textFieldShouldReturn:(UITextField *)textField{[textField resignFirstResponder];return YES;}
 - (void)report{
-    NSDictionary *run=_object;NSArray *results=run[@"answers"];self.navigationItem.title=@"Auswertung";
+    NSDictionary *run=_object;NSArray *results=run[@"answers"];self.navigationItem.title=@"Auswertung";self.navigationItem.rightBarButtonItem=nil;
     [self head:@"Abgeschlossene Runde" title:run[@"title"]];
     [self card:[NSString stringWithFormat:@"%@ / %lu richtig",run[@"score"],(unsigned long)results.count] text:@"Öffne eine Aufgabe für die Lösung und den Rechenweg." dark:YES];
     NSMutableArray *errors=[NSMutableArray array];for(NSDictionary *r in results)if(![r[@"ok"] boolValue])[errors addObject:r[@"id"]];
@@ -294,9 +339,9 @@ typedef void(^SFAction)(SFPage *p);
     self.window=[[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
     UITabBarController *tabs=[UITabBarController new];tabs.view.tintColor=ink();tabs.tabBar.tintColor=ink();
     UITabBarAppearance *appearance=[UITabBarAppearance new];[appearance configureWithOpaqueBackground];appearance.backgroundColor=paper();tabs.tabBar.standardAppearance=appearance;tabs.tabBar.scrollEdgeAppearance=appearance;
-    NSArray *titles=@[@"Heute",@"Lernpfad",@"Prüfung",@"Lernstand"],*icons=@[@"house",@"book",@"doc.text",@"chart.bar"];
+    NSArray *titles=@[@"Lernen",@"Prüfung",@"Lernstand"],*icons=@[@"book.fill",@"doc.text",@"chart.bar"]; SFSicht modes[]={SFHeute,SFPruefung,SFStand};
     NSMutableArray *controllers=[NSMutableArray array];
-    for(NSInteger i=0;i<4;i++){SFPage *page=[SFPage page:(SFSicht)i object:nil];UINavigationController *n=[[UINavigationController alloc] initWithRootViewController:page];
+    for(NSInteger i=0;i<3;i++){SFPage *page=[SFPage page:modes[i] object:nil];UINavigationController *n=[[UINavigationController alloc] initWithRootViewController:page];
         n.tabBarItem=[[UITabBarItem alloc] initWithTitle:titles[i] image:[UIImage systemImageNamed:icons[i]] tag:i];n.navigationBar.tintColor=ink();[controllers addObject:n];}
     tabs.viewControllers=controllers;self.window.rootViewController=tabs;[self.window makeKeyAndVisible];return YES;
 }
